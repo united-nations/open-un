@@ -17,4 +17,4 @@ Yes. Most data pages have trend charts that show how the amounts change over the
 
 On the Organizations and Contributors pages, you can select several entities, contributors or groups in the trend chart. The chart then shows one line for each of them, so you can compare them directly.
 
-To see all the details for one year, click that year in the trend chart. The whole page then shows that year.
+To see all the details for one year, select that year in the year selector of a chart. Each page opens on its latest year.

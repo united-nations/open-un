@@ -6,14 +6,15 @@ import {
   type FinancialPanelPeriodOption,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { YearPickerKeys } from "@/components/YearPickerKeys";
-import { yearLabel } from "@/components/GlobalYearSelector";
+import { yearLabel } from "@/components/ChartYearSelector";
 import { cycleMonths, setGlobalYear, useGlobalYear } from "@/lib/globalYear";
 import { pageYears, type YearKind } from "@/lib/pageYears";
 
 /**
  * The year control of a side panel. A panel has no year of its own: it shows
- * the page year, and a change here changes the year of the whole page. Years
- * of the panel that the page behind it does not have are marked.
+ * the page year, and a change here also changes the year of the charts on
+ * the page. Years of the panel that the page behind it does not have are
+ * marked.
  */
 export function PanelYearSelector({
   years,
@@ -43,7 +44,7 @@ export function PanelYearSelector({
   return (
     <YearPickerKeys>
       <FinancialPanelPeriodSelector
-        label="Year (changes the whole page)"
+        label="Year (also changes the chart)"
         options={options}
         selected={String(year)}
         onChange={(value) => setGlobalYear(Number(value))}

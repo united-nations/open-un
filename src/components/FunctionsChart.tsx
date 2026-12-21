@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 
 import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
 
@@ -7,7 +8,7 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeading } from "@/components/ContentHeading";
-import { FunctionDefinitionsHint } from "@/components/FunctionDefinitionsHint";
+import { FunctionInfo } from "@/components/FunctionDefinitionsHint";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -30,6 +31,7 @@ import {
   clearSidebarHash,
   navigateToSidebar,
   useDeepLink,
+  usePanelHashValue,
 } from "@/hooks/useDeepLink";
 import {
   UN_FUNCTIONS,
@@ -41,9 +43,13 @@ import { formatBudget } from "@/lib/entities";
 import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useChartSearch } from "@/hooks/useChartSearch";
+import { searchListItems } from "@/lib/listFilter";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
 export function FunctionsChart() {
-  const listOptions = useListOptions();
+  const chartSearch = useChartSearch("organizations");
+  const listOptions = useListOptions(null, { filter: false });
   const { data, error } = useFunctionExpenses();
   const year = useGlobalYear();
   const [pending, setSelected] = useDeepLink({
@@ -52,6 +58,9 @@ export function FunctionsChart() {
   });
   const selected =
     UN_FUNCTIONS.find((item) => item.key === pending)?.key ?? null;
+  // The organization panel is opened by the page's panel host; its tiles in
+  // every function are marked as selected.
+  const openEntity = usePanelHashValue("entity");
   const close = useCallback(() => {
     setSelected(null);
     clearSidebarHash();
@@ -60,7 +69,7 @@ export function FunctionsChart() {
     return (
       <div
         role="status"
-        className={`flex items-center justify-center text-sm ${BIG_CHART_HEIGHT_CLASS}`}
+        className={`flex items-center justify-center text-sm text-gray-500 ${BIG_CHART_HEIGHT_CLASS}`}
       >
         {error
           ? "Function expenditure could not be loaded. Please reload to try again."
@@ -91,47 +100,82 @@ export function FunctionsChart() {
         {sidebar}
       </>
     );
+  // Largest function first; the legacy Other category last.
+  const rows = UN_FUNCTIONS.map((item) => ({
+    key: item.key,
+    label: item.label,
+    labelAddon: <FunctionInfo functionKey={item.key} className="p-0.5" />,
+    value: row.functions[item.key] ?? 0,
+    color: item.color,
+    leaves: Object.entries(row.entities)
+      .map(([entity, amounts]) => ({
+        // One organization has a tile in several functions; the same leaf
+        // key marks all of them as selected.
+        key: entity,
+        label: entity,
+        value: amounts[item.key] ?? 0,
+        color: item.color,
+        onActivate: () => navigateToSidebar("entity", entity),
+      }))
+      .filter((leaf) => leaf.value > 0)
+      .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)),
+  }))
+    .filter((group) => group.leaves.length > 0)
+    .sort(
+      (a, b) =>
+        Number(a.key === "legacy-other") - Number(b.key === "legacy-other") ||
+        b.value - a.value,
+    );
+  // The chart draws positive amounts only. A negative amount of an
+  // organization in a function is a row of the List view, in its function,
+  // and opens the same panel.
+  const negativeListItems: RankedDetailItem[] = UN_FUNCTIONS.flatMap((item) =>
+    Object.entries(row.entities)
+      .filter(([, amounts]) => (amounts[item.key] ?? 0) < 0)
+      .map(([entity, amounts]) => ({
+        id: `negative:${item.key}:${entity}`,
+        label: entity,
+        amount: amounts[item.key] ?? 0,
+        value: formatBudget(amounts[item.key] ?? 0),
+        color: item.color,
+        group: {
+          key: item.key,
+          label: item.label,
+          color: item.color,
+          labelAddon: <FunctionInfo functionKey={item.key} className="p-0.5" />,
+        },
+        onOpen: () => navigateToSidebar("entity", entity),
+      })),
+  );
   return (
     <>
-      <p className="mb-2 text-sm text-gray-600">
-        <FunctionDefinitionsHint>
-          What the functions mean
-        </FunctionDefinitionsHint>
-      </p>
-      {row.year < data.meta.classificationStartYear && (
-        <p className="mb-3 text-sm text-gray-600">
-          Before 2018, CEB used a different classification. The legacy Other
-          category is retained separately; comparisons across 2018 are limited.
-        </p>
-      )}
       <GroupedTreemap
+        search={chartSearch}
+        yearControl={<ChartYearSelector />}
         narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"
         className="[&>div:first-child]:flex [&>div:first-child]:min-h-24 [&>div:first-child]:items-end [&>div:first-child>div]:w-full [&>div:nth-child(2)]:flow-root"
-        rows={UN_FUNCTIONS.map((item) => ({
-          key: item.key,
-          label: item.label,
-          value: row.functions[item.key] ?? 0,
-          color: item.color,
-          leaves: Object.entries(row.entities)
-            .map(([entity, amounts]) => ({
-              key: `${item.key}:${entity}`,
-              label: entity,
-              value: amounts[item.key] ?? 0,
-              color: item.color,
-              onActivate: () => navigateToSidebar("entity", entity),
-            }))
-            .filter((leaf) => leaf.value > 0)
-            .sort(
-              (a, b) => b.value - a.value || a.label.localeCompare(b.label),
-            ),
-        })).filter((group) => group.leaves.length > 0)}
+        rows={rows}
+        additionalListItems={searchListItems(
+          negativeListItems,
+          chartSearch.value,
+        )}
+        // Every function is its own band, small functions side by side, so
+        // that no "Other (n)" band sits next to the function "Other". The
+        // rows are sorted by value.
+        layout={{
+          rowOrder: "input",
+          orderedBands: true,
+          minBandHeight: 28,
+          rowGap: 3,
+        }}
         showRowLabels
         showLeafValues
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         plotClassName={BIG_CHART_HEIGHT_CLASS}
         plotStyle={{ marginTop: 10 }}
+        selectedId={openEntity}
         totalLabel="Total expenditure"
         summaries={[
           {
@@ -154,7 +198,18 @@ export function FunctionsChart() {
         ]}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
+        emptyContent={
+          <div className="flex h-full items-center justify-center text-sm text-gray-500">
+            No positive expenditure by function is reported for {row.year}.
+          </div>
+        }
       />
+      {row.year < data.meta.classificationStartYear && (
+        <p className="mt-3 text-sm text-gray-600">
+          Before 2018, CEB used a different classification. The legacy Other
+          category is retained separately; comparisons across 2018 are limited.
+        </p>
+      )}
       {sidebar}
     </>
   );
@@ -164,7 +219,7 @@ export function FunctionsTrendsChart() {
   const { data, error } = useFunctionExpenses();
   if (!data)
     return (
-      <p role="status" className="text-sm">
+      <p role="status" className="text-sm text-gray-500">
         {error
           ? "Function expenditure could not be loaded."
           : "Loading expenditure by function…"}
@@ -180,7 +235,10 @@ export function FunctionsTrendsChart() {
           year: String(item.year),
           ...item.functions,
         }))}
-        series={FUNCTION_SERIES}
+        series={FUNCTION_SERIES.map((item) => ({
+          ...item,
+          info: <FunctionInfo functionKey={item.key} className="ms-0.5 p-1" />,
+        }))}
         // The legacy category is not in the current classification: a gap, not 0.
         outsideClassification={Object.fromEntries(
           data.data
@@ -301,6 +359,7 @@ export function FunctionSidebar({
           <section className="space-y-3">
             <FinancialPanelHeading>Expenditure over time</FinancialPanelHeading>
             <FinancingInstrumentChart
+              yearSelect
               data={trends}
               series={FUNCTION_SERIES.filter(
                 (item) => item.key === functionKey,

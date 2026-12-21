@@ -65,7 +65,7 @@ def build_geography(frame, index=None):
             if name.startswith('Global'):
                 level, name, region = 'global', 'Global', 'Global and Interregional'
                 point, key = (-43, -135), 'global'
-                notes.append('Global and interregional expenditure, including enabling functions. The ocean marker is a display position only.')
+                notes.append('Global and interregional expenditure, including enabling functions.')
             elif level == 'country':
                 iso, point = country_info[source_name]
                 key = iso if isinstance(iso, str) and len(iso) == 3 and iso.isalpha() else f'country:{name}'

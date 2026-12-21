@@ -6,6 +6,7 @@ import {
   SYSTEM_CONTRIBUTOR_NAV,
   SYSTEM_NAV,
 } from "@/lib/navigation";
+import { pageHref } from "@/lib/viewParams";
 
 type RelatedGroup = {
   heading: string;
@@ -35,7 +36,6 @@ const relatedPages: Record<string, readonly RelatedGroup[]> = {
   ],
   [contributors]: [
     { heading: "Joint funding", links: [pooledFunds] },
-    { heading: "Amounts assessed and paid", links: [assessments] },
     {
       heading: "Who funds the Secretariat",
       links: contributorPages,
@@ -44,7 +44,7 @@ const relatedPages: Record<string, readonly RelatedGroup[]> = {
   [assessments]: [
     {
       heading: "Financing across the UN System",
-      links: [organizations, contributors],
+      links: [organizations],
     },
     {
       heading: "UN Secretariat assessments and payment status",
@@ -113,31 +113,39 @@ for (const page of financingPages) {
   ];
 }
 
+/**
+ * The card link (label and scope) for a data page. With `search`, the card
+ * opens the page on that view; `page` keeps the path for the preview and
+ * description.
+ */
+export function relatedDataLink(href: string, search?: string) {
+  const isContributorPage = href.endsWith("/contributors");
+  const parent = isContributorPage
+    ? href.slice(0, -"/contributors".length)
+    : href;
+  const item = [
+    ...SYSTEM_NAV,
+    ...SYSTEM_CONTRIBUTOR_NAV,
+    ...SECRETARIAT_NAV,
+  ].find((item) => item.href === href);
+  const parentItem = SECRETARIAT_NAV.find((item) => item.href === parent);
+  const label = item?.label ?? parentItem?.label ?? "Peace Operations";
+  return {
+    href: pageHref(href, search),
+    page: href,
+    label,
+    scope: href.startsWith("/system/")
+      ? "UN System"
+      : `UN Secretariat${isContributorPage ? " · Contributors" : ""}`,
+  };
+}
+
 export function relatedDataGroups(page: string) {
   if (!isRouteEnabled(page)) return [];
   return (relatedPages[page] ?? []).flatMap((group) => {
     const links = group.links
       .filter((href) => href !== page && isRouteEnabled(href))
-      .map((href) => {
-        const isContributorPage = href.endsWith("/contributors");
-        const parent = isContributorPage
-          ? href.slice(0, -"/contributors".length)
-          : href;
-        const item = [
-          ...SYSTEM_NAV,
-          ...SYSTEM_CONTRIBUTOR_NAV,
-          ...SECRETARIAT_NAV,
-        ].find((item) => item.href === href);
-        const parentItem = SECRETARIAT_NAV.find((item) => item.href === parent);
-        const label = item?.label ?? parentItem?.label ?? "Peace Operations";
-        return {
-          href,
-          label,
-          scope: href.startsWith("/system/")
-            ? "UN System"
-            : `UN Secretariat${isContributorPage ? " · Contributors" : ""}`,
-        };
-      });
+      .map((href) => relatedDataLink(href));
     return links.length ? [{ ...group, links }] : [];
   });
 }

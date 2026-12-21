@@ -10,7 +10,7 @@ import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { cn } from "@/lib/utils";
 
 export const mapBubbleLegendClassName =
-  // Below the map, so it never covers markers (such as the large Global one).
+  // Below the map, so it never covers markers.
   "mt-2 w-fit rounded border border-gray-200 bg-white px-2 py-1 text-left text-xs";
 
 export function MapBubbleLegendCircle({

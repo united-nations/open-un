@@ -68,7 +68,7 @@ export function ExpandableCard({
           />
         </CollapsibleTrigger>
       </SubsectionHeading>
-      <CollapsibleContent className="data-[state=closed]:animate-collapse-up data-[state=open]:animate-collapse-down overflow-hidden">
+      <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
         <div className="py-4 text-sm leading-relaxed text-gray-600">
           {children}
         </div>

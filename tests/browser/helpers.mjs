@@ -12,18 +12,18 @@ const settings = {
 
 export const { portalUrl, browserOptions } = settings;
 
-/** The global year selector in the section tab row. */
+/**
+ * The year control in the header of a chart (the first on the page). All
+ * charts of a page show the page year, so any copy changes all of them.
+ */
 export function yearSelector(page) {
-  return page.getByRole("button", {
-    name: "Year of the data on all pages",
-    exact: true,
-  });
+  return page.getByRole("button", { name: /^(Financial year|Year): / }).first();
 }
 
-/** The year selector of a side panel (it changes the page year). */
+/** The year selector of a side panel (it also changes the chart year). */
 export function panelYearSelector(scope) {
   return scope.getByRole("button", {
-    name: "Year (changes the whole page)",
+    name: "Year (also changes the chart)",
     exact: true,
   });
 }
@@ -43,18 +43,37 @@ function popoverOf(page) {
   return page.locator("[data-radix-popper-content-wrapper]").last();
 }
 
+/**
+ * The options of an open year list: menu items (chart year selector, a
+ * dropdown menu) or pressed-state buttons (panel year selector).
+ */
+function yearItems(popover) {
+  return popover.locator('[role="menuitemradio"], button[aria-pressed]');
+}
+
 /** Labels of the options of a year selector, in list order. */
 export async function yearOptions(selector) {
   const page = selector.page();
   await selector.click();
   const popover = popoverOf(page);
   await popover.waitFor();
-  const labels = await popover.getByRole("button").evaluateAll((buttons) =>
-    buttons.map((button) => ({
-      label: button.firstElementChild?.textContent?.trim() ?? "",
-      disabled: button.disabled,
-      selected: button.getAttribute("aria-pressed") === "true",
-    })),
+  const labels = await yearItems(popover).evaluateAll((items) =>
+    items.map((item) => {
+      const menu = item.getAttribute("role") === "menuitemradio";
+      // Menu items: the label is the first line (a description may follow).
+      const text = menu
+        ? (item.querySelector(".flex-col > span:first-child") ?? item)
+        : item.firstElementChild;
+      return {
+        label: text?.textContent?.trim() ?? "",
+        disabled: menu
+          ? item.hasAttribute("data-disabled")
+          : /** @type {HTMLButtonElement} */ (item).disabled,
+        selected: menu
+          ? item.getAttribute("aria-checked") === "true"
+          : item.getAttribute("aria-pressed") === "true",
+      };
+    }),
   );
   await page.keyboard.press("Escape");
   await popover.waitFor({ state: "detached" });
@@ -70,12 +89,18 @@ export async function chooseYear(selector, label, year = Number(label)) {
   await selector.click();
   const popover = popoverOf(page);
   await popover.waitFor();
-  const option = popover.getByRole("button").filter({
-    has: page.locator(":scope > span:first-child", {
-      hasText: new RegExp(`^${label.replace("/", "\\/")}$`),
-    }),
+  const text = new RegExp(`^${label.replace("/", "\\/")}$`);
+  const option = yearItems(popover).filter({
+    has: page.locator(
+      ":scope > span:first-child, :scope > .flex-col > span:first-child",
+      { hasText: text },
+    ),
   });
-  await option.click();
+  // A menu item without a description has the label as its own text.
+  const plain = popover
+    .locator('[role="menuitemradio"]:not(:has(.flex-col))')
+    .filter({ hasText: text });
+  await option.or(plain).first().click();
   await popover.waitFor({ state: "detached" });
   await page.waitForFunction(
     (expected) =>

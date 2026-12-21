@@ -10,6 +10,8 @@ import {
 import { SourceAwareTrendTooltip } from "./charts/SourceAwareTrendTooltip";
 import type { ProgrammeBudgetTrendRow } from "@/lib/staticTrendData";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
+import { hasLineGaps } from "./charts/trendCoverage";
+import { TrendGapNote } from "./charts/TrendGapNote";
 import { HierarchicalSingleSelect } from "@un-eosg/ui/components/hierarchical-single-select";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 
@@ -274,6 +276,17 @@ export function ProgrammeBudgetTrends({
           </ResponsiveContainer>
         )}
       </div>
+      <TrendGapNote
+        show={
+          hasData &&
+          hasLineGaps(
+            points,
+            METRICS.filter((metric) => !hiddenMetrics.includes(metric.key)).map(
+              (metric) => metric.key,
+            ),
+          )
+        }
+      />
     </div>
   );
 }

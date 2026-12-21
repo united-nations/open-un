@@ -26,6 +26,10 @@ import type {
 } from "@/types";
 import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useChartSearch } from "@/hooks/useChartSearch";
+import { searchListItems } from "@/lib/listFilter";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
 const UNODC_MEASURE_NOTE =
   "Pledged contributions, rather than money received or expenditure.";
@@ -282,7 +286,8 @@ export function XBContributorPanel({
   compact?: boolean;
   onSourceSeriesChange?: (series: XBContributorSeries | null) => void;
 }) {
-  const listOptions = useListOptions(null);
+  const chartSearch = useChartSearch("contributors");
+  const listOptions = useListOptions(null, { filter: false });
   const [data, setData] = useState<XBContributorsData | null>(null);
   const [error, setError] = useState(false);
   const [showAll, setShowAll] = useState(false);
@@ -323,6 +328,21 @@ export function XBContributorPanel({
   }, [onSourceSeriesChange, series]);
   const rows = series?.rows.filter((row) => row.amount !== 0) ?? [];
   const maximum = Math.max(0, ...rows.map((row) => row.amount));
+  // The chart draws positive amounts only. A contributor with a negative
+  // amount is a row of the List view and opens the same dialog.
+  const negativeListItems: RankedDetailItem[] = rows
+    .filter((row) => row.amount < 0)
+    .map((row) => ({
+      id: `negative:${row.name}`,
+      label: row.name,
+      amount: row.amount,
+      value: formatBudget(row.amount),
+      color: "var(--color-un-blue)",
+      group: series
+        ? { key: "contributors", label: series.scopeLabel }
+        : undefined,
+      onOpen: () => setSelected(row.name),
+    }));
   if (!data)
     return (
       <p role="status" className="text-sm text-gray-500">
@@ -391,8 +411,14 @@ export function XBContributorPanel({
             </>
           ) : (
             <GroupedTreemap<never, never, XBContributorRow, never>
+              search={chartSearch}
               narrowView="chart"
               listOptions={listOptions}
+              additionalListItems={searchListItems(
+                negativeListItems,
+                chartSearch.value,
+              )}
+              selectedId={selected}
               viewControlPlacement="start"
               totalLabel="Listed amounts"
               showRowLabels={false}
@@ -408,6 +434,7 @@ export function XBContributorPanel({
                     .map((row) => ({
                       key: row.name,
                       label: row.name,
+                      keywords: memberStateKeywords(row.name),
                       value: row.amount,
                       color: "var(--color-un-blue)",
                       data: row,

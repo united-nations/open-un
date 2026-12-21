@@ -12,7 +12,16 @@ import { CebAssessmentOutstandingChart } from "@/components/CebAssessmentOutstan
 import { CebAssessmentOutstandingTrendsChart } from "@/components/CebAssessmentOutstandingTrendsChart";
 import { CebAssessmentSidebars } from "@/components/CebAssessmentSidebars";
 import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
-import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
+import {
+  SYSTEM_ASSESSMENTS_PATH,
+  SYSTEM_CONTRIBUTORS_PATH,
+} from "@/lib/navigation";
+import { RelatedPageNote } from "@/components/RelatedPageNote";
+import { CebAssessmentGroupNote } from "@/components/CebAssessmentGroupNote";
+import { ORGANIZATION_MEASURE, pageHref, viewSearch } from "@/lib/viewParams";
+
+const SYSTEM_ORGANIZATIONS_PATH = "/system/organizations";
+const revenue = viewSearch(ORGANIZATION_MEASURE, "revenue");
 
 const CEB_OUTSTANDING_SECTION = "ceb-assessments-outstanding";
 
@@ -68,6 +77,33 @@ export default function SystemAssessmentsPage() {
             Assessed contributions and payments
           </SectionHeading>
           <CebAssessmentsTreemap />
+          <CebAssessmentGroupNote
+            contributors={
+              <RelatedPageNote href={SYSTEM_CONTRIBUTORS_PATH}>
+                Assessed contributions are one part of the financing of UN
+                organizations. Organizations also receive voluntary
+                contributions and revenue from other activities. The{" "}
+                <Link href={SYSTEM_CONTRIBUTORS_PATH}>
+                  Contributors overview
+                </Link>{" "}
+                shows all of them, by contributor and financing instrument.
+              </RelatedPageNote>
+            }
+            organizations={
+              <RelatedPageNote
+                href={SYSTEM_ORGANIZATIONS_PATH}
+                search={revenue}
+              >
+                Assessed contributions are one part of the revenue of UN
+                organizations. Organizations also receive voluntary
+                contributions and revenue from other activities. The{" "}
+                <Link href={pageHref(SYSTEM_ORGANIZATIONS_PATH, revenue)}>
+                  Organizations page
+                </Link>{" "}
+                shows the revenue of each organization by financing instrument.
+              </RelatedPageNote>
+            }
+          />
           <div className="mt-8 grid items-start gap-8 border-t border-gray-200 pt-4 lg:grid-cols-2">
             <section
               aria-labelledby="assessment-trends-title"

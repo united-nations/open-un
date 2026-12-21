@@ -327,6 +327,7 @@ function SecretariatEntityDetails({
       <div aria-busy={fundingTrend === null || undefined}>
         {hasTrend && fundingTrend && (
           <FinancingInstrumentChart
+            yearSelect
             data={fundingTrend}
             series={FUNDING_SOURCE_TREND_SERIES}
             compact

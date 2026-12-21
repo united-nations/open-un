@@ -23,6 +23,9 @@ import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useChartSearch } from "@/hooks/useChartSearch";
+import { useMapSearch } from "@/components/MapSearch";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
 
 const staffColor = "#009edb";
 const referenceCount = 1000;
@@ -56,8 +59,9 @@ export function PersonnelMap({
   organizationCodes?: readonly string[];
   onOpen: (iso3: string) => void;
 }) {
-  // The locations list above this map keeps `?filter=`; this one is local.
-  const listOptions = useListOptions(null);
+  // One find field for the map, the chart and the list (in the header).
+  const chartSearch = useChartSearch("countries");
+  const listOptions = useListOptions(null, { filter: false });
   const mapHeight = useViewportMapHeight(650);
   // The panel lives in LocationStaffMap; the URL says which country is open.
   const [linkKind, linkKey] = usePanelHashValue("personnel")?.split("|") ?? [];
@@ -123,6 +127,27 @@ export function PersonnelMap({
           },
         ],
   );
+  // The find field counts the items of the current view and matches the
+  // names, codes and regions, as the chart does.
+  const search = useMapSearch(
+    view === "map"
+      ? points
+      : view === "chart"
+        ? countries.filter((row) => row.count > 0)
+        : countries,
+    (row) => [
+      row.label,
+      row.iso3,
+      ...memberStateKeywords(row.label),
+      getRegionStyle(row.region).label,
+    ],
+    "countries",
+    chartSearch,
+    { filters: view === "list" },
+  );
+  const matchingIso3 = search.matches
+    ? new Set(search.matches.map((row) => row.iso3))
+    : null;
   const groups = new Map<string, typeof countries>();
   for (const country of countries) {
     const members = groups.get(country.region) ?? [];
@@ -135,6 +160,7 @@ export function PersonnelMap({
         header={
           <ChartHeader
             controls={controls}
+            search={data && countries.length ? search.field : undefined}
             summaries={[
               {
                 key: "total",
@@ -164,7 +190,7 @@ export function PersonnelMap({
         {!data || countries.length === 0 ? (
           <div
             role={loadError ? "alert" : "status"}
-            className={`flex ${emptyHeight} items-center justify-center gap-2 px-4 text-center text-sm text-gray-600`}
+            className={`flex ${emptyHeight} items-center justify-center gap-2 px-4 text-center text-sm text-gray-500`}
             style={view === "map" ? { height: mapHeight } : undefined}
           >
             {loadError ? (
@@ -184,25 +210,39 @@ export function PersonnelMap({
           <RankedDetailList
             {...listOptions}
             label="Staff by country"
-            items={countries.map((row) => ({
+            empty={
+              <p className="text-sm text-gray-500">
+                {search.matches
+                  ? "No countries match the search."
+                  : "No countries match the selected filters."}
+              </p>
+            }
+            rankAmong={countries.map((row) => ({
               id: row.iso3,
-              label: row.label,
               amount: row.count,
-              value: `${formatPeople(row.count)} staff`,
-              group: {
-                key: row.region,
-                label: getRegionStyle(row.region).label,
-                color: getRegionStyle(row.region).color,
-              },
-              subgroup: row.subregion
-                ? { key: row.subregion, label: row.subregion }
-                : undefined,
-              color: getRegionStyle(row.region).color,
-              onOpen: () => onOpen(row.iso3),
             }))}
+            items={countries
+              .filter((row) => !matchingIso3 || matchingIso3.has(row.iso3))
+              .map((row) => ({
+                id: row.iso3,
+                label: row.label,
+                amount: row.count,
+                value: `${formatPeople(row.count)} staff`,
+                group: {
+                  key: row.region,
+                  label: getRegionStyle(row.region).label,
+                  color: getRegionStyle(row.region).color,
+                },
+                subgroup: row.subregion
+                  ? { key: row.subregion, label: row.subregion }
+                  : undefined,
+                color: getRegionStyle(row.region).color,
+                onOpen: () => onOpen(row.iso3),
+              }))}
           />
         ) : view === "chart" ? (
           <GroupedTreemap
+            search={chartSearch}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
@@ -217,6 +257,7 @@ export function PersonnelMap({
                 leaves: members.map((row) => ({
                   key: row.iso3,
                   label: row.label,
+                  keywords: [row.iso3, ...memberStateKeywords(row.label)],
                   value: row.count,
                   color: style.color,
                   onActivate: () => onOpen(row.iso3),
@@ -235,6 +276,8 @@ export function PersonnelMap({
           <div className="relative">
             <FinancialBubbleMap
               data={points}
+              highlightedDataPoints={search.highlighted}
+              dimmedOpacity={search.dimmedOpacity}
               colors={[staffColor]}
               colorDomain={["Staff"]}
               radius={referenceRadius}

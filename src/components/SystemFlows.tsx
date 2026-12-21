@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { SectionHeading } from "@/components/ContentHeading";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { revenueCoverage } from "@/lib/revenueCoverage";
@@ -9,6 +10,8 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
+import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
+import { DelayedChartLoading } from "./DelayedChartLoading";
 import { SystemFlowDiagram } from "./SystemFlowDiagram";
 import { useNearViewport } from "@/hooks/useNearViewport";
 import { YearNotice } from "./YearNotice";
@@ -67,7 +70,6 @@ export function SystemFlows() {
   const [shownYear, setShownYear] = useState(year);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [error, setError] = useState(false);
-  const [slow, setSlow] = useState(false);
   const [retry, setRetry] = useState(0);
   const [choices, setChoices] = useState<FlowChoices>({
     funding: "instrument",
@@ -80,7 +82,6 @@ export function SystemFlows() {
   if (shownYear !== year) {
     // A new year: clear the state of the previous request.
     setShownYear(year);
-    setSlow(false);
     if (sources) setError(false);
   }
   useEffect(() => {
@@ -109,9 +110,6 @@ export function SystemFlows() {
   useEffect(() => {
     if (!sources || !hasYearData) return;
     let cancelled = false;
-    const timer = window.setTimeout(() => {
-      if (!cancelled) setSlow(true);
-    }, 2000);
     Promise.all([
       yearRanges.entityRevenue.years.includes(year)
         ? loadYearData<SystemFlowInput["revenue"]>("entity-revenue", year)
@@ -173,19 +171,13 @@ export function SystemFlows() {
             entities,
           },
         });
-        setSlow(false);
         setError(false);
-        window.clearTimeout(timer);
       })
       .catch(() => {
-        if (!cancelled) {
-          setError(true);
-          window.clearTimeout(timer);
-        }
+        if (!cancelled) setError(true);
       });
     return () => {
       cancelled = true;
-      window.clearTimeout(timer);
     };
   }, [sources, hasYearData, year, retry, yearRanges]);
   const graph = useMemo(
@@ -258,145 +250,147 @@ export function SystemFlows() {
           Load financial flows
         </button>
       )}
-      {years && !hasYearData ? (
+      {!ready ? null : years && !hasYearData ? (
         <YearNotice year={year} years={years} what="Financial flow data" />
       ) : (
-        <>
-          <ChartHeader
-            summaries={
-              loaded && !error && !(pending && slow)
-                ? [
-                    {
-                      key: "revenue",
-                      label: "Total revenue",
-                      value:
-                        loaded.input.revenueAvailable === false
-                          ? "Unavailable"
-                          : (() => {
-                              const rows = Object.entries(loaded.input.revenue);
-                              const total = rows.reduce(
-                                (sum, [, row]) => sum + row.total,
-                                0,
-                              );
-                              return (
-                                <SrcAggregate
-                                  partsId={partsId(
-                                    "ceb-entities",
-                                    "flows-revenue",
-                                    loaded.year,
-                                  )}
-                                  from={cebFrom(
-                                    "entity-revenue",
-                                    loaded.year,
-                                    "[*].total (sum)",
-                                  )}
-                                  build={() =>
-                                    cebAggregate(
+        <ChartFrame
+          header={
+            <ChartHeader
+              yearControl={<ChartYearSelector />}
+              summaries={
+                loaded && !error
+                  ? [
+                      {
+                        key: "revenue",
+                        label: pending
+                          ? `Total revenue · ${loaded.year}`
+                          : "Total revenue",
+                        value:
+                          loaded.input.revenueAvailable === false
+                            ? "Unavailable"
+                            : (() => {
+                                const rows = Object.entries(
+                                  loaded.input.revenue,
+                                );
+                                const total = rows.reduce(
+                                  (sum, [, row]) => sum + row.total,
+                                  0,
+                                );
+                                return (
+                                  <SrcAggregate
+                                    partsId={partsId(
+                                      "ceb-entities",
+                                      "flows-revenue",
+                                      loaded.year,
+                                    )}
+                                    from={cebFrom(
                                       "entity-revenue",
                                       loaded.year,
-                                      `Revenue ${loaded.year}, all organizations`,
-                                      total,
-                                      rows.map(([entity, row]) => [
-                                        entity,
-                                        row.total,
-                                        `[${JSON.stringify(entity)}].total`,
-                                      ]),
-                                    )
-                                  }
-                                >
-                                  {formatBudget(total)}
-                                </SrcAggregate>
-                              );
-                            })(),
-                    },
-                    {
-                      key: "expenditure",
-                      label: "Total expenditure",
-                      value:
-                        loaded.input.spending.availability?.total === false
-                          ? "Unavailable"
-                          : (() => {
-                              const rows = Object.entries(
-                                loaded.input.spending.entities,
-                              );
-                              const total = rows.reduce(
-                                (sum, [, row]) => sum + (row.total ?? 0),
-                                0,
-                              );
-                              return (
-                                <SrcAggregate
-                                  partsId={partsId(
-                                    "ceb-entities",
-                                    "flows-spending",
-                                    loaded.year,
-                                  )}
-                                  from={cebFrom(
-                                    "system-flow-spending",
-                                    loaded.year,
-                                    "entities[*].total (sum)",
-                                  )}
-                                  build={() =>
-                                    cebAggregate(
+                                      "[*].total (sum)",
+                                    )}
+                                    build={() =>
+                                      cebAggregate(
+                                        "entity-revenue",
+                                        loaded.year,
+                                        `Revenue ${loaded.year}, all organizations`,
+                                        total,
+                                        rows.map(([entity, row]) => [
+                                          entity,
+                                          row.total,
+                                          `[${JSON.stringify(entity)}].total`,
+                                        ]),
+                                      )
+                                    }
+                                  >
+                                    {formatBudget(total)}
+                                  </SrcAggregate>
+                                );
+                              })(),
+                      },
+                      {
+                        key: "expenditure",
+                        label: pending
+                          ? `Total expenditure · ${loaded.year}`
+                          : "Total expenditure",
+                        value:
+                          loaded.input.spending.availability?.total === false
+                            ? "Unavailable"
+                            : (() => {
+                                const rows = Object.entries(
+                                  loaded.input.spending.entities,
+                                );
+                                const total = rows.reduce(
+                                  (sum, [, row]) => sum + (row.total ?? 0),
+                                  0,
+                                );
+                                return (
+                                  <SrcAggregate
+                                    partsId={partsId(
+                                      "ceb-entities",
+                                      "flows-spending",
+                                      loaded.year,
+                                    )}
+                                    from={cebFrom(
                                       "system-flow-spending",
                                       loaded.year,
-                                      `Expenditure ${loaded.year}, all organizations`,
-                                      total,
-                                      rows.map(([entity, row]) => [
-                                        entity,
-                                        row.total ?? 0,
-                                        `entities[${JSON.stringify(entity)}].total`,
-                                      ]),
-                                    )
-                                  }
-                                >
-                                  {formatBudget(total)}
-                                </SrcAggregate>
-                              );
-                            })(),
-                    },
-                  ]
-                : []
-            }
-          />
-          {loaded && !pending && (
-            <p role="note" className="text-sm text-gray-600">
-              {revenueCoverage(loaded.year)?.note}
-              {loaded.input.spending.availability?.total === false &&
-                " Organization expenditure totals are unavailable; geography is a separate reported series."}
-              {loaded.input.spending.availability?.goals === false &&
-                " Goal breakdown unavailable for this year; no SDG allocation is inferred."}
-              {sources &&
-                !sources.functions.meta.years.includes(loaded.year) &&
-                " Function breakdown unavailable for this year."}
-              {loaded.year < 2018 &&
-                " Function data uses the legacy classification before 2018."}
-            </p>
-          )}
-          {!ready ? null : error ? (
-            <p role="alert">
-              The flows could not be loaded.{" "}
-              <button
-                className="underline"
-                onClick={() => {
-                  setError(false);
-                  setSlow(false);
-                  setRetry((value) => value + 1);
-                }}
+                                      "entities[*].total (sum)",
+                                    )}
+                                    build={() =>
+                                      cebAggregate(
+                                        "system-flow-spending",
+                                        loaded.year,
+                                        `Expenditure ${loaded.year}, all organizations`,
+                                        total,
+                                        rows.map(([entity, row]) => [
+                                          entity,
+                                          row.total ?? 0,
+                                          `entities[${JSON.stringify(entity)}].total`,
+                                        ]),
+                                      )
+                                    }
+                                  >
+                                    {formatBudget(total)}
+                                  </SrcAggregate>
+                                );
+                              })(),
+                      },
+                    ]
+                  : []
+              }
+            />
+          }
+        >
+          <div className="relative min-h-96" aria-busy={pending}>
+            <DelayedChartLoading
+              pending={!error && pending}
+              requestKey={`${year}-${retry}`}
+            />
+            {!error && pending && graph && (
+              <p
+                role="status"
+                className="absolute end-0 top-0 z-10 bg-white px-2 text-xs text-gray-600"
               >
-                Try again
-              </button>
-            </p>
-          ) : !graph || (pending && slow) ? (
-            <div className="min-h-96 py-12" role="status">
-              Loading flows for {year}…
-            </div>
-          ) : (
-            <div aria-busy={pending}>
-              {pending && (
-                <p role="status" className="mb-2 text-sm">
-                  Loading {year}; showing {loaded?.year} until ready…
-                </p>
-              )}
+                Loading {year}; showing {loaded?.year} until ready…
+              </p>
+            )}
+            {error ? (
+              <p role="alert" className="py-12 text-sm text-gray-500">
+                The flows could not be loaded.{" "}
+                <button
+                  className="underline"
+                  onClick={() => {
+                    setError(false);
+                    setRetry((value) => value + 1);
+                  }}
+                >
+                  Try again
+                </button>
+              </p>
+            ) : !graph ? (
+              <p role="status" className="py-12 text-sm text-gray-500">
+                Loading flows for {year}…
+              </p>
+            ) : (
               <SystemFlowDiagram
                 graph={graph}
                 columnControls={(
@@ -427,9 +421,23 @@ export function SystemFlows() {
                   />
                 ))}
               />
-            </div>
+            )}
+          </div>
+          {loaded && !pending && (
+            <p role="note" className="mt-3 text-sm text-gray-600">
+              {revenueCoverage(loaded.year)?.note}
+              {loaded.input.spending.availability?.total === false &&
+                " Organization expenditure totals are unavailable; geography is a separate reported series."}
+              {loaded.input.spending.availability?.goals === false &&
+                " Goal breakdown unavailable for this year; no SDG allocation is inferred."}
+              {sources &&
+                !sources.functions.meta.years.includes(loaded.year) &&
+                " Function breakdown unavailable for this year."}
+              {loaded.year < 2018 &&
+                " Function data uses the legacy classification before 2018."}
+            </p>
           )}
-        </>
+        </ChartFrame>
       )}
     </section>
   );

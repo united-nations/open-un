@@ -20,4 +20,4 @@ You can find out:
 - **How pooled funds are financed and used**, such as the funds administered by the Multi-Partner Trust Fund Office and through OCHA pooled funds (Pooled Funds).
 - **How the UN Secretariat is financed**, from its programme budget, its peacekeeping budget and its trust funds, and who contributes to each.
 
-Select any tile, bar or row to see the details. Use the year selector at the top of a page to see other years.
+Select any tile, bar or row to see the details. Use the year selector of a chart to see other years.

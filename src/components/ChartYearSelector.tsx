@@ -1,12 +1,7 @@
 "use client";
 
-import { CalendarDays } from "lucide-react";
 import { usePathname } from "next/navigation";
-import {
-  FinancialPanelPeriodSelector,
-  type FinancialPanelPeriodOption,
-} from "@un-eosg/ui/components/financial-panel-parts";
-import { YearPickerKeys } from "@/components/YearPickerKeys";
+import { FinancialFlowColumnSelect } from "@/components/FinancialFlowColumnSelect";
 import {
   BUDGET_STAGES,
   STAGE_LABELS,
@@ -24,18 +19,21 @@ export function yearLabel(year: number, kind: YearKind): string {
 }
 
 /**
- * The one year control of the data pages, at the end of the section tab row.
- * It lists the years of the current page, newest first. A selected year
- * without data on this page stays in the list, marked and not selectable.
+ * The year control in the header of each year-specific chart: the same
+ * bordered dropdown pill as the other header choices, without a label. All charts of
+ * a page show the page year, so every copy of this control changes all of
+ * them. It lists the years of the current page, newest first. A selected
+ * year without data on this page stays in the list, marked and not
+ * selectable.
  */
-export function GlobalYearSelector() {
+export function ChartYearSelector() {
   const page = pageYears(usePathname());
   const year = useGlobalYear();
   const stage = useBudgetStage();
   if (!page) return null;
   const withData = stageYears(page, stage);
   const listed = [...new Set([...page.years, year])].sort((a, b) => b - a);
-  const options: FinancialPanelPeriodOption[] = listed.map((item) => {
+  const options = listed.map((item) => {
     const missing = !page.years.includes(item);
     // Budget pages: a year with other stages only stays selectable.
     const otherStages =
@@ -55,24 +53,19 @@ export function GlobalYearSelector() {
       disabled: missing && item !== year,
     };
   });
+  const name = page.kind === "peacekeeping" ? "Financial year" : "Year";
+  // No visible label: the year in the pill speaks for itself, and the
+  // header controls stay quiet. The accessible name says what it is.
   return (
-    <div className="flex items-center gap-1.5">
-      <CalendarDays
-        aria-hidden
-        className="size-4 text-gray-500 max-[359px]:hidden sm:hidden"
+    <div className="shrink-0">
+      <FinancialFlowColumnSelect
+        compact
+        label={`${name}: ${yearLabel(year, page.kind)}`}
+        value={String(year)}
+        options={options}
+        onChange={(value) => setGlobalYear(Number(value))}
+        contentClassName="min-w-28"
       />
-      <span className="hidden text-sm text-gray-600 sm:inline">
-        {page.kind === "peacekeeping" ? "Financial year" : "Year"}
-      </span>
-      <YearPickerKeys>
-        <FinancialPanelPeriodSelector
-          label="Year of the data on all pages"
-          options={options}
-          selected={String(year)}
-          onChange={(value) => setGlobalYear(Number(value))}
-          variant="pill"
-        />
-      </YearPickerKeys>
     </div>
   );
 }

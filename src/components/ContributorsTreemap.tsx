@@ -1,12 +1,11 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { revenueCoverage } from "@/lib/revenueCoverage";
-import { negativeAmounts } from "@/lib/negativeAmounts";
-import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -60,6 +59,9 @@ import {
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const emptyMetadata: Entity[] = [];
@@ -105,7 +107,7 @@ function getContributionBreakdown(
 
 export function ContributorsTreemap() {
   const chartSearch = useChartSearch("contributors");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const yearRanges = useYearRanges();
   const years = yearRanges.donors.years;
   const [contributors, setContributors] = useState<Contributor[]>([]);
@@ -334,6 +336,7 @@ export function ContributorsTreemap() {
         key: `${contributor.name}:${contributor.category}`,
         label: getDisplayName(contributor.name),
         fullLabel: contributor.name,
+        keywords: memberStateKeywords(contributor.name),
         value: netTotal,
         color: byFunding ? KEY_ACTIVE_GROUP_COLOR : row.color,
         textColor:
@@ -462,7 +465,49 @@ export function ContributorsTreemap() {
     >[];
   }, [positiveContributors, toLeaf, byFunding]);
 
+  // The chart draws positive totals only. Contributors with a negative net
+  // total are rows of the List view, in the group and category of their
+  // tile, and open the same panel.
+  const negativeListItems = useMemo<RankedDetailItem[]>(
+    () =>
+      signedContributors.flatMap((contributor) => {
+        const total = getTotalContributions(contributor.contributions);
+        if (total >= 0) return [];
+        const rowKey: ContributorRow = isUnattributed(contributor)
+          ? "unattributed"
+          : isGovernmentBand(contributor)
+            ? "government"
+            : "non-government";
+        const row = ROWS[rowKey];
+        const color = byFunding ? KEY_ACTIVE_GROUP_COLOR : row.color;
+        const category = contributor.category || "Other";
+        return [
+          {
+            id: `negative:${contributor.name}:${contributor.category}`,
+            label: getDisplayName(contributor.name),
+            keywords: [
+              contributor.name,
+              ...memberStateKeywords(contributor.name),
+            ],
+            amount: total,
+            value: formatBudget(total),
+            color,
+            group: { key: rowKey, label: row.label, color },
+            subgroup:
+              rowKey === "non-government"
+                ? { key: category, label: category }
+                : undefined,
+            onOpen: () => open(contributor),
+          },
+        ];
+      }),
+    [signedContributors, byFunding, open],
+  );
+
   const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
+  const filtered =
+    organization !== "all" ||
+    !availableFunding.every(({ type }) => selectedFunding.includes(type));
 
   return (
     <div className="relative w-full" aria-busy={loading}>
@@ -474,6 +519,7 @@ export function ContributorsTreemap() {
         <>
           <GroupedTreemap<ContributorRow, string, Contributor, string>
             search={chartSearch}
+            yearControl={<ChartYearSelector />}
             narrowView="chart"
             listSegments
             listOptions={listOptions}
@@ -521,6 +567,10 @@ export function ContributorsTreemap() {
               </>
             }
             secondaryControls={<div ref={setKeyPanel} />}
+            additionalListItems={searchListItems(
+              negativeListItems,
+              chartSearch.value,
+            )}
             rows={rows.map((row) => ({
               ...row,
               value: signedContributors
@@ -544,7 +594,9 @@ export function ContributorsTreemap() {
                 label:
                   revenueCoverage(selectedYear)?.controls === false
                     ? "Partial reported revenue"
-                    : "Total revenue",
+                    : filtered
+                      ? "Matching revenue"
+                      : "Total revenue",
                 value: organizationUnavailable ? (
                   "Unavailable"
                 ) : (
@@ -589,14 +641,7 @@ export function ContributorsTreemap() {
                 ),
               },
             ]}
-            totalLabel={
-              organization === "all" &&
-              availableFunding.every(({ type }) =>
-                selectedFunding.includes(type),
-              )
-                ? "Total revenue"
-                : "Selected revenue"
-            }
+            totalLabel="Total revenue"
             plotClassName={BIG_CHART_HEIGHT_CLASS}
             showLeafValues
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
@@ -615,23 +660,10 @@ export function ContributorsTreemap() {
                         selectedFunding.includes(type),
                       )
                     ? "Select a financing instrument to show revenue."
-                    : "No contributors match the selected organizations, financing instruments."}
+                    : "No contributors match the selected organization and financing instruments."}
               </div>
             }
           />
-          {!organizationUnavailable && (
-            <NegativeAmountsNote
-              noun="contributors"
-              negatives={negativeAmounts(
-                signedContributors,
-                (item) => getTotalContributions(item.contributions),
-                (item) =>
-                  item.category && item.category !== item.name
-                    ? `${item.name} (${item.category})`
-                    : item.name,
-              )}
-            />
-          )}
         </>
       )}
 
@@ -639,7 +671,7 @@ export function ContributorsTreemap() {
         <div
           className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
-          <p className="text-lg text-gray-500">Loading contributors...</p>
+          <p className="text-sm text-gray-500">Loading contributors…</p>
         </div>
       )}
 
@@ -647,7 +679,7 @@ export function ContributorsTreemap() {
         <div
           className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
-          <p className="text-lg text-gray-500">No revenue data available</p>
+          <p className="text-sm text-gray-500">No revenue data is available.</p>
         </div>
       )}
 

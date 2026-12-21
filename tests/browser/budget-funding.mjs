@@ -52,7 +52,7 @@ try {
   );
   assert.ok(
     (await sidebar.innerText()).includes(
-      "Gaps do not represent zero expenditure",
+      "A gap in a line means the source has no figure for that year.",
     ),
   );
   await sidebar.screenshot({ path: "audits/browser/eosg-2025-funding.png" });

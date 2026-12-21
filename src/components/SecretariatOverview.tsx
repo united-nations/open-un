@@ -1,6 +1,5 @@
 "use client";
-import { negativeAmounts } from "@/lib/negativeAmounts";
-import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SHOW_SECRETARIAT_ENTITY_CATEGORIES } from "@/lib/featureFlags";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
@@ -47,6 +46,8 @@ import type {
   SecretariatOverviewEntity,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 import { signedParts } from "@/lib/signedParts";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -87,7 +88,7 @@ interface OverviewTile {
 
 export function SecretariatOverview() {
   const chartSearch = useChartSearch("entities");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const [entityNames, setEntityNames] = useState<Record<string, string>>({});
   useEffect(() => {
     let active = true;
@@ -349,6 +350,68 @@ export function SecretariatOverview() {
     }
     return builtRows;
   }, [current, entityNames, openEntity, tiles, byFunding, fundingSplit]);
+  // The chart draws positive tiles only. An entity amount below zero (per
+  // priority area for a split entity) is a row of the List view, in the
+  // priority area (and entity category) of its tile, and opens the same
+  // panel.
+  const negativeListItems = useMemo<RankedDetailItem[]>(() => {
+    if (!current) return [];
+    return current.entities.flatMap((entity) => {
+      const cells = entity.cells.filter((cell) =>
+        fundingSet.has(cell.funding_source),
+      );
+      if (!cells.length) return [];
+      const placements = entity.split_across_priorities
+        ? current.meta.priorities.map((placement) => ({
+            id: `${entity.code}-${placement}`,
+            placement,
+            amount: sumCells(
+              cells.filter((cell) => cell.priority_area === placement),
+            ),
+          }))
+        : [
+            {
+              id: entity.code,
+              placement: entity.primary_priority,
+              amount: sumCells(cells),
+            },
+          ];
+      const shortName =
+        entity.code === "STA"
+          ? "Staff Assessment"
+          : entityShortName(entity.code);
+      const fullName = entity.name || entityNames[entity.code] || undefined;
+      return placements
+        .filter(({ amount }) => amount < 0)
+        .map(({ id, placement, amount }) => {
+          const color = byFunding
+            ? KEY_ACTIVE_GROUP_COLOR
+            : priorityAreaColor(placement);
+          return {
+            id: `negative:${id}`,
+            label:
+              entity.name && entity.name !== entityShortName(entity.code)
+                ? `${entity.name} (${entityShortName(entity.code)})`
+                : shortName,
+            keywords: fullName ? [fullName, shortName] : [shortName],
+            amount,
+            value: formatBudget(amount),
+            color,
+            group: { key: placement, label: placement, color },
+            subgroup: SHOW_SECRETARIAT_ENTITY_CATEGORIES
+              ? {
+                  key: entity.group,
+                  label: current.meta.groups[entity.group].label,
+                }
+              : undefined,
+            onOpen: () => {
+              setSelectedTileId(id);
+              openEntity(entity);
+            },
+          };
+        });
+    });
+  }, [current, entityNames, fundingSet, byFunding, openEntity]);
   const selectedTileKey =
     tiles.find(
       (tile) => tile.id === selectedTileId && tile.entity.code === openCode,
@@ -406,7 +469,7 @@ export function SecretariatOverview() {
   if (!current && !error) {
     return (
       <>
-        <div className="flex h-[650px] items-center justify-center bg-gray-50 text-gray-500">
+        <div className="flex h-[650px] items-center justify-center bg-gray-50 text-sm text-gray-500">
           Loading Secretariat expenditure…
         </div>
         {panel}
@@ -416,7 +479,7 @@ export function SecretariatOverview() {
   if (!current) {
     return (
       <>
-        <div className="flex h-80 items-center justify-center bg-red-50 text-red-700">
+        <div className="flex h-80 items-center justify-center bg-red-50 text-sm text-red-700">
           {error}
         </div>
         {panel}
@@ -432,6 +495,7 @@ export function SecretariatOverview() {
       />
       <GroupedTreemap<string, SecretariatGroup, OverviewTile, never>
         search={chartSearch}
+        yearControl={<ChartYearSelector />}
         narrowView="chart"
         listSegments
         // One row: Chart / List as a small icon toggle at the very left,
@@ -460,6 +524,10 @@ export function SecretariatOverview() {
           />
         }
         secondaryControls={<div ref={setKeyPanel} />}
+        additionalListItems={searchListItems(
+          negativeListItems,
+          chartSearch.value,
+        )}
         rows={rows
           .map((row) => ({
             ...row,
@@ -482,7 +550,10 @@ export function SecretariatOverview() {
         summaries={[
           {
             key: "net",
-            label: "Total",
+            label:
+              activeFunding.length < BUDGET_FUNDING_SOURCES.length
+                ? "Matching expenditure"
+                : "Total expenditure",
             value: (
               <SrcAggregate
                 partsId={partsId(
@@ -521,7 +592,8 @@ export function SecretariatOverview() {
             ),
           },
         ]}
-        totalLabel="Total"
+        totalLabel="Total expenditure"
+        showLeafValues
         plotClassName={BIG_CHART_HEIGHT_CLASS}
         formatValue={formatBudget}
         formatAccessibleValue={formatBudget}
@@ -530,14 +602,6 @@ export function SecretariatOverview() {
             No entities match the active filters.
           </div>
         }
-      />
-      <NegativeAmountsNote
-        noun="entity amounts"
-        negatives={negativeAmounts(
-          signedAmounts,
-          (item) => item.amount,
-          (item) => `${item.label} · ${item.group}`,
-        )}
       />
 
       {panel}

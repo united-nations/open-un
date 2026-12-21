@@ -8,14 +8,12 @@ import {
   SecondaryHeader,
   type SecondaryHeaderLinkProps,
 } from "@un-eosg/ui/components/secondary-header";
-import { GlobalYearSelector } from "@/components/GlobalYearSelector";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useCarriedQuery } from "@/lib/globalYear";
 import type { SectionNavItem } from "@/lib/navigation";
 
 function normalizePath(pathname: string) {
@@ -34,7 +32,7 @@ const MORE_CLASS =
 /** The active page as the trigger of one menu, when no tab fits beside it. */
 const COLLAPSED_CLASS =
   "-ms-3 flex min-w-0 items-center gap-1 border-b-2 border-un-blue py-3 text-sm font-semibold whitespace-nowrap text-un-blue-text";
-/** The gap between the tab list and the controls at the end of the row. */
+/** The gap between the tab list and the "More" menu. */
 const ROW_GAP = 12;
 // The "More" trigger sits ROW_GAP after the list; -ms-3 removes that gap, so
 // it is spaced like a tab.
@@ -94,25 +92,22 @@ export function SectionSubnav({
   const activeIndex = activeItem ? items.indexOf(activeItem) : -1;
   const wrapper = useRef<HTMLDivElement>(null);
   const measure = useRef<HTMLDivElement>(null);
-  const yearBox = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState<ReadonlySet<number> | "collapsed" | null>(
     null,
   );
 
-  // Tabs that do not fit beside the year control go into a "More" menu, so
-  // the row never scrolls (e.g. when the side panel narrows the page).
+  // Tabs that do not fit go into a "More" menu, so the row never scrolls
+  // (e.g. when the side panel narrows the page).
   useLayoutEffect(() => {
     const row = wrapper.current?.querySelector("nav")?.parentElement;
     const labels = measure.current;
     if (!row || !labels) return;
     const update = () => {
       const style = getComputedStyle(row);
-      const year = yearBox.current?.getBoundingClientRect().width ?? 0;
       const available =
         row.clientWidth -
         parseFloat(style.paddingLeft) -
         parseFloat(style.paddingRight) -
-        (year > 0 ? year + ROW_GAP : 0) -
         2;
       const widths = Array.from(
         labels.children,
@@ -129,7 +124,6 @@ export function SectionSubnav({
     });
     const observer = new ResizeObserver(update);
     observer.observe(row);
-    if (yearBox.current) observer.observe(yearBox.current);
     return () => {
       mounted = false;
       observer.disconnect();
@@ -191,9 +185,9 @@ export function SectionSubnav({
     };
   }, [activeItem?.href, nested]);
 
-  const carried = useCarriedQuery();
+  // Tab links do not carry the year: each page opens on its latest year.
   const renderLink = ({ href, ...props }: SecondaryHeaderLinkProps) => (
-    <Link href={`${href}${carried}`} {...props} />
+    <Link href={href} {...props} />
   );
 
   const more = hidden.length > 0 && (
@@ -211,7 +205,7 @@ export function SectionSubnav({
         {(collapsed ? items : hidden).map((item) => (
           <DropdownMenuItem key={item.href} asChild>
             <Link
-              href={`${item.href}${carried}`}
+              href={item.href}
               aria-current={item === activeItem ? "page" : undefined}
               className={
                 item === activeItem
@@ -225,11 +219,6 @@ export function SectionSubnav({
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-  );
-  const year = nested ? null : (
-    <div ref={yearBox} className="ms-auto shrink-0">
-      <GlobalYearSelector />
-    </div>
   );
 
   return (
@@ -255,11 +244,8 @@ export function SectionSubnav({
         activeHref={activeItem?.href}
         renderLink={renderLink}
         trailing={
-          more || year ? (
-            <div className="flex w-full items-center gap-3">
-              {more}
-              {year}
-            </div>
+          more ? (
+            <div className="flex w-full items-center gap-3">{more}</div>
           ) : undefined
         }
         className={

@@ -16,7 +16,6 @@ import {
   visibleSystemNav,
   type SectionNavItem,
 } from "@/lib/navigation";
-import { useCarriedQuery } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -136,10 +135,8 @@ export function SiteHeader() {
   }, []);
   const pathname = usePathname();
   usePanelSpaceOnRoute(pathname);
-  // The two data sections keep the year and stage the reader set.
-  const carried = useCarriedQuery();
-  const sectionHref = (href: string) =>
-    withBase(href.startsWith("/about") ? href : `${href}${carried}`);
+  // Section links do not carry the year: each page opens on its latest year.
+  const sectionHref = (href: string) => withBase(href);
   const activePath = pathname.replace(/\/$/, "") || "/";
   const activeItem = navItems.find(
     (item) =>

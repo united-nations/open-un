@@ -8,13 +8,9 @@ import {
   type RefObject,
 } from "react";
 import { DetailDrawer as BaseDetailDrawer } from "@un-eosg/ui/components/detail-drawer";
-import { markPanelUserAction, PANEL_HASH_EVENT } from "@/hooks/useDeepLink";
+import { markPanelUserAction } from "@/hooks/useDeepLink";
 import { PANEL_FOCUS } from "@/lib/featureFlags";
-import {
-  endPanelLanding,
-  isPanelLanding,
-  panelFocusPath,
-} from "@/lib/panelHistory";
+import { panelFocusPath } from "@/lib/panelHistory";
 
 export { DrawerTitle } from "@un-eosg/ui/components/detail-drawer";
 
@@ -34,6 +30,17 @@ function insidePanel(target: EventTarget | null) {
   return target instanceof Element && target.closest(PANEL_SELECTOR) !== null;
 }
 
+/** A press on something that acts by itself (a link, a tile, a control). */
+const CLICKABLE =
+  "a, button, input, select, textarea, label, summary, [role='button'], [role='link'], [role='tab'], [role='option'], [tabindex]:not([tabindex='-1'])";
+function onClickable(target: EventTarget | null) {
+  return target instanceof Element && target.closest(CLICKABLE) !== null;
+}
+
+function isWide() {
+  return typeof window !== "undefined" && window.matchMedia(SIDE_QUERY).matches;
+}
+
 /** Counts focus starts, so a fade-out does not undo a newer focus. */
 let focusGeneration = 0;
 
@@ -47,25 +54,16 @@ function clearFocusMarks() {
   delete document.documentElement.dataset.panelFocus;
 }
 
-function landsWithFocus() {
-  return (
-    PANEL_FOCUS &&
-    typeof window !== "undefined" &&
-    window.matchMedia(SIDE_QUERY).matches &&
-    isPanelLanding(window.location.hash)
-  );
-}
-
 /**
- * Panel focus (feature flag `panelFocus`): a panel the reader lands on (link
- * with its hash, or the site search) is primary, the chart that owns it
- * secondary, and the rest of the page is dimmed (panel-focus.css). The dim
- * ends when the panel closes, on the first pointer press or Tab focus outside
- * the panel, or when another panel opens. Panels outside a page body (such
- * as those of PanelHosts) do not dim the page.
+ * Panel focus (feature flag `panelFocus`): while a side panel is open on a
+ * wide screen, the chart that owns it keeps full emphasis and the rest of the
+ * site (other page content, header and footer) is dimmed (panel-focus.css).
+ * The dim stays while the panel is open: another tile switches the panel, a
+ * click outside closes it (useCloseOnOutsidePress). Panels outside a page
+ * body (such as those of PanelHosts) do not dim the page.
  */
 function usePanelFocus(anchor: RefObject<HTMLSpanElement | null>) {
-  const [focusing, setFocusing] = useState(landsWithFocus);
+  const [focusing] = useState(() => PANEL_FOCUS && isWide());
   useEffect(() => {
     if (!focusing) return;
     const main = document.getElementById("main-content");
@@ -77,42 +75,12 @@ function usePanelFocus(anchor: RefObject<HTMLSpanElement | null>) {
 
     const generation = ++focusGeneration;
     clearFocusMarks();
-    for (const node of found.path)
+    // Up to <body>: the header and footer, siblings of main, dim as well.
+    for (const node of [...found.path, document.body])
       node.setAttribute("data-panel-focus-path", "");
     found.owner.setAttribute("data-panel-focus-source", "");
     document.documentElement.dataset.panelFocus = "on";
-
-    const dismiss = () => {
-      endPanelLanding();
-      setFocusing(false);
-    };
-    let tabbing = false;
-    const onPointerDown = (event: PointerEvent) => {
-      tabbing = false;
-      if (!insidePanel(event.target)) dismiss();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      tabbing = event.key === "Tab";
-    };
-    // Only keyboard focus: the panel and the search move focus themselves.
-    const onFocusIn = (event: FocusEvent) => {
-      if (tabbing && !insidePanel(event.target)) dismiss();
-    };
-    const onPanelChange = () => {
-      if (!isPanelLanding(window.location.hash)) dismiss();
-    };
-    const panelEvents = ["hashchange", "popstate", PANEL_HASH_EVENT] as const;
-    document.addEventListener("pointerdown", onPointerDown, true);
-    document.addEventListener("keydown", onKeyDown, true);
-    document.addEventListener("focusin", onFocusIn);
-    for (const type of panelEvents)
-      window.addEventListener(type, onPanelChange);
     return () => {
-      document.removeEventListener("pointerdown", onPointerDown, true);
-      document.removeEventListener("keydown", onKeyDown, true);
-      document.removeEventListener("focusin", onFocusIn);
-      for (const type of panelEvents)
-        window.removeEventListener(type, onPanelChange);
       if (generation !== focusGeneration) return;
       // Fade back in, then remove the marks (unless a newer focus started).
       document.documentElement.dataset.panelFocus = "off";
@@ -122,6 +90,57 @@ function usePanelFocus(anchor: RefObject<HTMLSpanElement | null>) {
     };
   }, [anchor, focusing]);
   return focusing;
+}
+
+/**
+ * On wide screens, a click outside the panel on nothing clickable closes the
+ * panel. Clickable things (other tiles, links, controls) keep their own
+ * action.
+ */
+function useCloseOnOutsidePress(close: () => void) {
+  const closeRef = useRef(close);
+  useEffect(() => {
+    closeRef.current = close;
+  }, [close]);
+  useEffect(() => {
+    let start: { x: number; y: number } | null = null;
+    const onPointerDown = (event: PointerEvent) => {
+      start = { x: event.clientX, y: event.clientY };
+    };
+    // A click, not a press: a drag, a pan or a text selection is not a close.
+    const onClick = (event: MouseEvent) => {
+      const from = start;
+      start = null;
+      if (!isWide() || event.button !== 0 || !from) return;
+      if (Math.hypot(event.clientX - from.x, event.clientY - from.y) > 4)
+        return;
+      if (window.getSelection()?.toString()) return;
+      if (!keepsPanel(event.target)) closeRef.current();
+    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("click", onClick);
+    };
+  }, []);
+}
+
+/**
+ * Targets that keep the panel open on a click: the panel, anything that acts
+ * by itself, layers opened from the panel (popovers, lists, tooltips), chart
+ * marks (SVG, such as map bubbles) and the page's own scroll bar.
+ */
+function keepsPanel(target: EventTarget | null) {
+  if (!(target instanceof Element)) return true;
+  if (target === document.documentElement) return true;
+  return (
+    insidePanel(target) ||
+    onClickable(target) ||
+    target.closest(
+      "[data-radix-popper-content-wrapper], [role='dialog'], [role='listbox'], [role='tooltip'], [role='menu'], svg, canvas",
+    ) !== null
+  );
 }
 
 /**
@@ -145,6 +164,11 @@ export function DetailDrawer({
   }, []);
   const anchor = useRef<HTMLSpanElement | null>(null);
   const focusing = usePanelFocus(anchor);
+  const close = () => {
+    markPanelUserAction();
+    onClose();
+  };
+  useCloseOnOutsidePress(close);
   return (
     <>
       {/* The drawer is portalled to <body>; this marks where its owner is. */}
@@ -152,11 +176,8 @@ export function DetailDrawer({
       <BaseDetailDrawer
         layout="responsive"
         {...props}
-        onClose={() => {
-          // Escape is handled outside the panel's own events.
-          markPanelUserAction();
-          onClose();
-        }}
+        // Escape is handled outside the panel's own events.
+        onClose={close}
       />
     </>
   );

@@ -59,7 +59,6 @@ export function geographicSubregion(geography: {
  */
 const isProcessingNote = (note: string) =>
   note.startsWith("Source classification conflict");
-const MARKER_SENTENCE = /\s*The ocean marker is a display position only\.$/;
 const isMarkerNote = (note: string) =>
   note.startsWith("Illustrative regional marker") ||
   note.startsWith("Marker shifted") ||
@@ -71,10 +70,9 @@ export const tooltipNotes = (notes: readonly string[] | undefined) =>
 
 /** Notes for the location sidebar: no processing or map-position notes. */
 export const sidebarNotes = (notes: readonly string[] | undefined) =>
-  (notes ?? [])
-    .filter((note) => !isProcessingNote(note) && !isMarkerNote(note))
-    .map((note) => note.replace(MARKER_SENTENCE, ""))
-    .filter(Boolean);
+  (notes ?? []).filter(
+    (note) => !isProcessingNote(note) && !isMarkerNote(note),
+  );
 
 /**
  * Year-scoped scope labels of organization keys in location rows. In some

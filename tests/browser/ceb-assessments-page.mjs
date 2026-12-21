@@ -127,7 +127,7 @@ try {
         exact: true,
       })
       .waitFor();
-    // The year control is the global selector in the tab row.
+    // The year control sits in the chart header (yearSelector).
     const [groupBox, legendBox, displayBox, regionBox] = await Promise.all(
       [grouping, legend, display, regionFilter].map((control) =>
         control.boundingBox(),

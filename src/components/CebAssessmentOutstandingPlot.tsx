@@ -23,6 +23,8 @@ import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
 } from "@/components/charts/trendLayout";
+import { hasLineGaps } from "@/components/charts/trendCoverage";
+import { TrendGapNote } from "@/components/charts/TrendGapNote";
 
 export function CebAssessmentOutstandingPlot({
   history,
@@ -102,6 +104,7 @@ export function CebAssessmentOutstandingPlot({
           />
         </ComposedChart>
       </ResponsiveContainer>
+      <TrendGapNote show={!multiple && hasLineGaps(points, ["trend"])} />
       <div className="sr-only focus-within:not-sr-only focus-within:mt-3 focus-within:max-w-full focus-within:overflow-x-auto">
         <table className="w-full text-left text-xs">
           <caption>{label}, nominal US dollars</caption>

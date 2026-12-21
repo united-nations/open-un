@@ -32,17 +32,18 @@ try {
     "Subregional",
     "Country-level",
   ]);
+  // Map bubbles only: the Global box over the map draws its own circle.
+  const bubbles = map.locator("svg:not([data-map-legend-circle]) circle");
+  const globalBox = map.locator("[data-map-overlay-point]");
   const snapshot = () =>
-    map
-      .locator("svg circle")
-      .evaluateAll((circles) =>
-        Object.fromEntries(
-          circles.map((circle) => [
-            circle.parentElement.getAttribute("transform"),
-            Number(circle.getAttribute("r")),
-          ]),
-        ),
-      );
+    bubbles.evaluateAll((circles) =>
+      Object.fromEntries(
+        circles.map((circle) => [
+          circle.parentElement.getAttribute("transform"),
+          Number(circle.getAttribute("r")),
+        ]),
+      ),
+    );
   await page.waitForTimeout(700);
   assert.equal(
     await map
@@ -52,18 +53,20 @@ try {
     "rgb(243, 244, 246)",
   );
   assert.equal(
-    await map
-      .locator("svg circle")
+    await bubbles
       .first()
       .evaluate((circle) => getComputedStyle(circle).fillOpacity),
     "0.28",
   );
   const before = await snapshot();
   assert.ok(Object.keys(before).length > 100);
+  // Global expenditure is a box over the map, not a bubble.
+  assert.equal(await globalBox.innerText(), "Global");
   await levels.getByRole("button", { name: "Global", exact: true }).click();
   await page.waitForTimeout(700);
+  assert.equal(await globalBox.count(), 0);
   const withoutGlobal = await snapshot();
-  assert.ok(Object.keys(withoutGlobal).length < Object.keys(before).length);
+  assert.equal(Object.keys(withoutGlobal).length, Object.keys(before).length);
   for (const [position, radius] of Object.entries(withoutGlobal)) {
     assert.ok(
       Math.abs(radius - before[position]) < 0.001,
@@ -89,7 +92,7 @@ try {
   const expectRadius = async (expected) => {
     await page.waitForFunction((radius) => {
       const circles = document.querySelectorAll(
-        '[data-testid="locations-map"] svg circle',
+        '[data-testid="locations-map"] svg:not([data-map-legend-circle]) circle',
       );
       return [...circles].some(
         (circle) => Math.abs(Number(circle.getAttribute("r")) - radius) < 0.001,

@@ -1,13 +1,15 @@
 import { RelatedDataPages } from "@/components/RelatedDataPages";
 import { SystemPageSources } from "@/components/PageSources";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DeferredChart } from "@/components/DeferredChart";
 import { ContributorTrendsChart } from "@/components/ContributorTrendsChart";
 import { ContributorsTreemap } from "@/components/ContributorsTreemap";
 import { CebMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
-import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
+import { RelatedPageNote } from "@/components/RelatedPageNote";
+import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
 
 export const metadata: Metadata = {
   title: "UN System Contributors",
@@ -26,7 +28,15 @@ export default function SystemContributorsPage() {
       />
       <PageBody>
         <ContributorsTreemap />
-        <CebAssessmentRevenueNote />
+        <RelatedPageNote href={SYSTEM_ASSESSMENTS_PATH}>
+          Contributions are revenue on an accrual basis, as in each
+          organization’s financial statements. Assessed contributions count in
+          the year they are due, whether or not they are paid. The{" "}
+          <Link href={SYSTEM_ASSESSMENTS_PATH}>
+            Assessed Contributions page
+          </Link>{" "}
+          shows payments and outstanding balances.
+        </RelatedPageNote>
         <div className="mt-12">
           <DeferredChart
             id="contributor-trends"

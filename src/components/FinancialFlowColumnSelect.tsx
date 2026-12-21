@@ -21,7 +21,13 @@ export function FinancialFlowColumnSelect({
 }: {
   label: string;
   value: string;
-  options: readonly { value: string; label: string; disabled?: boolean }[];
+  options: readonly {
+    value: string;
+    label: string;
+    /** A second, gray line in the list (not in the button). */
+    description?: string;
+    disabled?: boolean;
+  }[];
   onChange: (value: string) => void;
   compact?: boolean;
   /**
@@ -84,7 +90,16 @@ export function FinancialFlowColumnSelect({
               disabled={option.disabled}
               className="cursor-pointer py-2 focus:bg-gray-50 focus:text-black data-[state=checked]:bg-gray-100"
             >
-              {option.label}
+              {option.description ? (
+                <span className="flex flex-col">
+                  <span>{option.label}</span>
+                  <span className="text-xs text-gray-600">
+                    {option.description}
+                  </span>
+                </span>
+              ) : (
+                option.label
+              )}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>

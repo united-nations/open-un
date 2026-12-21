@@ -1,11 +1,12 @@
 /**
- * The calendar years that each data page has (global year plan v4). The
- * selector in the section tab row lists these years; a page shows a notice
- * for any other year. Peacekeeping datasets are converted from their
+ * The calendar years that each data page has. The year control of each
+ * chart lists these years; a page opens on its latest year and shows a
+ * notice for any other year. Peacekeeping datasets are converted from their
  * cycle key to the calendar year in which the cycle ends.
  */
 import manifest from "../../public/data/manifest.json";
 import type { BudgetStage } from "@/lib/globalYear";
+import { DEFAULT_YEAR } from "@/lib/yearParam";
 import { peacekeepingCalendarYear } from "@/lib/fiscalYears";
 import { CEB_ASSESSMENT_DETAIL_YEARS } from "@/lib/cebAssessments";
 
@@ -98,6 +99,21 @@ export function pageYears(pathname: string): PageYears | undefined {
 /** The years of a budget page for one stage, or all its years. */
 export function stageYears(page: PageYears, stage: BudgetStage): number[] {
   return page.stages?.[stage] ?? page.years;
+}
+
+/**
+ * The year in which a page opens without `?year=`: the latest year of the
+ * page (budget pages: the latest year of the stage). Off data pages, and on
+ * a page without years, DEFAULT_YEAR.
+ */
+export function defaultPageYear(
+  page: PageYears | undefined,
+  stage: BudgetStage,
+): number {
+  if (!page) return DEFAULT_YEAR;
+  const years = stageYears(page, stage);
+  const list = years.length ? years : page.years;
+  return list.length ? Math.max(...list) : DEFAULT_YEAR;
 }
 
 const STAGE_ORDER: readonly BudgetStage[] = [

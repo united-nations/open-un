@@ -274,6 +274,7 @@ export function OchaFundsSidebar({
               }))}
             />
             <FinancingInstrumentChart
+              yearSelect
               data={data.annual.map((annual) => ({
                 year: String(annual.year),
                 amount: annual.funds[fundId]?.[trendMetric] ?? null,

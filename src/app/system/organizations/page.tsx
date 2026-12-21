@@ -10,6 +10,12 @@ import { CebMethodologyLink } from "@/components/Methodology";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { SHOW_STAFF } from "@/lib/featureFlags";
+import Link from "next/link";
+import { RelatedPageNote } from "@/components/RelatedPageNote";
+import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
+import { ASSESSMENT_GROUP, pageHref, viewSearch } from "@/lib/viewParams";
+
+const byOrganization = viewSearch(ASSESSMENT_GROUP, "organizations");
 
 export const metadata: Metadata = {
   title: "UN System Organizations",
@@ -34,27 +40,33 @@ export default function SystemOrganizationsPage() {
         description={`The UN System brings together agencies, funds, programmes and the Secretariat. Compare their revenue, expenditure${SHOW_STAFF ? " and staff" : ""}, and see how these change over time.`}
       />
       <PageBody>
-        <OrganizationsOverview>
+        <OrganizationsOverview
+          revenueNote={
+            <RelatedPageNote
+              href={SYSTEM_ASSESSMENTS_PATH}
+              search={byOrganization}
+            >
+              Assessed contributions count as revenue in the year they are due,
+              whether or not they are paid. The{" "}
+              <Link href={pageHref(SYSTEM_ASSESSMENTS_PATH, byOrganization)}>
+                Assessed Contributions page
+              </Link>{" "}
+              shows payments and outstanding balances by organization.
+            </RelatedPageNote>
+          }
+        >
           <p>
-            The groups in the chart are based on the official{" "}
-            <a href="https://sdgs.un.org/sites/default/files/2025-05/un_system_chart.pdf">
+            The groups in the chart follow the{" "}
+            <a
+              href="https://systemchart.un.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               UN System Chart
             </a>
-            . Organizations that the UN System Chart does not show, or shows
-            only as subsidiary bodies, are placed in one of these groups.
-          </p>
-          <p>
-            The World Bank Group and the International Monetary Fund (IMF) are
-            specialized agencies of the UN system. CEB Financial Statistics do
-            not include them, so they are not in this chart. See the{" "}
-            <a href="https://www.worldbank.org/en/about/annual-report/financial-summary">
-              World Bank Group’s financial summary
-            </a>{" "}
-            and the{" "}
-            <a href="https://www.imf.org/en/data/imf-finances">
-              IMF’s financial reports
-            </a>
-            .
+            . The relevant rules of the organization concerned should be
+            consulted in order to establish the legal status, functions, and
+            reporting lines of each entity.
           </p>
         </OrganizationsOverview>
         <div className="mt-12">

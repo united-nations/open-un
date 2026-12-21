@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 
 import { useCallback, useState } from "react";
@@ -26,17 +27,21 @@ import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useViewParam } from "@/hooks/useViewParam";
+import { ASSESSMENT_GROUP } from "@/lib/viewParams";
+import { searchListItems } from "@/lib/listFilter";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
 
 const colors = CEB_ASSESSMENT_COLORS;
 
 export function CebAssessmentsTreemap() {
-  const chartSearch = useChartSearch("names");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const { years } = useYearRanges().cebAssessments;
   const year = useGlobalYear();
   const hasYearData = years.includes(year);
-  const [view, setView] = useState<"contributors" | "organizations">(
-    "contributors",
+  const [view, setView] = useViewParam(ASSESSMENT_GROUP);
+  const chartSearch = useChartSearch(
+    view === "organizations" ? "organizations" : "contributors",
   );
   const [showCurrent, setShowCurrent] = useState(true);
   const [showPrior, setShowPrior] = useState(true);
@@ -110,6 +115,7 @@ export function CebAssessmentsTreemap() {
     return {
       key: contributor.id,
       label: contributor.name,
+      keywords: memberStateKeywords(contributor.name),
       value: assessed,
       layoutValue,
       color: "#fff",
@@ -195,6 +201,7 @@ export function CebAssessmentsTreemap() {
       </div>
       <GroupedTreemap
         search={chartSearch}
+        yearControl={<ChartYearSelector />}
         // Filter and colour key: directly above the chart, below search.
         secondaryControls={
           <div
@@ -238,27 +245,30 @@ export function CebAssessmentsTreemap() {
         listOptions={listOptions}
         viewControlPlacement="start"
         rows={[{ key: "assessments", label: "Assessments", leaves }]}
-        additionalListItems={matches
-          .filter((group) => !hasArea(group))
-          .map((group) => ({
-            id: group.id,
-            label: group.name,
-            amount: group.assessed.value ?? 0,
-            value: formatAssessmentAmount(group.assessed),
-            description: [
-              ...(showCurrent
-                ? [
-                    `${measures.current.label}: ${formatAssessmentAmount(group.current)}`,
-                  ]
-                : []),
-              ...(showPrior
-                ? [
-                    `${measures.prior.label}: ${formatAssessmentAmount(group.prior)}`,
-                  ]
-                : []),
-            ].join(". "),
-            onOpen: () => open(group.id),
-          }))}
+        additionalListItems={searchListItems(
+          matches
+            .filter((group) => !hasArea(group))
+            .map((group) => ({
+              id: group.id,
+              label: group.name,
+              amount: group.assessed.value ?? 0,
+              value: formatAssessmentAmount(group.assessed),
+              description: [
+                ...(showCurrent
+                  ? [
+                      `${measures.current.label}: ${formatAssessmentAmount(group.current)}`,
+                    ]
+                  : []),
+                ...(showPrior
+                  ? [
+                      `${measures.prior.label}: ${formatAssessmentAmount(group.prior)}`,
+                    ]
+                  : []),
+              ].join(". "),
+              onOpen: () => open(group.id),
+            })),
+          chartSearch.value,
+        )}
         layout={{ leafGap: 1.5 }}
         showRowLabels={false}
         selectedId={selectedId}
@@ -308,14 +318,14 @@ export function CebAssessmentsTreemap() {
           ) : undefined
         }
         emptyContent={
-          <div className="flex h-full items-center justify-center text-sm text-gray-600">
+          <div className="flex h-full items-center justify-center text-sm text-gray-500">
             {loading
               ? "Loading assessments…"
               : error
                 ? "Assessments could not be loaded."
                 : showPrior
-                  ? "No positive assessments or earlier-year payments."
-                  : "No positive assessments."}
+                  ? "No positive assessments or earlier-year payments are reported."
+                  : "No positive assessments are reported."}
           </div>
         }
       />

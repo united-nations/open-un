@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 
@@ -9,6 +10,7 @@ import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
+import { FunctionInfo } from "@/components/FunctionDefinitionsHint";
 import { YearNotice } from "@/components/YearNotice";
 import { useYearResource } from "@/hooks/useYearResource";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -86,6 +88,7 @@ export function FunctionGeographyChart() {
         <ChartFrame
           header={
             <ChartHeader
+              yearControl={<ChartYearSelector />}
               summaries={[
                 {
                   key: "total",
@@ -153,15 +156,18 @@ export function FunctionGeographyChart() {
                             {column.key === "unreported" ? (
                               column.label
                             ) : (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  navigateToSidebar("function", column.key)
-                                }
-                                className="text-left hover:text-un-blue hover:underline"
-                              >
-                                {column.label}
-                              </button>
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    navigateToSidebar("function", column.key)
+                                  }
+                                  className="text-left hover:text-un-blue hover:underline"
+                                >
+                                  {column.label}
+                                </button>
+                                <FunctionInfo functionKey={column.key} />
+                              </>
                             )}
                           </h3>
                           <p className="mt-1 text-sm tabular-nums">

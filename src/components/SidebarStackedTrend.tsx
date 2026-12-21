@@ -8,10 +8,7 @@ import {
 import type { BudgetNodeSource } from "@/types";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FUNDING_SOURCES } from "@/lib/budgetGroupings";
-import {
-  hasReportingGaps,
-  yearsWithData,
-} from "@/components/charts/trendCoverage";
+import { yearsWithData } from "@/components/charts/trendCoverage";
 
 export type { FinancingInstrumentDataPoint, FinancingSeries };
 
@@ -36,7 +33,6 @@ export function SidebarStackedTrend({
   valueFormatter,
   currencyLabel,
   accessibleTableLabel = "Funding-source trend",
-  measureLabel = "expenditure",
 }: {
   heading?: string;
   headingClassName?: string;
@@ -47,8 +43,6 @@ export function SidebarStackedTrend({
   valueFormatter?: (value: number) => string;
   currencyLabel?: string;
   accessibleTableLabel?: string;
-  /** What the amounts measure, for the gaps note ("approved regular budget"). */
-  measureLabel?: string;
   tooltipSources?: (year: string, visibleKeys: string[]) => BudgetNodeSource[];
 }) {
   if (data === null) {
@@ -83,6 +77,7 @@ export function SidebarStackedTrend({
       {heading && <h3 className={headingClassName}>{heading}</h3>}
       <div className={heading ? "mt-3" : undefined}>
         <FinancingInstrumentChart
+          yearSelect
           data={data}
           series={series}
           showLegend={showLegend}
@@ -94,15 +89,6 @@ export function SidebarStackedTrend({
           accessibleTableLabel={accessibleTableLabel}
         />
       </div>
-      {hasReportingGaps(
-        data,
-        series.map((item) => item.key),
-      ) && (
-        <p className="mt-2 text-xs text-gray-500" role="status">
-          Some observations are unavailable. Gaps do not represent zero{" "}
-          {measureLabel.toLowerCase()}.
-        </p>
-      )}
     </section>
   );
 }

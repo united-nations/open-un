@@ -646,6 +646,7 @@ export function EntitySidebar({
                   {financingTrendData.length > 0 && (
                     <div className="mt-3">
                       <FinancingInstrumentChart
+                        yearSelect
                         data={financingTrendData}
                         compact
                         showLegend={false}
@@ -792,7 +793,7 @@ export function EntitySidebar({
                 )}
                 {loadingSpending ? (
                   <p className="mt-2 text-sm text-gray-500">
-                    Loading expenditure data...
+                    Loading expenditure data…
                   </p>
                 ) : (
                   <div className="mt-2 space-y-1.5">
@@ -858,7 +859,7 @@ export function EntitySidebar({
               </p>
               {loadingSpending ? (
                 <p className="mt-2 text-sm text-gray-500">
-                  Loading expenditure data...
+                  Loading expenditure data…
                 </p>
               ) : (
                 <div className="mt-2 space-y-1.5">
@@ -911,7 +912,7 @@ export function EntitySidebar({
                 Impact
               </FinancialPanelHeading>
               {loadingImpacts ? (
-                <p className="text-sm text-gray-500">Loading impacts...</p>
+                <p className="text-sm text-gray-500">Loading impacts…</p>
               ) : impacts.length > 0 ? (
                 <>
                   <div className="space-y-3">

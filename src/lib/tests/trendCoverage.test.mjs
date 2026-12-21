@@ -2,9 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-const { yearsWithData, isIsolatedPoint, trendTotalLabel } = await moduleAt(
-  "src/components/charts/trendCoverage.ts",
-);
+const { yearsWithData, isIsolatedPoint, trendTotalLabel, hasLineGaps } =
+  await moduleAt("src/components/charts/trendCoverage.ts");
 
 test("years with data count 0 and skip null, missing and NaN", () => {
   const rows = [
@@ -83,4 +82,54 @@ test("shares: negative values", () => {
     a: 100,
     b: 0,
   });
+});
+
+const gapRows = (values) =>
+  Object.entries(values).map(([year, a]) => ({ year, a, b: 1 }));
+
+test("a missing value between two reported years is a gap", () => {
+  assert.equal(
+    hasLineGaps(gapRows({ 2020: 1, 2021: null, 2022: 3 }), ["a"]),
+    true,
+  );
+  assert.equal(
+    hasLineGaps(gapRows({ 2020: 1, 2021: Number.NaN, 2022: 3 }), ["a"]),
+    true,
+  );
+});
+
+test("0 and negative values are reported, not gaps", () => {
+  assert.equal(
+    hasLineGaps(gapRows({ 2020: 1, 2021: 0, 2022: -3 }), ["a"]),
+    false,
+  );
+});
+
+test("missing values at the start or end are not gaps", () => {
+  assert.equal(
+    hasLineGaps(gapRows({ 2019: null, 2020: 1, 2021: 2, 2022: null }), ["a"]),
+    false,
+  );
+  assert.equal(hasLineGaps(gapRows({ 2020: null, 2021: null }), ["a"]), false);
+});
+
+test("only the drawn keys count", () => {
+  const data = gapRows({ 2020: 1, 2021: null, 2022: 3 });
+  assert.equal(hasLineGaps(data, ["b"]), false);
+  assert.equal(hasLineGaps(data, ["a", "b"]), true);
+  assert.equal(hasLineGaps(data, []), false);
+});
+
+test("a year that the rows leave out between reported years is a gap", () => {
+  assert.equal(hasLineGaps(gapRows({ 2019: 1, 2021: 2 }), ["a"]), true);
+  assert.equal(hasLineGaps(gapRows({ 2019: 1, 2020: 2 }), ["a"]), false);
+});
+
+test("row order does not matter", () => {
+  const data = [
+    { year: "2022", a: 3 },
+    { year: "2020", a: 1 },
+    { year: "2021", a: 2 },
+  ];
+  assert.equal(hasLineGaps(data, ["a"]), false);
 });

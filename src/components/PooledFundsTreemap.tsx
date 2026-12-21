@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 
 import type { ReactNode } from "react";
@@ -22,6 +23,7 @@ import type {
   PooledFundMetric,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
 
 export function PooledFundsTreemap({
   data,
@@ -48,7 +50,7 @@ export function PooledFundsTreemap({
   onFund: (id: string) => void;
 }) {
   const chartSearch = useChartSearch("funds");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   // The panel lives in PooledFundsOverview; the URL says which fund is open.
   const fundLink = usePanelHashValue("mptf-fund");
   const definition = POOLED_FUND_METRICS[metric];
@@ -78,6 +80,7 @@ export function PooledFundsTreemap({
   return (
     <GroupedTreemap
       search={chartSearch}
+      yearControl={<ChartYearSelector />}
       narrowView="chart"
       listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"
@@ -106,17 +109,20 @@ export function PooledFundsTreemap({
             onActivate: () => onFund(fund.id),
           })),
       }))}
-      additionalListItems={matching
-        .filter((fund) => fund[metric] === null || fund[metric]! <= 0)
-        .map((fund) => ({
-          id: fund.id,
-          label: fund.name,
-          value: formatPooledAmount(fund[metric]),
-          amount: fund[metric] ?? 0,
-          group: { key: fund.category, label: fund.category },
-          description: fund.category,
-          onOpen: () => onFund(fund.id),
-        }))}
+      additionalListItems={searchListItems(
+        matching
+          .filter((fund) => fund[metric] === null || fund[metric]! <= 0)
+          .map((fund) => ({
+            id: fund.id,
+            label: fund.name,
+            value: formatPooledAmount(fund[metric]),
+            amount: fund[metric] ?? 0,
+            group: { key: fund.category, label: fund.category },
+            description: fund.category,
+            onOpen: () => onFund(fund.id),
+          })),
+        chartSearch.value,
+      )}
       showRowLabels
       showLeafValues
       plotStyle={{ height: plotHeight }}
@@ -189,7 +195,12 @@ export function PooledFundsTreemap({
           </div>
         </div>
       }
-      emptyContent="No positive reported amounts match these filters. Use List to inspect other observations."
+      emptyContent={
+        <div className="flex h-full items-center justify-center text-sm text-gray-500">
+          No positive reported amounts match these filters. Use List to inspect
+          other observations.
+        </div>
+      }
     />
   );
 }

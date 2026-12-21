@@ -12,19 +12,19 @@ import {
   trustFundScheduleGroups,
 } from "@/lib/trustFundReporting";
 import { FEATURES } from "@/lib/featureFlags";
-import { DEFAULT_YEAR } from "@/lib/yearParam";
 import { UNCATEGORIZED_SYSTEM_GROUP } from "@/lib/entities";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
-import { YearLink } from "@/components/YearLink";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
 import {
   getSystemGroupingStyle,
   systemGroupingTrailingRank,
 } from "@/lib/systemGroupings";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
+import { layoutBalancedTreemap } from "@un-eosg/ui/grouped-treemap-layout";
 import { squarifyDense, type Rect as TreemapBounds } from "@/lib/treemapLayout";
 import { pooledFundColor } from "@/lib/pooledFunds";
 import { OCHA_TYPES } from "@/lib/ochaFunds";
@@ -65,10 +65,16 @@ type Tile = {
   value: number;
   color?: string;
   borderColor?: string;
+  /**
+   * Assessments page: as its tiles, the payments fill the tile from the
+   * bottom, and the outline marks the assessed part (`value` is the larger
+   * of the assessment and all payments, as the page's layout value).
+   */
   assessment?: {
     assessed: number;
     current: number;
     unknown: number;
+    prior: number;
   };
 };
 type Country = { lat: number; long: number; total: number };
@@ -113,6 +119,8 @@ type Preview = {
   trend?: Trend;
   /** Dense treemaps without row labels (`showRowLabels={false}` pages). */
   bands?: "entities";
+  /** Lay the tiles out as GroupedTreemap lays out one row's leaves. */
+  balanced?: boolean;
 };
 type Rect = Tile & TreemapBounds & { key?: string };
 
@@ -130,10 +138,11 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
     await readData<Record<string, { default: number; years?: number[] }>>(
       "manifest.json",
     );
-  const year = (key: string) => manifest[key].default;
-  // Pages that follow the global year open on DEFAULT_YEAR.
-  const pageYear = (key: string) =>
-    manifest[key].years?.includes(DEFAULT_YEAR) ? DEFAULT_YEAR : year(key);
+  // Each page opens on its latest year; so does each preview.
+  const year = (key: string) => {
+    const years = manifest[key].years;
+    return years?.length ? Math.max(...years) : manifest[key].default;
+  };
   const [
     entities,
     spending,
@@ -183,7 +192,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
     ).then(assessmentsForDisplay),
     FEATURES.programmeBudget
       ? readData<RegularBudgetContributorsData>(
-          `regular-budget-contributors-${pageYear("regularBudgetContributors")}.json`,
+          `regular-budget-contributors-${year("regularBudgetContributors")}.json`,
         )
       : null,
     FEATURES.peacekeepingBudget
@@ -253,7 +262,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       },
     },
     [SYSTEM_ASSESSMENTS_PATH]: {
-      bands: "entities",
+      balanced: true,
       tiles: assessmentPreviewTiles(assessments),
     },
     "/system/locations": { countries },
@@ -263,7 +272,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
     },
     "/system/pooled-funds":
       pooledFunds && ochaFunds
-        ? pooledFundPanels(pooledFunds, ochaFunds, pageYear("pooledFunds"))
+        ? pooledFundPanels(pooledFunds, ochaFunds, year("pooledFunds"))
         : {},
     "/secretariat": {
       panels: [
@@ -395,45 +404,23 @@ function positiveSum(values: number[]): number {
 }
 
 function assessmentPreviewTiles(data: CebAssessmentsData): Tile[] {
-  const tiles = data.contributors
+  // The page's default view (by contributor, both payment measures shown),
+  // with the same fill rules as CebAssessmentsTreemap.
+  return data.contributors
     .map((contributor): Tile => {
       const totals = assessmentTotals([contributor]);
       const assessed = Math.max(0, totals.assessed.value ?? 0);
-      const unknown = Math.min(assessed, totals.unknownCurrent);
-      const current = Math.min(assessed - unknown, totals.paidWithinAssessment);
+      const unknown = Math.min(totals.unknownCurrent, assessed);
+      const current = Math.min(totals.paidWithinAssessment, assessed - unknown);
+      const prior = Math.max(0, totals.prior.value ?? 0);
       return {
         label: contributor.name,
-        value: assessed,
+        value: Math.max(assessed, current + unknown + prior),
         color: "white",
-        assessment: { assessed, current, unknown },
+        assessment: { assessed, current, unknown, prior },
       };
     })
-    .filter((tile) => tile.value > 0)
-    .sort((a, b) => b.value - a.value);
-  const total = tiles.reduce((sum, tile) => sum + tile.value, 0);
-  const minimumIndividualValue = total * 0.001;
-  const large = tiles.filter((tile) => tile.value >= minimumIndividualValue);
-  const small = tiles.filter((tile) => tile.value < minimumIndividualValue);
-  if (!small.length) return large;
-
-  // Keep the combined tail last so the thumbnail's corner stays simple.
-  const assessment = small.reduce(
-    (sum, tile) => ({
-      assessed: sum.assessed + tile.assessment!.assessed,
-      current: sum.current + tile.assessment!.current,
-      unknown: sum.unknown + tile.assessment!.unknown,
-    }),
-    { assessed: 0, current: 0, unknown: 0 },
-  );
-  return [
-    ...large,
-    {
-      label: "Other contributors",
-      value: assessment.assessed,
-      color: "white",
-      assessment,
-    },
-  ];
+    .filter((tile) => tile.value > 0);
 }
 
 /** Organizations page: system groupings, largest first, in ordered bands. */
@@ -759,13 +746,20 @@ function MiniTreemap({ preview }: { preview: Preview }) {
     const tiles = (preview.tiles ?? []).filter(
       (tile) => Number.isFinite(tile.value) && tile.value > 0,
     );
+    const bounds = { x: 0, y: 0, width: VIEW_WIDTH, height: VIEW_HEIGHT };
     rects.push(
-      ...layoutDensePreview(
-        preview.bands === "entities"
-          ? tiles
-          : tiles.sort((a, b) => b.value - a.value),
-        { x: 0, y: 0, width: VIEW_WIDTH, height: VIEW_HEIGHT },
-      ),
+      ...(preview.balanced
+        ? // The leaf layout of GroupedTreemap, as on the page.
+          layoutBalancedTreemap(
+            tiles.map((tile) => ({ ...tile, key: tile.label })),
+            bounds,
+          ).map(({ rect, ...tile }) => ({ ...tile, ...rect }))
+        : layoutDensePreview(
+            preview.bands === "entities"
+              ? tiles
+              : tiles.sort((a, b) => b.value - a.value),
+            bounds,
+          )),
     );
   }
   return (
@@ -793,19 +787,20 @@ function MiniTreemap({ preview }: { preview: Preview }) {
               const width = Math.max(0, tile.width - 4);
               const height = Math.max(0, tile.height - 4);
               const assessment = tile.assessment;
-              let top = tile.y + 2;
+              const scale = (amount: number) => (height * amount) / tile.value;
+              const bottom = tile.y + 2 + height;
+              let top = bottom;
               return (
                 <>
-                  {(["current", "unknown"] as const).map((key) => {
-                    const segmentHeight =
-                      (height * assessment[key]) / tile.value;
-                    const y = top;
-                    top += segmentHeight;
+                  {/* Payments fill from the bottom, as on the page. */}
+                  {(["current", "unknown", "prior"] as const).map((key) => {
+                    const segmentHeight = scale(assessment[key]);
+                    top -= segmentHeight;
                     return (
                       <rect
                         key={key}
                         x={tile.x + 2}
-                        y={y}
+                        y={top}
                         width={width}
                         height={segmentHeight}
                         fill={CEB_ASSESSMENT_COLORS[key]}
@@ -814,12 +809,12 @@ function MiniTreemap({ preview }: { preview: Preview }) {
                   })}
                   <rect
                     x={tile.x + 2}
-                    y={tile.y + 2}
+                    y={bottom - scale(assessment.assessed)}
                     width={width}
-                    height={(height * assessment.assessed) / tile.value}
+                    height={scale(assessment.assessed)}
                     fill="none"
-                    stroke={CEB_ASSESSMENT_COLORS.current}
-                    strokeWidth="3"
+                    stroke={CEB_ASSESSMENT_COLORS.assessed}
+                    strokeWidth="2"
                   />
                 </>
               );
@@ -974,7 +969,13 @@ export async function HomeChartCards({
   layout = "home",
   listClassName,
 }: {
-  links: readonly { href: string; label: string; scope?: string }[];
+  /** `page`: the path for the preview and description when `href` has a query. */
+  links: readonly {
+    href: string;
+    page?: string;
+    label: string;
+    scope?: string;
+  }[];
   layout?: "home" | "related";
   /** Replaces the grid classes of the card list. */
   listClassName?: string;
@@ -991,10 +992,11 @@ export async function HomeChartCards({
       }
     >
       {links.map((link) => {
-        const preview = previews[link.href];
+        const page = link.page ?? link.href;
+        const preview = previews[page];
         return (
           <li key={link.href} className="flex min-w-0 flex-col">
-            <YearLink
+            <Link
               href={link.href}
               className="group flex flex-1 flex-row overflow-hidden rounded-md border border-gray-200 bg-white shadow-xs transition-[border-color,box-shadow] hover:border-un-blue hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-un-blue"
             >
@@ -1031,7 +1033,7 @@ export async function HomeChartCards({
                   <span
                     className={`mt-1 ${compact ? "text-xs" : "text-sm leading-5"} text-gray-600`}
                   >
-                    {LINK_DESCRIPTIONS[link.href]}
+                    {LINK_DESCRIPTIONS[page]}
                   </span>
                 </div>
                 {/* Always at the top right corner, above the scope line when
@@ -1043,7 +1045,7 @@ export async function HomeChartCards({
                   <ArrowRight className="size-4" />
                 </span>
               </div>
-            </YearLink>
+            </Link>
           </li>
         );
       })}

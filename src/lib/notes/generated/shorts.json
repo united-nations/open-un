@@ -212,7 +212,7 @@
   },
   "system-chart-grouping": {
     "kind": "method",
-    "short": "The groups are based on the official UN System Chart. Organizations that the chart does not show, or shows only as subsidiary bodies, are placed in one of these groups.",
+    "short": "The groups follow the UN System Chart. The relevant rules of the organization concerned should be consulted in order to establish the legal status, functions, and reporting lines of each entity.",
     "charts": ["entities-treemap"]
   },
   "system-vs-secretariat": {

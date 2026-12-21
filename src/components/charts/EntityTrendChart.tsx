@@ -11,7 +11,8 @@ import { FinancialChartTooltip } from "./FinancialChartTooltip";
 import { formatBudget } from "@un-eosg/ui/format-budget";
 import { isolatedDot } from "./isolatedDot";
 import { SingleYearFigure } from "./SingleYearFigure";
-import { isReported, yearsWithData } from "./trendCoverage";
+import { hasLineGaps, isReported, yearsWithData } from "./trendCoverage";
+import { TrendGapNote } from "./TrendGapNote";
 
 import {
   LineChart,
@@ -137,6 +138,15 @@ export function EntityTrendChart({
           </ResponsiveContainer>
         </div>
       )}
+      <TrendGapNote
+        show={
+          !singleYear &&
+          hasLineGaps(
+            validData,
+            shown.map(({ key }) => key),
+          )
+        }
+      />
     </div>
   );
 }

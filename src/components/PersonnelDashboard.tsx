@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { withStaffOrganizations } from "@/lib/personnel";
 import { createUncategorizedEntity } from "@/lib/entities";
 
@@ -41,6 +42,12 @@ export function PersonnelDashboard({
   if (!years) throw new Error("Staff years are missing: the staff flag is off");
   const year = useGlobalYear();
   const hasYearData = years.years.includes(year);
+  const headerControls = (
+    <>
+      {overviewControl}
+      <ChartYearSelector />
+    </>
+  );
   const [retry, setRetry] = useState(0);
   const [detail, setDetail] = useState<PersonnelDetail | null>(null);
   const dashboard = useRef<HTMLDivElement>(null);
@@ -154,7 +161,7 @@ export function PersonnelDashboard({
   if (!hasYearData)
     return (
       <div data-testid="personnel-dashboard">
-        <ChartFrame header={<ChartHeader controls={overviewControl} />}>
+        <ChartFrame header={<ChartHeader controls={headerControls} />}>
           <YearNotice year={year} years={years.years} what="Staff data" />
         </ChartFrame>
         {sidebar}
@@ -173,7 +180,7 @@ export function PersonnelDashboard({
           <ChartFrame
             header={
               <ChartHeader
-                controls={overviewControl}
+                controls={headerControls}
                 summaries={[
                   {
                     key: "staff",
@@ -252,7 +259,7 @@ export function PersonnelDashboard({
             aria-hidden={loading || error}
           >
             <PersonnelTreemap
-              controls={overviewControl}
+              controls={headerControls}
               data={displayedData}
               metadata={metadata ?? []}
               onOpen={(key) => open({ kind: "org", key, scope: "all" })}

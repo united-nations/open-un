@@ -15,7 +15,7 @@ import {
   type PpbGrouping,
 } from "@/lib/budgetGroupings";
 import {
-  setBudgetStage,
+  setBudgetStageAndYear,
   useBudgetStage,
   useGlobalYear,
 } from "@/lib/globalYear";
@@ -113,7 +113,8 @@ export function RegularBudgetView() {
               const nextMetric = METRICS.find(
                 (item) => item.key === value,
               )?.key;
-              if (nextMetric) setBudgetStage(nextMetric);
+              // The year stays when the stage changes.
+              if (nextMetric) setBudgetStageAndYear(nextMetric, year);
             }}
             // A stage without figures for the year stays selectable: the chart
             // then names the years and stages that have figures.

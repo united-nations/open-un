@@ -51,12 +51,13 @@ import {
   type LinkTarget,
 } from "@/lib/deepLinks";
 import {
+  DEFAULT_STAGE,
   STAGE_PARAM,
   stageInSearch,
   useGlobalYear,
-  yearInSearch,
+  yearOfPage,
 } from "@/lib/globalYear";
-import { pageYears, stageForYear } from "@/lib/pageYears";
+import { defaultPageYear, pageYears, stageForYear } from "@/lib/pageYears";
 import { YEAR_PARAM } from "@/lib/yearParam";
 import { isDrawerEnabled, isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -99,7 +100,12 @@ interface HitTarget {
   label: string;
   /** True if the target is on the page the reader is on. */
   onPage: boolean;
-  /** Undefined: the target has data for the reader's year (or is a page). */
+  /**
+   * The year in which the target would open: the reader's year on this page,
+   * the latest year of another page (links do not carry the year).
+   */
+  year: number;
+  /** Undefined: the target has data for `year` (or is a page). */
   otherYear?: number;
 }
 
@@ -130,12 +136,14 @@ function usableIndex(index: SearchIndex): PreparedRecord[] {
 }
 
 /**
- * The data views of a record for the reader's year and page. Targets with
- * the same label (a name spelled differently in other years, a budget line
- * with a new id) are one view: the target with data for the year, else the
- * latest one. Views on the current page come first.
+ * The data views of a record for the reader's year and page. A view on this
+ * page opens in the reader's year; a view on another page opens in that
+ * page's latest year. Targets with the same label (a name spelled
+ * differently in other years, a budget line with a new id) are one view:
+ * the target with data for that year, else the latest one. Views on the
+ * current page come first.
  */
-function hitOf(record: SearchRecord, year: number, route: string): Hit {
+function hitOf(record: SearchRecord, readerYear: number, route: string): Hit {
   const views = new Map<string, HitTarget & { latest: number }>();
   for (const target of record.targets) {
     const link = toLinkTarget(target);
@@ -146,11 +154,16 @@ function hitOf(record: SearchRecord, year: number, route: string): Hit {
     const key = `${target[0]}\u0000${label}`;
     const years = targetYears(target);
     const latest = years ? Math.max(...years) : Infinity;
+    const onPage = targetRoute(link) === route;
+    const year = onPage
+      ? readerYear
+      : defaultPageYear(pageYears(targetRoute(link)), DEFAULT_STAGE);
     const hasYear = !years || years.includes(year);
     const view = {
       target: link,
       label,
-      onPage: targetRoute(link) === route,
+      onPage,
+      year,
       otherYear: hasYear ? undefined : latest,
       latest,
     };
@@ -165,6 +178,7 @@ function hitOf(record: SearchRecord, year: number, route: string): Hit {
     target: view.target,
     label: view.label,
     onPage: view.onPage,
+    year: view.year,
     otherYear: view.otherYear,
   }));
   // Stable: the index order stays within each group.
@@ -312,9 +326,9 @@ export function OmniSearch() {
   const total = groups.reduce((sum, group) => sum + group.total, 0);
 
   /**
-   * Opens a data view in the reader's year, or in the latest year of the
-   * view when the reader's year has no data for it. The year and budget
-   * stage stay when the page changes.
+   * Opens a data view on this page in the reader's year, on another page in
+   * that page's latest year; in the latest year of the view when that year
+   * has no data for it. The year and stage do not carry to another page.
    */
   const go = ({
     target,
@@ -328,22 +342,24 @@ export function OmniSearch() {
     chose.current = true;
     setOpen(false);
     const url = new URL(href, "http://x");
+    const here = window.location.pathname.slice(basePath.length) || "/";
+    const samePage = url.pathname === here;
     // A budget year opens in a stage that has it (F5).
     const page = pageYears(url.pathname);
     if (page?.stages) {
-      const stage = stageInSearch(window.location.search);
+      const search = samePage ? window.location.search : "";
+      const stage = stageInSearch(search);
+      const targetYear = url.searchParams.get(YEAR_PARAM);
       const opened = stageForYear(
         page,
         stage,
-        Number(
-          url.searchParams.get(YEAR_PARAM) ??
-            yearInSearch(window.location.search),
-        ),
+        targetYear !== null
+          ? Number(targetYear)
+          : yearOfPage(url.pathname, search),
       );
       if (opened !== stage) url.searchParams.set(STAGE_PARAM, opened);
     }
-    const here = window.location.pathname.slice(basePath.length) || "/";
-    if (url.pathname === here) {
+    if (samePage) {
       // Same page: keep the current query keys (C8), set the target's keys.
       let search = window.location.search;
       for (const [key, value] of url.searchParams)
@@ -358,14 +374,8 @@ export function OmniSearch() {
         window.dispatchEvent(new HashChangeEvent("hashchange"));
       }
     } else {
-      const carried = new URLSearchParams();
-      const current = new URLSearchParams(window.location.search);
-      for (const key of [YEAR_PARAM, STAGE_PARAM]) {
-        const value = current.get(key);
-        if (value !== null) carried.set(key, value);
-      }
-      for (const [key, value] of url.searchParams) carried.set(key, value);
-      const query = carried.toString();
+      // Another page opens on its own latest year unless the target names one.
+      const query = url.searchParams.toString();
       router.push(`${url.pathname}${query ? `?${query}` : ""}${url.hash}`);
     }
     // A panel opened from the search is a landing (see DetailDrawer). After
@@ -541,7 +551,7 @@ export function OmniSearch() {
                           )}
                           {!more && single.otherYear !== undefined && (
                             <span className="block text-xs text-muted-foreground">
-                              {otherYearNote(year, single.otherYear)}
+                              {otherYearNote(single.year, single.otherYear)}
                             </span>
                           )}
                         </span>
@@ -565,7 +575,7 @@ export function OmniSearch() {
                               title={
                                 item.otherYear === undefined
                                   ? undefined
-                                  : otherYearNote(year, item.otherYear)
+                                  : otherYearNote(item.year, item.otherYear)
                               }
                               className={`rounded-full border px-2.5 py-0.5 text-xs hover:bg-accent ${
                                 item.otherYear === undefined
@@ -598,7 +608,7 @@ export function OmniSearch() {
                               {item.label}
                               {item.otherYear !== undefined && (
                                 <span className="block text-xs text-muted-foreground">
-                                  {otherYearNote(year, item.otherYear)}
+                                  {otherYearNote(item.year, item.otherYear)}
                                 </span>
                               )}
                             </span>

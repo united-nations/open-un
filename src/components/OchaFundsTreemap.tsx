@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 
 import type { ReactNode } from "react";
@@ -11,6 +12,7 @@ import { formatPooledAmount } from "@/lib/pooledFunds";
 import { OCHA_TYPES, OCHA_METRICS, sumOchaAmounts } from "@/lib/ochaFunds";
 import type { OchaAnnual, OchaIndex, OchaMetric } from "@/types/ocha";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
 
 export function OchaFundsTreemap({
   data,
@@ -37,7 +39,7 @@ export function OchaFundsTreemap({
   onFund: (id: string) => void;
 }) {
   const chartSearch = useChartSearch("funds");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const fundLink = usePanelHashValue("ocha-fund");
   const definition = OCHA_METRICS[metric];
   const matching = Object.entries(annual.funds)
@@ -46,6 +48,7 @@ export function OchaFundsTreemap({
   return (
     <GroupedTreemap
       search={chartSearch}
+      yearControl={<ChartYearSelector />}
       narrowView="chart"
       listOptions={listOptions}
       className="[&>div:nth-child(2)]:flow-root"
@@ -72,17 +75,20 @@ export function OchaFundsTreemap({
             onActivate: () => onFund(fund.id),
           })),
       }))}
-      additionalListItems={matching
-        .filter((fund) => fund[metric] == null || fund[metric]! <= 0)
-        .map((fund) => ({
-          id: fund.id,
-          label: fund.name,
-          value: formatPooledAmount(fund[metric]),
-          amount: fund[metric] ?? 0,
-          group: { key: fund.type, label: OCHA_TYPES[fund.type].label },
-          description: OCHA_TYPES[fund.type].label,
-          onOpen: () => onFund(fund.id),
-        }))}
+      additionalListItems={searchListItems(
+        matching
+          .filter((fund) => fund[metric] == null || fund[metric]! <= 0)
+          .map((fund) => ({
+            id: fund.id,
+            label: fund.name,
+            value: formatPooledAmount(fund[metric]),
+            amount: fund[metric] ?? 0,
+            group: { key: fund.type, label: OCHA_TYPES[fund.type].label },
+            description: OCHA_TYPES[fund.type].label,
+            onOpen: () => onFund(fund.id),
+          })),
+        chartSearch.value,
+      )}
       showRowLabels
       showLeafValues
       plotStyle={{ height: plotHeight }}
@@ -119,7 +125,12 @@ export function OchaFundsTreemap({
           />
         </div>
       }
-      emptyContent="No positive reported amounts match these filters. Use List to inspect other observations."
+      emptyContent={
+        <div className="flex h-full items-center justify-center text-sm text-gray-500">
+          No positive reported amounts match these filters. Use List to inspect
+          other observations.
+        </div>
+      }
     />
   );
 }

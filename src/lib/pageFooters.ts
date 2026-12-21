@@ -58,7 +58,6 @@ export function cebPageFooter(
   const bullets = [
     "Amounts are in nominal US dollars.",
     "Transfers between organizations can count twice in gross totals.",
-    "A gap means the source has no figure for that year.",
   ];
   if (tab === "locations")
     bullets.push("Regional and global amounts stay at the level reported.");
@@ -204,7 +203,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   "peacekeeping-contributors": {
     anchor: "secretariat-programme-budget-contributors",
     credit:
-      "The UN Secretariat issues the peacekeeping assessment circulars, by mission and Member State. For 2025/26, the UN Support Office in Haiti (UNSOH) has no circular; its amounts come from the Umoja assessment statements. The Committee on Contributions website lists both.",
+      "The UN Secretariat issues the peacekeeping assessment circulars, by mission and Member State. For the UN Support Office in Haiti (UNSOH) in 2025/26, no circular was issued when the data was retrieved, so its amounts come from the assessment statement. The Committee on Contributions website lists both.",
     explore: [
       link(
         "peacekeepingAssessments",
@@ -212,7 +211,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
       ),
     ],
     bullets: [
-      "Amounts are the net assessments in the circulars and, for UNSOH in 2025/26, in the Umoja statements.",
+      "Amounts are the net assessments in the circulars and, for UNSOH in 2025/26, in the assessment statement.",
       "A mission can have several assessment periods in one year.",
     ],
   },

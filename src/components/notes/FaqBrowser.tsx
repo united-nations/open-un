@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { ChartHeading } from "@/components/ContentHeading";
 import { FaqItem } from "@/components/notes/FaqItem";
 import { faqIdFromHash } from "@/lib/notes/faqHash";
-import { faqMatches } from "@/lib/notes/filter";
+import { FAQ_FILTER_EXAMPLES, faqMatches } from "@/lib/notes/filter";
 import type { FaqGroup, PublicFaq } from "@/lib/notes/public";
 
 /**
@@ -55,7 +55,7 @@ export function FaqBrowser({
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="For example: extrabudgetary, UNHCR, honour roll"
+        placeholder={`For example: ${FAQ_FILTER_EXAMPLES.join(", ")}`}
         className="mt-1 w-full max-w-md rounded-md border border-gray-300 px-3 py-2 text-sm focus-visible:border-un-blue focus-visible:ring-2 focus-visible:ring-un-blue/30 focus-visible:outline-none"
       />
       <p className="mt-2 text-sm text-gray-600" aria-live="polite">

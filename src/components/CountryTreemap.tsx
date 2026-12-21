@@ -1,7 +1,4 @@
 "use client";
-import { negativeAmounts } from "@/lib/negativeAmounts";
-import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
-import { useChartSearch } from "@/hooks/useChartSearch";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -12,6 +9,7 @@ import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
+  type GroupedTreemapSearch,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { formatBudget } from "@/lib/entities";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
@@ -21,7 +19,7 @@ import {
   tooltipNotes,
 } from "@/lib/geographicExpenses";
 import { getRegionStyle } from "@/lib/regionGroupings";
-import { useListOptions } from "@/hooks/useListOptions";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
 
 interface CountryExpense {
   level?: import("@/lib/geographicExpenses").GeographicLevel;
@@ -35,9 +33,14 @@ interface CountryExpense {
   entities: Record<string, number>;
 }
 
+/**
+ * The treemap view of the Locations chart. The chart that holds it draws the
+ * header and the List view; `search` is its find field, one field for the
+ * map, this chart and the list.
+ */
 interface CountryTreemapProps {
   data: CountryExpense[];
-  hideHeader?: boolean;
+  search: GroupedTreemapSearch;
   onCountryClick: (country: CountryExpense) => void;
 }
 
@@ -94,11 +97,9 @@ export function CountryFinancialTooltip({
 
 export function CountryTreemap({
   data,
-  hideHeader,
+  search,
   onCountryClick,
 }: CountryTreemapProps) {
-  const chartSearch = useChartSearch("countries");
-  const listOptions = useListOptions();
   const positiveCountries = data.filter(
     (country) => Number.isFinite(country.total) && country.total > 0,
   );
@@ -130,6 +131,7 @@ export function CountryTreemap({
           .map((country) => ({
             key: country.iso3,
             label: country.name,
+            keywords: [country.iso3, ...memberStateKeywords(country.name)],
             value: country.total,
             color: style.color,
             data: country,
@@ -160,30 +162,20 @@ export function CountryTreemap({
     });
   // The panel lives in CountryMap; the URL says which country is open.
   const selectedIso3 = usePanelHashValue("country");
-  const visibleTotal = data.reduce((sum, country) => sum + country.total, 0);
 
   return (
     <>
       <GroupedTreemap<string, string, CountryExpense, never>
-        search={chartSearch}
+        search={search}
         narrowView="chart"
-        listOptions={listOptions}
-        viewControlPlacement="start"
         rows={rows.map((row) => ({
           ...row,
           value: data
             .filter((item) => (item.region || "Unknown") === row.key)
             .reduce((sum, item) => sum + item.total, 0),
         }))}
-        hideHeader={hideHeader}
-        hideList={hideHeader}
-        summaries={[
-          {
-            key: "visible-total",
-            label: "Total",
-            value: formatBudget(visibleTotal),
-          },
-        ]}
+        hideHeader
+        hideList
         totalLabel="Total"
         layout={{
           rowOrder: "value-desc",
@@ -191,25 +183,16 @@ export function CountryTreemap({
         }}
         plotClassName={BIG_CHART_HEIGHT_CLASS}
         formatValue={formatBudget}
+        showLeafValues
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         selectedId={selectedIso3}
         formatAccessibleValue={formatAccessibleBudget}
         emptyContent={
-          <div className="flex h-full items-center justify-center text-lg text-gray-500">
-            No countries match the selected filters
+          <div className="flex h-full items-center justify-center text-sm text-gray-500">
+            No countries match the selected filters.
           </div>
         }
       />
-      {!hideHeader && (
-        <NegativeAmountsNote
-          noun="locations"
-          negatives={negativeAmounts(
-            data,
-            (country) => country.total,
-            (country) => country.name,
-          )}
-        />
-      )}
     </>
   );
 }

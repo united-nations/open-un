@@ -18,6 +18,8 @@ import {
   TREND_CHART_MARGIN,
   trendYAxisProps,
 } from "@/components/charts/trendLayout";
+import { hasLineGaps } from "@/components/charts/trendCoverage";
+import { TrendGapNote } from "@/components/charts/TrendGapNote";
 import type { PersonnelTrendsResource } from "@/hooks/usePersonnelTrends";
 import { formatPeople, personnelTrendHeadcount } from "@/lib/personnel";
 
@@ -70,57 +72,60 @@ export function PersonnelTrendsPlot({
           No series selected.
         </p>
       ) : (
-        <div role="img" aria-label={`Annual staff counts for ${population}`}>
-          <ResponsiveContainer width="100%" height={TREND_CHART_HEIGHT}>
-            <LineChart
-              data={rows}
-              margin={TREND_CHART_MARGIN}
-              accessibilityLayer
-            >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke="#e5e7eb"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="year"
-                interval="preserveEnd"
-                ticks={yearTicks(rows.map((row) => row.year))}
-                tick={{ fill: "#6b7280", fontSize: 12 }}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                {...niceLineAxis(rows, ["staff"])}
-                tickFormatter={(value) => formatPeople(Number(value))}
-                {...trendYAxisProps()}
-              />
-              <Tooltip
-                position={{ x: 0, y: 0 }}
-                wrapperStyle={{ maxWidth: "100%" }}
-                isAnimationActive={false}
-                content={
-                  <FinancialChartTooltip
-                    formatValue={formatPeople}
-                    unitLabel="Staff at 31 December"
-                    partsUnit="people"
-                  />
-                }
-              />
-              <Line
-                type="linear"
-                dataKey="staff"
-                name="Staff"
-                stroke="#009edb"
-                strokeWidth={2.5}
-                dot={{ r: 3 }}
-                activeDot={{ r: 5 }}
-                connectNulls={false}
-                isAnimationActive={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+        <>
+          <div role="img" aria-label={`Annual staff counts for ${population}`}>
+            <ResponsiveContainer width="100%" height={TREND_CHART_HEIGHT}>
+              <LineChart
+                data={rows}
+                margin={TREND_CHART_MARGIN}
+                accessibilityLayer
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="#e5e7eb"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="year"
+                  interval="preserveEnd"
+                  ticks={yearTicks(rows.map((row) => row.year))}
+                  tick={{ fill: "#6b7280", fontSize: 12 }}
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <YAxis
+                  {...niceLineAxis(rows, ["staff"])}
+                  tickFormatter={(value) => formatPeople(Number(value))}
+                  {...trendYAxisProps()}
+                />
+                <Tooltip
+                  position={{ x: 0, y: 0 }}
+                  wrapperStyle={{ maxWidth: "100%" }}
+                  isAnimationActive={false}
+                  content={
+                    <FinancialChartTooltip
+                      formatValue={formatPeople}
+                      unitLabel="Staff at 31 December"
+                      partsUnit="people"
+                    />
+                  }
+                />
+                <Line
+                  type="linear"
+                  dataKey="staff"
+                  name="Staff"
+                  stroke="#009edb"
+                  strokeWidth={2.5}
+                  dot={{ r: 3 }}
+                  activeDot={{ r: 5 }}
+                  connectNulls={false}
+                  isAnimationActive={false}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <TrendGapNote show={hasLineGaps(rows, ["staff"])} />
+        </>
       )}
     </>
   );

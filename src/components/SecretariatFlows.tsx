@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { SectionHeading } from "@/components/ContentHeading";
 
 import { useEffect, useMemo, useState } from "react";
@@ -114,6 +115,7 @@ export function SecretariatFlows() {
         <ChartFrame
           header={
             <ChartHeader
+              yearControl={<ChartYearSelector />}
               summaries={[
                 {
                   key: "expenditure",
@@ -172,7 +174,7 @@ export function SecretariatFlows() {
               </p>
             )}
             {error ? (
-              <p role="alert" className="py-12">
+              <p role="alert" className="py-12 text-sm text-gray-500">
                 The flows could not be loaded.{" "}
                 <button
                   className="underline"
@@ -189,22 +191,40 @@ export function SecretariatFlows() {
                 graph={model.graph}
                 columnControls={(
                   ["funding", "entity", "priority"] as const
-                ).map((column, index) => (
-                  <FinancialFlowColumnSelect
-                    key={column}
-                    compact
-                    showLabel
-                    label={["Funding by", "Through", "For"][index]}
-                    value={choices[column]}
-                    options={columnOptions[column]}
-                    onChange={(value) => {
-                      setChoices((previous) => ({
-                        ...previous,
-                        [column]: value,
-                      }));
-                    }}
-                  />
-                ))}
+                ).map((column, index) => {
+                  const label = ["Funding by", "Through", "For"][index];
+                  const options: readonly { value: string; label: string }[] =
+                    columnOptions[column];
+                  // A column with one choice is a label, not a menu.
+                  return options.length === 1 ? (
+                    <span
+                      key={column}
+                      className="inline-flex w-max max-w-full items-center px-2 py-1 text-xs font-medium text-black"
+                    >
+                      <span className="truncate">
+                        <span className="font-normal text-gray-600">
+                          {label}:{" "}
+                        </span>
+                        {options[0].label}
+                      </span>
+                    </span>
+                  ) : (
+                    <FinancialFlowColumnSelect
+                      key={column}
+                      compact
+                      showLabel
+                      label={label}
+                      value={choices[column]}
+                      options={options}
+                      onChange={(value) => {
+                        setChoices((previous) => ({
+                          ...previous,
+                          [column]: value,
+                        }));
+                      }}
+                    />
+                  );
+                })}
                 columnNotes={
                   choices.entity === "category"
                     ? [null, "Entity categories are preliminary.", null]
@@ -243,7 +263,7 @@ export function SecretariatFlows() {
                 }
               />
             ) : (
-              <p role="status" className="py-12">
+              <p role="status" className="py-12 text-sm text-gray-500">
                 Loading flows…
               </p>
             )}

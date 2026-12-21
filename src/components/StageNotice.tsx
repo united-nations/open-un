@@ -1,36 +1,41 @@
 "use client";
 
-import { yearLabel } from "@/components/GlobalYearSelector";
+import { yearLabel } from "@/components/ChartYearSelector";
 import {
   BUDGET_STAGES,
   STAGE_LABELS,
   nearestYears,
-  setBudgetStage,
+  setBudgetStageAndYear,
   setGlobalYear,
   type BudgetStage,
 } from "@/lib/globalYear";
 import type { YearKind } from "@/lib/pageYears";
-
-/** "2019–2025", or a list when the years have gaps. */
-function describeYears(years: readonly number[], kind: YearKind): string {
-  const sorted = [...years].sort((a, b) => a - b);
-  const label = (year: number) => yearLabel(year, kind);
-  const continuous = sorted.every(
-    (year, index) => index === 0 || year === sorted[index - 1] + 1,
-  );
-  if (sorted.length === 1) return label(sorted[0]);
-  return continuous
-    ? `${label(sorted[0])}–${label(sorted.at(-1)!)}`
-    : sorted.map(label).join(", ");
-}
+import type { ReactNode } from "react";
 
 const BUTTON_CLASS =
   "rounded-full bg-white px-3 py-1 font-medium text-un-blue-text ring-1 ring-gray-300 hover:ring-un-blue focus-visible:outline-2 focus-visible:outline-un-blue";
 
+/** One labelled row of buttons; nothing when it has no buttons. */
+function OptionRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: readonly ReactNode[];
+}) {
+  if (children.length === 0) return null;
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-2">
+      <span className="text-gray-600">{label}</span>
+      {children}
+    </p>
+  );
+}
+
 /**
  * In place of a budget chart when the selected stage has no figures for the
- * selected year. It offers the other stages of this year first, then the
- * same stage at the nearest years. It never changes the stage or the year by
+ * selected year. Row 1 offers the other stages of this year, row 2 the same
+ * stage at the nearest years. It never changes the stage or the year by
  * itself.
  */
 export function StageNotice({
@@ -63,17 +68,20 @@ export function StageNotice({
       className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"
     >
       <p>{message}</p>
-      <p className="mt-2 flex flex-wrap gap-2">
+      <OptionRow label={`Other figures for ${label}:`}>
         {otherStages.map((other) => (
           <button
             key={other}
             type="button"
-            onClick={() => setBudgetStage(other)}
+            // The year stays when the stage changes.
+            onClick={() => setBudgetStageAndYear(other, year)}
             className={BUTTON_CLASS}
           >
-            Show {STAGE_LABELS[other]} {label}
+            {STAGE_LABELS[other]}
           </button>
         ))}
+      </OptionRow>
+      <OptionRow label={`${STAGE_LABELS[stage]} in other years:`}>
         {nearestYears(years, year).map((item) => (
           <button
             key={item}
@@ -81,18 +89,10 @@ export function StageNotice({
             onClick={() => setGlobalYear(item)}
             className={BUTTON_CLASS}
           >
-            Show {STAGE_LABELS[stage]} {yearLabel(item, kind)}
+            {yearLabel(item, kind)}
           </button>
         ))}
-      </p>
-      <p className="mt-2 text-gray-600">
-        {BUDGET_STAGES.filter((item) => stages[item].length > 0)
-          .map(
-            (item) =>
-              `${STAGE_LABELS[item]} ${describeYears(stages[item], kind)}`,
-          )
-          .join(" · ")}
-      </p>
+      </OptionRow>
     </div>
   );
 }

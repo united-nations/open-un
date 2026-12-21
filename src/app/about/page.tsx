@@ -52,7 +52,7 @@ export default function AboutPage() {
             {cebMethodology.introduction} The data was retrieved on{" "}
             {longDate(cebSource.retrievedAt)}.
           </p>
-          <CebNotes open />
+          <CebNotes />
           <p id={CEB_ASSESSMENTS_SECTION} className="scroll-mt-20">
             CEB publishes{" "}
             <PageSourceLink

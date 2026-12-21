@@ -59,18 +59,8 @@ function CebNotesList() {
   );
 }
 
-/**
- * The CEB notes. On data pages they sit in a section that opens; on the
- * methodology page (`open`) they are always visible.
- */
-export function CebNotes({ open = false }: { open?: boolean }) {
-  if (open)
-    return (
-      <div className="space-y-2">
-        <p className="font-medium text-gray-700">Notes published by CEB</p>
-        <CebNotesList />
-      </div>
-    );
+/** The CEB notes, in a section that opens (About and every CEB data page). */
+export function CebNotes() {
   return (
     <details className="group/ceb-notes">
       <summary className="flex w-fit cursor-pointer list-none items-center gap-1 font-medium text-gray-700 [&::-webkit-details-marker]:hidden">

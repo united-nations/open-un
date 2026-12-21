@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 
 export interface ColorKeyItem {
@@ -157,72 +158,73 @@ export function ColorKeyDisclosure({
   }, [open, target]);
   const shown = items.filter((item) => item.selected && !item.disabled);
   const panel = (
-    <div
-      id={panelId}
-      hidden={!open}
-      className={cn(
-        "relative mt-2 max-w-3xl rounded-md border border-border bg-white p-3",
-        target && "mb-1",
-      )}
-    >
-      {target && open && arrow !== null && (
-        <span
-          aria-hidden="true"
-          className="absolute -top-[7px] size-3 -translate-x-1/2 rotate-45 border-t border-l border-border bg-white"
-          style={{ left: arrow }}
-        />
-      )}
-      <ul className="space-y-1" role="group" aria-label={title}>
-        {items.map((item) => (
-          <li key={item.key}>
-            <button
-              type="button"
-              aria-pressed={item.selected}
-              disabled={item.disabled || !item.onToggle}
-              onClick={item.onToggle}
-              className="group/item flex w-full items-start gap-3 rounded-md px-2 py-2 text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-un-blue disabled:cursor-not-allowed disabled:hover:bg-transparent"
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-sm border",
-                  item.selected && !item.disabled
-                    ? "border-un-blue-dark bg-un-blue-dark text-white"
-                    : "border-gray-400 bg-white",
-                )}
+    <Reveal open={open}>
+      <div
+        id={panelId}
+        className={cn(
+          "relative mt-2 max-w-3xl rounded-md border border-border bg-white p-3",
+          target && "mb-1",
+        )}
+      >
+        {target && open && arrow !== null && (
+          <span
+            aria-hidden="true"
+            className="absolute -top-[7px] size-3 -translate-x-1/2 rotate-45 border-t border-l border-border bg-white"
+            style={{ left: arrow }}
+          />
+        )}
+        <ul className="space-y-1" role="group" aria-label={title}>
+          {items.map((item) => (
+            <li key={item.key}>
+              <button
+                type="button"
+                aria-pressed={item.selected}
+                disabled={item.disabled || !item.onToggle}
+                onClick={item.onToggle}
+                className="group/item flex w-full items-start gap-3 rounded-md px-2 py-2 text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-un-blue disabled:cursor-not-allowed disabled:hover:bg-transparent"
               >
-                {item.selected && !item.disabled && (
-                  <Check className="size-3" strokeWidth={3} />
-                )}
-              </span>
-              <span
-                className={cn(
-                  "min-w-0 flex-1",
-                  (!item.selected || item.disabled) && "opacity-60",
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <Swatch colors={[item.color]} className="w-6" />
-                  <span className="text-sm font-medium text-gray-900">
-                    {item.label}
-                  </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-sm border",
+                    item.selected && !item.disabled
+                      ? "border-un-blue-dark bg-un-blue-dark text-white"
+                      : "border-gray-400 bg-white",
+                  )}
+                >
+                  {item.selected && !item.disabled && (
+                    <Check className="size-3" strokeWidth={3} />
+                  )}
                 </span>
-                {item.explanation && (
-                  <span className="mt-0.5 block text-sm leading-snug text-gray-600">
-                    {item.explanation}
+                <span
+                  className={cn(
+                    "min-w-0 flex-1",
+                    (!item.selected || item.disabled) && "opacity-60",
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    <Swatch colors={[item.color]} className="w-6" />
+                    <span className="text-sm font-medium text-gray-900">
+                      {item.label}
+                    </span>
                   </span>
-                )}
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      {note && (
-        <p className="mt-2 border-t border-gray-100 px-2 pt-2 text-xs text-gray-600">
-          {note}
-        </p>
-      )}
-    </div>
+                  {item.explanation && (
+                    <span className="mt-0.5 block text-sm leading-snug text-gray-600">
+                      {item.explanation}
+                    </span>
+                  )}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        {note && (
+          <p className="mt-2 border-t border-gray-100 px-2 pt-2 text-xs text-gray-600">
+            {note}
+          </p>
+        )}
+      </div>
+    </Reveal>
   );
   const allShown = shown.length === items.filter((i) => !i.disabled).length;
   return (

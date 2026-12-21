@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
 import { SrcAggregate } from "@/components/sources/Sourced";
@@ -18,7 +19,8 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useGlobalYear } from "@/lib/globalYear";
 import { useTreemapZoomParam } from "@/hooks/useTreemapZoomParam";
-import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote";
+import { useViewParam } from "@/hooks/useViewParam";
+import { ORGANIZATION_MEASURE } from "@/lib/viewParams";
 import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
 import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
 import type { ReactNode } from "react";
@@ -54,6 +56,8 @@ import { loadCebAssessmentOutstanding } from "@/lib/cebAssessmentOutstanding";
 import type { BudgetEntry, Entity, EntityRevenue } from "@/types";
 import cebSource from "../../public/data/ceb-source.json";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -64,15 +68,18 @@ const LIGHT_FINANCING_INSTRUMENTS = ["Other"];
 
 export function EntitiesTreemap({
   children,
+  revenueNote,
   overviewControl,
   active = true,
 }: {
   children?: ReactNode;
+  /** Shown below the chart in the revenue view. */
+  revenueNote?: ReactNode;
   overviewControl?: ReactNode;
   active?: boolean;
 }) {
   const chartSearch = useChartSearch("organizations");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const yearRanges = useYearRanges();
   const spendingYears = yearRanges.entitySpending.years;
   const revenueYears = yearRanges.entityRevenue.years;
@@ -82,7 +89,8 @@ export function EntitiesTreemap({
   const [revenueData, setRevenueData] = useState<Record<string, EntityRevenue>>(
     {},
   );
-  const [showRevenue, setShowRevenue] = useState(false);
+  const [measure, setMeasure] = useViewParam(ORGANIZATION_MEASURE);
+  const showRevenue = measure === "revenue";
   const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
   // While the financing key is open or pointed at, tiles are colored by
   // financing instrument instead of by group (see ColorKeyDisclosure).
@@ -471,6 +479,40 @@ export function EntitiesTreemap({
     byFunding,
   ]);
 
+  // The chart draws positive amounts only. An organization with a negative
+  // amount is a row of the List view, in the group of its tile, and opens
+  // the same panel.
+  const negativeListItems = useMemo<RankedDetailItem[]>(() => {
+    const metadata = new Map(
+      entities
+        .filter((entity) => entity.entity)
+        .map((entity) => [entity.entity, normalizeEntityForDisplay(entity)]),
+    );
+    return Object.entries(budgetData)
+      .filter(([code, amount]) => code && amount < 0)
+      .map(([code, amount]) => {
+        const entity = metadata.get(code) ?? createUncategorizedEntity(code);
+        const style = getSystemGroupingStyle(entity.system_grouping);
+        const color = byFunding ? KEY_ACTIVE_GROUP_COLOR : style.hexColor;
+        return {
+          id: `negative:${code}`,
+          label:
+            entity.entity_long && entity.entity_long !== entity.entity
+              ? `${entity.entity_long} (${entity.entity})`
+              : entity.entity,
+          keywords: entity.entity_long
+            ? [entity.entity, entity.entity_long]
+            : [entity.entity],
+          amount,
+          value: formatBudget(amount),
+          color,
+          group: { key: entity.system_grouping, label: style.label, color },
+          onOpen: () => openEntity(entity),
+        };
+      });
+  }, [budgetData, entities, byFunding, openEntity]);
+  const measureLabel = showRevenue ? "revenue" : "expenditure";
+
   if (loading) {
     return (
       <div>
@@ -478,7 +520,7 @@ export function EntitiesTreemap({
         <div
           className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
-          <p className="text-lg text-gray-500">Loading organizations…</p>
+          <p className="text-sm text-gray-500">Loading organizations…</p>
         </div>
       </div>
     );
@@ -492,6 +534,7 @@ export function EntitiesTreemap({
       />
       <GroupedTreemap<string, never, Entity, string>
         search={chartSearch}
+        yearControl={<ChartYearSelector />}
         narrowView="chart"
         listSegments
         listOptions={listOptions}
@@ -518,7 +561,9 @@ export function EntitiesTreemap({
                 { value: "spending", label: "Expenditure" },
               ]}
               value={showRevenue ? "funding" : "spending"}
-              onValueChange={(value) => setShowRevenue(value === "funding")}
+              onValueChange={(value) =>
+                setMeasure(value === "funding" ? "revenue" : "expenditure")
+              }
             />
             {showRevenue && (
               <ColorKeyDisclosure
@@ -550,6 +595,10 @@ export function EntitiesTreemap({
             )}
           </>
         }
+        additionalListItems={searchListItems(
+          negativeListItems,
+          chartSearch.value,
+        )}
         rows={rows.map((row) => ({
           ...row,
           value: signedEntries
@@ -563,7 +612,7 @@ export function EntitiesTreemap({
         summaries={[
           {
             key: "net",
-            label: "Total",
+            label: `${showRevenue && hiddenFunding.length ? "Matching" : "Total"} ${measureLabel}`,
             value: !dataAvailable ? (
               "Unavailable"
             ) : loadError ? (
@@ -605,7 +654,7 @@ export function EntitiesTreemap({
             ),
           },
         ]}
-        totalLabel="Total"
+        totalLabel={`Total ${measureLabel}`}
         showLeafValues
         plotClassName={BIG_CHART_HEIGHT_CLASS}
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
@@ -624,20 +673,20 @@ export function EntitiesTreemap({
               />
             </div>
           ) : (
-            <div className="flex h-full items-center justify-center text-lg text-gray-500">
+            <div className="flex h-full items-center justify-center text-sm text-gray-500">
               {loadError ||
                 (!dataReady
                   ? "Loading data…"
-                  : "No organizations match the selected filters")}
+                  : "No organizations match the selected filters.")}
             </div>
           )
         }
       />
 
       <div className="mt-3 max-w-3xl space-y-2 text-sm leading-relaxed text-gray-600 [&_a]:underline [&_a]:underline-offset-2">
-        {showRevenue && <CebAssessmentRevenueNote className="" />}
         {children}
       </div>
+      {showRevenue && revenueNote}
 
       {active && notFound && (
         <PanelNotFound

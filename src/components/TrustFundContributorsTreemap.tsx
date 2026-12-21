@@ -1,8 +1,5 @@
 "use client";
-import { negativeAmounts } from "@/lib/negativeAmounts";
-import { trustFundStatementReconciliation } from "@/lib/trustFundStatement";
-import { TrustFundStatementLine } from "@/components/TrustFundStatementLine";
-import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -38,6 +35,9 @@ import type {
   TrustFundFlow,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -51,7 +51,7 @@ const currency = sharedFormatBudget;
 
 export function TrustFundContributorsTreemap() {
   const chartSearch = useChartSearch("contributors");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const years = useYearRanges().trustFundContributors;
   const year = useGlobalYear();
   const hasYear = years.years.includes(year);
@@ -139,6 +139,7 @@ export function TrustFundContributorsTreemap() {
                 // leaf key marks all of them as selected.
                 key: contributor.name,
                 label: contributor.name,
+                keywords: memberStateKeywords(contributor.name),
                 value: flow.amount_usd,
                 color: GROUP_STYLES[key].color,
                 textColor: GROUP_STYLES[key].textColor,
@@ -166,6 +167,23 @@ export function TrustFundContributorsTreemap() {
   const signedTiles = tiles.filter(
     ({ flow }) => !hiddenGroups.includes(flow.group),
   );
+  // The chart draws positive flows only. Negative flows are rows of the
+  // List view, in the group of their flow, and open the same panel.
+  const negativeListItems: RankedDetailItem[] = signedTiles
+    .filter(({ flow }) => flow.amount_usd < 0)
+    .map(({ contributor, flow }) => ({
+      id: `negative:${flow.group}:${contributor.name}`,
+      label: contributor.name,
+      amount: flow.amount_usd,
+      value: currency(flow.amount_usd),
+      color: GROUP_STYLES[flow.group].color,
+      group: {
+        key: flow.group,
+        label: GROUP_STYLES[flow.group].label,
+        color: GROUP_STYLES[flow.group].color,
+      },
+      onOpen: () => open(contributor),
+    }));
   const visibleTotal = signedTiles.reduce(
     (sum, { flow }) => sum + flow.amount_usd,
     0,
@@ -206,9 +224,23 @@ export function TrustFundContributorsTreemap() {
         <>
           <GroupedTreemap<ContributorGroup, string, ContributorTile, never>
             search={chartSearch}
+            yearControl={<ChartYearSelector />}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
+            // Every group is its own band, small groups side by side, so that
+            // no "Other (n)" band sits next to the source category "Others".
+            // The rows are sorted by value.
+            layout={{
+              rowOrder: "input",
+              orderedBands: true,
+              minBandHeight: 28,
+              rowGap: 3,
+            }}
+            additionalListItems={searchListItems(
+              negativeListItems,
+              chartSearch.value,
+            )}
             secondaryControls={
               <div
                 className="mt-3 flex flex-wrap gap-2"
@@ -318,19 +350,6 @@ export function TrustFundContributorsTreemap() {
               </div>
             }
           />
-          <NegativeAmountsNote
-            noun="contributions"
-            negatives={negativeAmounts(
-              signedTiles,
-              ({ flow }) => flow.amount_usd,
-              ({ contributor, flow }) => `${contributor.name} · ${flow.label}`,
-            )}
-          />
-          {!hiddenGroups.length && (
-            <TrustFundStatementLine
-              reconciliation={trustFundStatementReconciliation(data)}
-            />
-          )}
         </>
       )}
 

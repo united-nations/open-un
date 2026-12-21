@@ -52,15 +52,27 @@ try {
       .evaluate((circle) => getComputedStyle(circle).fillOpacity),
     "0.28",
   );
-  const primary = await page
-    .getByTestId("peacekeeping-primary-controls")
-    .boundingBox();
-  const secondary = await page
-    .getByRole("group", { name: "Peacekeeping view", exact: true })
-    .boundingBox();
-  assert.ok(primary.y + primary.height <= secondary.y);
+  // One control row: view, stage, year and the mission search; the
+  // stage sentence below it names the documents.
+  const centerY = (box) => box.y + box.height / 2;
+  const [viewBox, stageBox, yearBox, searchBox] = await Promise.all(
+    [
+      page.getByRole("group", { name: "Peacekeeping view", exact: true }),
+      page.getByRole("group", { name: "Budget metric", exact: true }),
+      yearSelector(page),
+      page.getByTestId("peacekeeping-search"),
+    ].map((control) => control.boundingBox()),
+  );
+  for (const box of [stageBox, yearBox, searchBox])
+    assert.ok(Math.abs(centerY(box) - centerY(viewBox)) < 12);
+  const sentence = page.getByTestId("peacekeeping-stage-sentence");
+  assert.match(
+    await sentence.innerText(),
+    /^Actual expenditure for the July–June financial year 2024\/25, from /,
+  );
+  assert.ok((await sentence.getByRole("link").count()) >= 1);
   results.push(
-    "Programme Budget segmented control and two-row layout; default expenditure 2024/25",
+    "Stage, year and search in one control row with a stage sentence; default expenditure 2024/25",
   );
 
   const supportMarker = page.getByRole("button", {

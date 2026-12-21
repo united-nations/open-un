@@ -7,7 +7,10 @@ import {
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
 import { UN_FUNCTIONS } from "@/lib/functions";
-import { FunctionDefinitionsHint } from "@/components/FunctionDefinitionsHint";
+import {
+  FunctionDefinitionsHint,
+  FunctionInfo,
+} from "@/components/FunctionDefinitionsHint";
 import { formatBudget } from "@/lib/entities";
 
 export function EntityFunctions({
@@ -55,21 +58,32 @@ export function EntityFunctions({
       )}
       {UN_FUNCTIONS.filter((item) => amounts[item.key] !== undefined).map(
         (item) => (
-          <FinancialPanelRankedRow
-            key={item.key}
-            label={item.label}
-            {...panelLink({ drawer: "function", value: item.key })}
-            value={
-              amounts[item.key] === undefined
-                ? "—"
-                : formatBudget(amounts[item.key]!)
-            }
-          >
-            <FinancialPanelBar
-              color={item.color}
-              percent={(Math.max(0, amounts[item.key] ?? 0) / maximum) * 100}
+          // The row is one link and must not hold other controls: the
+          // definition button stands before it.
+          <div key={item.key} className="flex items-center gap-1">
+            <FunctionInfo
+              functionKey={item.key}
+              className="shrink-0 [&>svg]:ms-0"
             />
-          </FinancialPanelRankedRow>
+            <div className="min-w-0 flex-1">
+              <FinancialPanelRankedRow
+                label={item.label}
+                {...panelLink({ drawer: "function", value: item.key })}
+                value={
+                  amounts[item.key] === undefined
+                    ? "—"
+                    : formatBudget(amounts[item.key]!)
+                }
+              >
+                <FinancialPanelBar
+                  color={item.color}
+                  percent={
+                    (Math.max(0, amounts[item.key] ?? 0) / maximum) * 100
+                  }
+                />
+              </FinancialPanelRankedRow>
+            </div>
+          </div>
         ),
       )}
     </section>

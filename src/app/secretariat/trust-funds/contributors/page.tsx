@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "UN Secretariat Extrabudgetary Resources — Contributors",
 };
 
+const TRUST_FUND_CONTRIBUTORS_SCOPE =
+  "This page shows contributions and transfers to UN Secretariat trust funds, one part of the Secretariat’s extrabudgetary resources. Only entities that report through the schedules of individual trust funds are included, so the page does not show all extrabudgetary contributions to the Secretariat. Compare the reported amounts by fund and contributor.";
+
 export default function ContributorsPage() {
   return (
     <>
@@ -26,8 +29,8 @@ export default function ContributorsPage() {
         title="Who contributes to UN Secretariat trust funds?"
         description={
           SHOW_ADDITIONAL_TRUST_FUNDS
-            ? "Explore contributions and transfers reported for UN Secretariat trust funds. Compare reported amounts by fund and contributor, or select separately reported entity data."
-            : "Explore contributions and transfers reported for UN Secretariat trust funds. Compare reported amounts by fund and contributor."
+            ? `${TRUST_FUND_CONTRIBUTORS_SCOPE} Select separately reported entity data to add other extrabudgetary resources.`
+            : TRUST_FUND_CONTRIBUTORS_SCOPE
         }
       />
       <section id="trust-fund-contributors" aria-label="Contributors">

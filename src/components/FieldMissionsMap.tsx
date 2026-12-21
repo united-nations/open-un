@@ -24,6 +24,7 @@ import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { entityShortName, formatBudget } from "@/lib/entities";
 import {
@@ -43,6 +44,8 @@ import type {
   SecretariatOverviewData,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useChartSearch } from "@/hooks/useChartSearch";
+import { useMapSearch } from "@/components/MapSearch";
 
 type MappedGroup = MappedMissionGroup;
 const DEFAULT_MISSION_KINDS: readonly MappedGroup[] = ["spm", "pko"];
@@ -94,7 +97,9 @@ export function FieldMissionsMap({
 }: {
   kinds?: readonly MappedGroup[];
 }) {
-  const listOptions = useListOptions();
+  // The header find field filters the List view; no second field there.
+  const listOptions = useListOptions(null, { filter: false });
+  const chartSearch = useChartSearch("missions");
   const mapHeight = useViewportMapHeight(520);
   const years = useYearRanges().secretariatOverview;
   const globalYear = useGlobalYear();
@@ -221,6 +226,24 @@ export function FieldMissionsMap({
 
     return { ...financial, points };
   }, [current, entitiesData, kinds]);
+  // One find field for the map and the list, as on the other maps: the map
+  // highlights the matching missions, the list shows them only. It matches
+  // the code, the short name, the location and the mission type.
+  const search = useMapSearch(
+    model?.points ?? [],
+    (point) => [
+      point.label,
+      entityShortName(point.label),
+      point.data.location.name,
+      model?.groups[point.data.group].label,
+    ],
+    "missions",
+    chartSearch,
+    { filters: showList },
+  );
+  const matchingCodes = search.matches
+    ? new Set(search.matches.map((point) => point.label))
+    : null;
 
   const selectedPoint =
     hasSelectedYear && model
@@ -373,6 +396,8 @@ export function FieldMissionsMap({
           value={showList ? "list" : "map"}
           onValueChange={(value) => setShowList(value === "list")}
         />
+        <ChartYearSelector />
+        {search.field}
       </div>
 
       {showComposition && (
@@ -422,20 +447,33 @@ export function FieldMissionsMap({
         <RankedDetailList
           {...listOptions}
           label="Field mission expenditure"
-          items={model.points.map((point) => ({
+          empty={
+            <p className="text-sm text-gray-500">
+              {search.matches
+                ? "No missions match the search."
+                : "No missions match the selected filters."}
+            </p>
+          }
+          rankAmong={model.points.map((point) => ({
             id: point.label,
-            label: point.data.location.name,
-            description: entityShortName(point.label),
             amount: point.data.amount,
-            value: formatBudget(point.data.amount),
-            group: {
-              key: point.data.group,
-              label: model.groups[point.data.group].label,
-              color: model.groups[point.data.group].color,
-            },
-            color: model.groups[point.data.group].color,
-            onOpen: () => openMission(point.label),
           }))}
+          items={model.points
+            .filter((point) => !matchingCodes || matchingCodes.has(point.label))
+            .map((point) => ({
+              id: point.label,
+              label: point.data.location.name,
+              description: entityShortName(point.label),
+              amount: point.data.amount,
+              value: formatBudget(point.data.amount),
+              group: {
+                key: point.data.group,
+                label: model.groups[point.data.group].label,
+                color: model.groups[point.data.group].color,
+              },
+              color: model.groups[point.data.group].color,
+              onOpen: () => openMission(point.label),
+            }))}
         />
       ) : (
         <MapInteraction subject="mission">
@@ -475,6 +513,8 @@ export function FieldMissionsMap({
               isWorldMap
               showColorScale={false}
               showLabels={false}
+              highlightedDataPoints={search.highlighted}
+              dimmedOpacity={search.dimmedOpacity}
               footNote=""
               ariaLabel={
                 kinds.includes("spm") && kinds.includes("pko")

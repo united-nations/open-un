@@ -218,6 +218,7 @@ export function RegularBudgetContributorSidebar({
           ) : (
             <>
               <FinancingInstrumentChart
+                yearSelect
                 compact
                 showLegend={false}
                 data={history.map((item) => ({

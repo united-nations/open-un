@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { YearNotice } from "@/components/YearNotice";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { CebAssessmentOutstandingNotes } from "@/components/CebAssessmentOutstandingNotes";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
@@ -88,6 +89,7 @@ export function CebAssessmentOutstandingChart() {
       <ChartHeading as="h3" id="ceb-outstanding-title">
         Reported outstanding assessments
       </ChartHeading>
+      <ChartYearSelector />
       {!hasYearData && (
         <YearNotice
           year={year}

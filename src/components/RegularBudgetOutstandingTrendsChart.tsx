@@ -16,6 +16,8 @@ import {
 import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { TREND_CHART_HEIGHT } from "@/components/charts/trendLayout";
+import { hasLineGaps } from "@/components/charts/trendCoverage";
+import { TrendGapNote } from "@/components/charts/TrendGapNote";
 import {
   formatAssessmentCurrency as money,
   formatAssessmentDate as date,
@@ -344,6 +346,15 @@ export function RegularBudgetOutstandingTrendsChart({
           </Chart>
         </ResponsiveContainer>
       </div>
+      <TrendGapNote
+        show={
+          variant === "line" &&
+          hasLineGaps(
+            data,
+            series.map((item) => item.key),
+          )
+        }
+      />
       {rows.every((row) =>
         series.every((item) => outstandingAmount(row, item.names) === 0),
       ) && (

@@ -2,8 +2,6 @@
 
 import { PanelNotFound } from "@/components/PanelNotFound";
 import { panelHashValue } from "@/lib/panelHistory";
-import { negativeAmounts } from "@/lib/negativeAmounts";
-import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
@@ -21,6 +19,7 @@ import {
 } from "./OrganizationHierarchySelect";
 import {
   GEOGRAPHIC_LEVELS,
+  geographicStyle,
   geographicSubregion,
   organizationScopeLabels,
   scopedTotalLabel,
@@ -35,7 +34,12 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
-import { FinancialBubbleMap } from "@/components/FinancialBubbleMap";
+import {
+  FinancialBubbleMap,
+  MapBubbleLegendCircle,
+} from "@/components/FinancialBubbleMap";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
+import { cn } from "@/lib/utils";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { CountrySidebar } from "@/components/CountrySidebar";
 import {
@@ -50,6 +54,7 @@ import {
 } from "@/hooks/useDeepLink";
 import { RegionFilter } from "@/components/RegionFilter";
 import { useMapSearch } from "@/components/MapSearch";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
 import { inRegions, regionOptions } from "@/lib/regions";
 import { getRegionStyle } from "@/lib/regionGroupings";
 import { RankedDetailList } from "@/components/RankedDetailList";
@@ -59,6 +64,7 @@ import { useGlobalYear } from "@/lib/globalYear";
 import { loadYearData } from "@/lib/data";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useChartSearch } from "@/hooks/useChartSearch";
 
 type CountryExpense = GeographicExpense;
 interface GeographicMapPoint {
@@ -95,7 +101,9 @@ export function CountryMap({
   entityFilter: string;
   setEntityFilter: (selection: string) => void;
 }) {
-  const listOptions = useListOptions();
+  // One find field for the map, the chart and the list (in the header).
+  const chartSearch = useChartSearch("countries and areas");
+  const listOptions = useListOptions(null, { filter: false });
   const selectedYear = useGlobalYear();
   const [levels, setLevels] = useState<GeographicLevel[]>(
     GEOGRAPHIC_LEVELS.map((item) => item.key),
@@ -295,28 +303,58 @@ export function CountryMap({
       : BUBBLE_REFERENCE_AMOUNT *
         Math.min(1, entityPositiveTotal / allPositiveTotal);
 
+  const toMapPoint = (country: GeographicExpense): GeographicMapPoint => ({
+    id: country.iso3,
+    color: country.level,
+    lat: country.lat,
+    long: country.long,
+    radius: bubbleRadiusInput(
+      country.total,
+      bubbleReferenceAmount,
+      BUBBLE_REFERENCE_RADIUS,
+    ),
+    label: country.iso3,
+    data: country,
+  });
+  // Global expenditure has no place on the map: a box over the map shows it.
   // Keep marker keys unique even when source classifications repeat a name.
   const mapData: GeographicMapPoint[] = filteredData
-    .filter((country) => country.total > 0)
-    .map((country) => ({
-      id: country.iso3,
-      color: country.level,
-      lat: country.lat,
-      long: country.long,
-      radius: bubbleRadiusInput(
-        country.total,
-        bubbleReferenceAmount,
-        BUBBLE_REFERENCE_RADIUS,
-      ),
-      label: country.iso3,
-      data: country,
-    }));
-
-  const mapSearch = useMapSearch(
-    mapData,
-    (point) => [point.data.name, point.data.iso3],
-    "countries and areas",
+    .filter((country) => country.level !== "global" && country.total > 0)
+    .map(toMapPoint);
+  const globalRow = filteredData.find(
+    (row) => row.level === "global" && Object.keys(row.entities).length > 0,
   );
+  const globalPoint = globalRow ? toMapPoint(globalRow) : undefined;
+
+  // The find field counts the items of the current view and matches the
+  // names, codes, regions and subregions, as the chart does.
+  const listRows = filteredData.filter(
+    (row) => Object.keys(row.entities).length > 0,
+  );
+  const searchItems = showMap
+    ? globalPoint
+      ? [...mapData, globalPoint]
+      : mapData
+    : (view === "list"
+        ? listRows
+        : filteredData.filter((row) => row.total > 0)
+      ).map(toMapPoint);
+  const mapSearch = useMapSearch(
+    searchItems,
+    (point) => [
+      point.data.name,
+      point.data.iso3,
+      ...memberStateKeywords(point.data.name),
+      getRegionStyle(point.data.region || "Unknown").label,
+      geographicSubregion(point.data) ?? undefined,
+    ],
+    "countries and areas",
+    chartSearch,
+    { filters: view === "list" },
+  );
+  const matchingIds = mapSearch.matches
+    ? new Set(mapSearch.matches.map((point) => point.id))
+    : null;
 
   const handleClick = (d: GeographicMapPoint | undefined) => {
     if (d && d.data) {
@@ -405,6 +443,11 @@ export function CountryMap({
         header={
           <ChartHeader
             controls={controls}
+            search={
+              hasYearData && countryData.length && !filterUnavailable
+                ? mapSearch.field
+                : undefined
+            }
             summaries={[
               {
                 key: "total",
@@ -475,7 +518,6 @@ export function CountryMap({
             onChange={setRegions}
           />
           {!showMap && reportingLevels}
-          {showMap && mapSearch.field}
         </div>
         {/* Map or Treemap View */}
         {!hasYearData ? (
@@ -486,7 +528,7 @@ export function CountryMap({
           />
         ) : !countryData.length ? (
           <p
-            className={`flex ${emptyHeight} items-center justify-center text-lg text-gray-500`}
+            className={`flex ${emptyHeight} items-center justify-center text-sm text-gray-500`}
             style={emptyStyle}
           >
             {loadError
@@ -495,7 +537,7 @@ export function CountryMap({
           </p>
         ) : filterUnavailable ? (
           <p
-            className={`flex ${emptyHeight} items-center justify-center text-sm text-gray-600`}
+            className={`flex ${emptyHeight} items-center justify-center text-sm text-gray-500`}
             style={emptyStyle}
           >
             No geographic expenditure is available for this selection in{" "}
@@ -505,8 +547,19 @@ export function CountryMap({
           <RankedDetailList
             {...listOptions}
             label="Expenditure by location"
-            items={filteredData
-              .filter((row) => Object.keys(row.entities).length > 0)
+            empty={
+              <p className="text-sm text-gray-500">
+                {mapSearch.matches
+                  ? "No countries or areas match the search."
+                  : "No countries or areas match the selected filters."}
+              </p>
+            }
+            rankAmong={listRows.map((row) => ({
+              id: row.iso3,
+              amount: row.total,
+            }))}
+            items={listRows
+              .filter((row) => !matchingIds || matchingIds.has(row.iso3))
               .map((row) => {
                 const region = row.region || "Unknown";
                 const style = getRegionStyle(region);
@@ -535,13 +588,13 @@ export function CountryMap({
         ) : showMap ? (
           <div className="relative">
             {reportingLevels}
-            {mapData.length === 0 ? (
+            {mapData.length === 0 && !globalPoint ? (
               <div
                 className="flex w-full items-center justify-center bg-gray-100 px-4 text-center"
                 style={emptyStyle}
               >
-                <p className="text-lg text-gray-500">
-                  No positive expenditure matches the selected filters
+                <p className="text-sm text-gray-500">
+                  No positive expenditure matches the selected filters.
                 </p>
               </div>
             ) : (
@@ -559,13 +612,62 @@ export function CountryMap({
                   <CountryFinancialTooltip country={d.data} />
                 )}
                 onSeriesMouseClick={handleClick}
+                overlay={
+                  globalPoint &&
+                  ((radiusScale) => {
+                    const global = globalPoint.data;
+                    const selected =
+                      selectedGeography?.level === "global" &&
+                      selectedGeography.iso3 === global.iso3;
+                    // Dimmed like the map bubbles that the search leaves out.
+                    const dimmed =
+                      mapSearch.highlighted !== undefined &&
+                      !mapSearch.highlighted.includes(globalPoint.label);
+                    return (
+                      <Tooltip
+                        interactive
+                        touch="activates"
+                        width={320}
+                        content={<CountryFinancialTooltip country={global} />}
+                      >
+                        <button
+                          type="button"
+                          aria-label={`${global.name}, ${formatBudget(global.total)}`}
+                          aria-current={selected ? "true" : undefined}
+                          data-map-overlay-point=""
+                          className={cn(
+                            "flex min-h-11 items-center gap-2 rounded-sm border bg-white/95 px-3 py-2 text-start text-xs font-medium text-gray-900 shadow-sm transition-opacity hover:border-gray-400 focus-visible:outline-2 focus-visible:outline-un-blue max-sm:shadow-none",
+                            selected
+                              ? "border-un-blue outline-2 outline-un-blue"
+                              : "border-gray-200",
+                            dimmed && "opacity-30",
+                          )}
+                          onClick={() => handleClick(globalPoint)}
+                        >
+                          <MapBubbleLegendCircle
+                            color={geographicStyle("global").color}
+                            radius={
+                              BUBBLE_REFERENCE_RADIUS *
+                              Math.sqrt(
+                                Math.max(0, global.total) /
+                                  bubbleReferenceAmount,
+                              ) *
+                              radiusScale
+                            }
+                          />
+                          {global.name}
+                        </button>
+                      </Tooltip>
+                    );
+                  })
+                }
               />
             )}
           </div>
         ) : (
           <>
             <CountryTreemap
-              hideHeader
+              search={chartSearch}
               data={filteredData}
               onCountryClick={(country) =>
                 handleTreemapClick(country as GeographicExpense)
@@ -574,15 +676,6 @@ export function CountryMap({
           </>
         )}
       </ChartFrame>
-      <NegativeAmountsNote
-        noun="locations"
-        negatives={negativeAmounts(
-          filteredData,
-          (country) => country.total,
-          (country) => country.name,
-        )}
-      />
-
       {active && selectedGeography && (
         <GeographicSidebar
           location={selectedGeography}

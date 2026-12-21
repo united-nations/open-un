@@ -841,6 +841,7 @@ function TrustFundDetails({
               </p>
             ) : (
               <FinancingInstrumentChart
+                yearSelect
                 tooltipSources={(year, visibleKeys) =>
                   visibleKeys.includes("expenses")
                     ? (trendSources[year] ?? [])

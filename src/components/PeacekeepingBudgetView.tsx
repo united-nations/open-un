@@ -31,8 +31,17 @@ import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import {
   GroupedTreemap,
   type GroupedTreemapRow,
+  type GroupedTreemapSearch,
 } from "@un-eosg/ui/components/grouped-treemap";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { createPortal } from "react-dom";
 import {
@@ -43,6 +52,8 @@ import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { PeacekeepingMissionSidebar } from "@/components/PeacekeepingMissionSidebar";
 import { PeacekeepingAccountSidebar } from "@/components/PeacekeepingAccountSidebar";
 import { StageNotice } from "@/components/StageNotice";
+import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -61,7 +72,7 @@ import {
   cycleLabel,
   peacekeepingCalendarYear,
   peacekeepingKey,
-  setBudgetStage,
+  setBudgetStageAndYear,
   useBudgetStage,
   useGlobalYear,
 } from "@/lib/globalYear";
@@ -81,6 +92,7 @@ import {
   type PeacekeepingMetric,
 } from "@/lib/peacekeepingBudget";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useChartSearch } from "@/hooks/useChartSearch";
 
 type PointKind = PeacekeepingBudgetAccount["category"];
 
@@ -121,12 +133,50 @@ function proportionalAreaRadiusInput(amount: number) {
   );
 }
 
-/** "A/C.5/80/20", or "A/80/590 and 13 other documents". */
-function sourceList(symbols: string[]): string {
+const STAGE_PHRASES: Record<PeacekeepingMetric, string> = {
+  proposed: "Proposed resources",
+  approved: "Approved resources",
+  expenditure: "Actual expenditure",
+};
+
+function DocumentSymbolLink({ symbol }: { symbol: string }) {
+  return (
+    <a
+      className="underline decoration-gray-400 underline-offset-2 hover:text-un-blue"
+      href={`https://docs.un.org/${symbol}`}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {symbol}
+    </a>
+  );
+}
+
+/**
+ * "Approved resources for the July–June financial year 2025/26, from
+ * A/C.5/80/20." With more than three documents: "…, from A/80/590 and 13
+ * other documents." (the total's tooltip lists them all).
+ */
+function stageSentence(
+  metric: PeacekeepingMetric,
+  fiscalYear: string,
+  symbols: readonly string[],
+): ReactNode {
   if (!symbols.length) throw new Error("Peacekeeping figures without a source");
-  return symbols.length <= 3
-    ? symbols.join(", ")
-    : `${symbols[0]} and ${symbols.length - 1} other documents`;
+  const shown = symbols.length <= 3 ? symbols : symbols.slice(0, 1);
+  return (
+    <>
+      {STAGE_PHRASES[metric]} for the July–June financial year {fiscalYear},
+      from{" "}
+      {shown.map((symbol, index) => (
+        <Fragment key={symbol}>
+          {index > 0 && (index === shown.length - 1 ? " and " : ", ")}
+          <DocumentSymbolLink symbol={symbol} />
+        </Fragment>
+      ))}
+      {symbols.length > 3 && ` and ${symbols.length - 1} other documents`}.
+    </>
+  );
 }
 
 interface CostItem {
@@ -278,11 +328,16 @@ function MissionTooltip({ mission }: { mission: MissionRow }) {
 function MissionCostClassTreemap({
   rows,
   onOpen,
+  selectedCode,
+  search,
 }: {
   rows: MissionRow[];
   onOpen: (code: string) => void;
+  /** The mission or account whose panel is open. */
+  selectedCode: string | null;
+  search: GroupedTreemapSearch;
 }) {
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const treemapRows = rows.flatMap((mission) => {
     if (mission.total <= 0) return [];
     const color = KIND_COLOR[mission.kind];
@@ -304,26 +359,11 @@ function MissionCostClassTreemap({
               },
             ];
       });
-    const leaves = groups
+    const parts = groups
       .filter(({ amount }) => amount > 0)
-      .map(({ key, label, amount }) => ({
-        key,
-        label,
-        value: amount,
-        color,
-        data: { mission },
-        onActivate: () => onOpen(mission.code),
-      }));
-    if (leaves.length === 0) {
-      leaves.push({
-        key: "total",
-        label: mission.name,
-        value: mission.total,
-        color,
-        data: { mission },
-        onActivate: () => onOpen(mission.code),
-      });
-    }
+      .map(({ key, label, amount }) => ({ key, label, amount }));
+    if (parts.length === 0)
+      parts.push({ key: "total", label: mission.name, amount: mission.total });
     return [
       {
         key: mission.code,
@@ -332,10 +372,31 @@ function MissionCostClassTreemap({
         value: mission.total,
         color,
         data: mission,
-        leaves,
+        // One cost class per subgroup, so that every tile of a mission can
+        // have the mission code as its key: the open panel marks them all.
+        // The subgroup (shown in the tooltip and the accessible description
+        // only) names the mission, so that the cost class is not repeated.
+        subgroups: parts.map(({ key, label, amount }) => ({
+          key,
+          label:
+            mission.kind === "support_account" || label === mission.name
+              ? KIND_LABEL[mission.kind]
+              : mission.name,
+          labelVisibility: "tooltip-only" as const,
+          leaves: [
+            {
+              key: mission.code,
+              label,
+              value: amount,
+              color,
+              data: { mission },
+              onActivate: () => onOpen(mission.code),
+            },
+          ],
+        })),
       } satisfies GroupedTreemapRow<
         MissionRow,
-        never,
+        string,
         MissionCostClassLeaf,
         never
       >,
@@ -344,12 +405,16 @@ function MissionCostClassTreemap({
 
   return (
     <div>
-      <GroupedTreemap<MissionRow, never, MissionCostClassLeaf, never>
+      <GroupedTreemap<MissionRow, string, MissionCostClassLeaf, never>
         narrowView="chart"
         listOptions={listOptions}
         viewControlPlacement="start"
         hideHeader
         hideList
+        // The find field sits in the header of the view; it highlights the
+        // tiles of the matching missions and accounts.
+        search={search}
+        selectedId={selectedCode}
         rows={treemapRows}
         totalLabel="Total"
         plotClassName={BIG_CHART_HEIGHT_CLASS}
@@ -388,7 +453,9 @@ function mapTooltipPosition({ x, y }: { x: number; y: number }) {
 }
 
 export function PeacekeepingBudgetView() {
-  const listOptions = useListOptions();
+  // One find field for the map, the chart and the list (in the header).
+  const chartSearch = useChartSearch("missions");
+  const listOptions = useListOptions(null, { filter: false });
   const metric: PeacekeepingMetric = useBudgetStage();
   // Calendar year in which the selected July–June cycle ends.
   const calendarYear = useGlobalYear();
@@ -426,7 +493,8 @@ export function PeacekeepingBudgetView() {
     y: number;
   } | null>(null);
   const changeMetric = (next: PeacekeepingMetric) => {
-    setBudgetStage(next);
+    // The year stays when the stage changes.
+    setBudgetStageAndYear(next, calendarYear);
     setMapTooltip(null);
   };
   const mapPointer = useRef({ x: 0, y: 0 });
@@ -563,24 +631,55 @@ export function PeacekeepingBudgetView() {
         data: row,
       }));
   }, [visibleRows]);
-  // The support account has no location, but its marker on the map is found
-  // and highlighted like the located missions.
+  // The find field counts the items of the current view. The support account
+  // has no location, but its marker on the map is found and highlighted like
+  // the located missions; the chart draws positive totals only.
   const searchItems = useMemo(
     () =>
       visibleRows
-        .filter((row) => row.location || row.kind === "support_account")
+        .filter((row) =>
+          view === "map"
+            ? row.location || row.kind === "support_account"
+            : view === "treemap"
+              ? row.total > 0
+              : true,
+        )
         .map((row) => ({ label: row.code, data: row })),
-    [visibleRows],
+    [visibleRows, view],
   );
   const mapSearch = useMapSearch(
     searchItems,
     (item) => [item.data.code, item.data.name],
     "missions",
+    chartSearch,
+    { filters: view === "list" },
+  );
+  const matchingCodes = useMemo(
+    () =>
+      mapSearch.matches
+        ? new Set(mapSearch.matches.map((item) => item.label))
+        : null,
+    [mapSearch.matches],
+  );
+  // The chart's rows are labelled by code ("Support account" for the
+  // account); the field decides which rows match.
+  const treemapSearch = useMemo<GroupedTreemapSearch>(
+    () => ({
+      ...chartSearch,
+      predicate: (_leaf, _subgroup, rowLabel) =>
+        visibleRows.some(
+          (row) =>
+            matchingCodes?.has(row.code) &&
+            rowLabel ===
+              (row.kind === "support_account" ? "Support account" : row.code),
+        ),
+    }),
+    [chartSearch, matchingCodes, visibleRows],
   );
 
   if (!entities) {
     return (
-      <div className="flex h-[36rem] items-center justify-center bg-gray-50 text-gray-500">
+      <div className="flex h-[36rem] items-center justify-center bg-gray-50 text-sm text-gray-500">
         {error ?? "Loading peacekeeping budget…"}
       </div>
     );
@@ -601,85 +700,89 @@ export function PeacekeepingBudgetView() {
     <div className="relative flex w-full flex-col">
       <ChartFrame
         header={
-          <div className="space-y-4">
-            <div
-              className="flex flex-wrap items-center gap-3"
-              data-testid="peacekeeping-primary-controls"
-            >
-              <SegmentedControl
-                label="Budget metric"
-                value={metric}
-                onValueChange={(value) => {
-                  if (
-                    value === "proposed" ||
-                    value === "approved" ||
-                    value === "expenditure"
-                  )
-                    changeMetric(value);
-                }}
-                options={(
-                  [
-                    {
-                      value: "proposed",
-                      label: "Proposed",
-                      description:
-                        "Proposed resources for the selected July–June financial year.",
-                    },
-                    {
-                      value: "approved",
-                      label: "Approved",
-                      description:
-                        "Approved resources for the selected July–June financial year.",
-                    },
-                    {
-                      value: "expenditure",
-                      label: "Expenditure",
-                      description:
-                        "Actual expenditure for the selected July–June financial year.",
-                    },
-                  ] as const
-                ).map((option) => {
-                  // A stage without figures stays selectable: the chart then
-                  // names the cycles and stages that have figures.
-                  const missing =
-                    !METRIC_YEARS[option.value].includes(calendarYear);
-                  return {
-                    ...option,
-                    label: missing ? `${option.label} · no data` : option.label,
-                    description: missing
-                      ? `No ${option.label} figures for ${cycleLabel(calendarYear)}.`
-                      : current && displayedMetric === option.value
-                        ? `${option.description} Figures for ${current.meta.fiscalYear} from ${sourceList(peacekeepingSourceSymbols(current))}.`
-                        : option.description,
-                  };
-                })}
-              />
-            </div>
+          <div className="space-y-2">
             <ChartHeader
               controls={
-                <SegmentedControl
-                  label="Peacekeeping view"
-                  iconOnly
-                  options={[
-                    {
-                      value: "treemap",
-                      label: "Chart",
-                      icon: viewOptionIcons.chart,
-                    },
-                    { value: "map", label: "Map", icon: viewOptionIcons.map },
-                    {
-                      value: "list",
-                      label: "List",
-                      icon: viewOptionIcons.list,
-                    },
-                  ]}
-                  value={view}
-                  onValueChange={(value) => {
-                    setView(value);
-                    setMapTooltip(null);
-                  }}
-                />
+                <>
+                  <SegmentedControl
+                    label="Peacekeeping view"
+                    iconOnly
+                    options={[
+                      {
+                        value: "treemap",
+                        label: "Chart",
+                        icon: viewOptionIcons.chart,
+                      },
+                      { value: "map", label: "Map", icon: viewOptionIcons.map },
+                      {
+                        value: "list",
+                        label: "List",
+                        icon: viewOptionIcons.list,
+                      },
+                    ]}
+                    value={view}
+                    onValueChange={(value) => {
+                      setView(value);
+                      setMapTooltip(null);
+                    }}
+                  />
+                  <SegmentedControl
+                    label="Budget metric"
+                    value={metric}
+                    onValueChange={(value) => {
+                      if (
+                        value === "proposed" ||
+                        value === "approved" ||
+                        value === "expenditure"
+                      )
+                        changeMetric(value);
+                    }}
+                    options={(
+                      [
+                        {
+                          value: "proposed",
+                          label: "Proposed",
+                          description:
+                            "Proposed resources for the selected July–June financial year.",
+                        },
+                        {
+                          value: "approved",
+                          label: "Approved",
+                          description:
+                            "Approved resources for the selected July–June financial year.",
+                        },
+                        {
+                          value: "expenditure",
+                          label: "Expenditure",
+                          description:
+                            "Actual expenditure for the selected July–June financial year.",
+                        },
+                      ] as const
+                    ).map((option) => {
+                      // A stage without figures stays selectable: the chart then
+                      // names the cycles and stages that have figures.
+                      const missing =
+                        !METRIC_YEARS[option.value].includes(calendarYear);
+                      return {
+                        ...option,
+                        label: missing
+                          ? `${option.label} · no data`
+                          : option.label,
+                        description: missing
+                          ? `No ${option.label} figures for ${cycleLabel(calendarYear)}.`
+                          : option.description,
+                      };
+                    })}
+                  />
+                </>
               }
+              yearControl={<ChartYearSelector />}
+              search={
+                hasData ? (
+                  <div data-testid="peacekeeping-search">{mapSearch.field}</div>
+                ) : undefined
+              }
+              controlsClassName={CONTROL_ROW_CLASS}
               summaries={[
                 {
                   key: "total",
@@ -766,10 +869,21 @@ export function PeacekeepingBudgetView() {
                 },
               ]}
             />
+            {current && !waitingForData && (
+              <p
+                className="text-sm text-gray-600"
+                data-testid="peacekeeping-stage-sentence"
+              >
+                {stageSentence(
+                  displayedMetric,
+                  current.meta.fiscalYear,
+                  peacekeepingSourceSymbols(current),
+                )}
+              </p>
+            )}
           </div>
         }
       >
-        {showMap && hasData && <div className="mb-3">{mapSearch.field}</div>}
         {/* Filter and colour key: the control directly above the chart. */}
         <div
           role="group"
@@ -805,7 +919,7 @@ export function PeacekeepingBudgetView() {
             />
           ) : (
             !current && (
-              <p role="status" className="p-6">
+              <p role="status" className="p-6 text-sm text-gray-500">
                 {error ?? "Loading peacekeeping budget…"}
               </p>
             )
@@ -815,6 +929,8 @@ export function PeacekeepingBudgetView() {
               <MissionCostClassTreemap
                 rows={visibleRows}
                 onOpen={openMission}
+                selectedCode={selectedCode}
+                search={treemapSearch}
               />
             </section>
           )}
@@ -823,20 +939,35 @@ export function PeacekeepingBudgetView() {
               <RankedDetailList
                 {...listOptions}
                 label="Peacekeeping budget accounts"
-                items={visibleRows.map((row) => ({
+                empty={
+                  <p className="text-sm text-gray-500">
+                    {mapSearch.matches
+                      ? "No missions or accounts match the search."
+                      : "No missions or accounts match the selected filters."}
+                  </p>
+                }
+                rankAmong={visibleRows.map((row) => ({
                   id: row.code,
-                  label: row.name,
-                  description: row.account?.note ?? row.code,
                   amount: row.total,
-                  value: formatBudget(row.total),
-                  group: {
-                    key: row.kind,
-                    label: KIND_LABEL[row.kind],
-                    color: KIND_COLOR[row.kind],
-                  },
-                  color: KIND_COLOR[row.kind],
-                  onOpen: () => openMission(row.code),
                 }))}
+                items={visibleRows
+                  .filter(
+                    (row) => !matchingCodes || matchingCodes.has(row.code),
+                  )
+                  .map((row) => ({
+                    id: row.code,
+                    label: row.name,
+                    description: row.account?.note ?? row.code,
+                    amount: row.total,
+                    value: formatBudget(row.total),
+                    group: {
+                      key: row.kind,
+                      label: KIND_LABEL[row.kind],
+                      color: KIND_COLOR[row.kind],
+                    },
+                    color: KIND_COLOR[row.kind],
+                    onOpen: () => openMission(row.code),
+                  }))}
               />
             </section>
           )}

@@ -71,22 +71,41 @@ export function trendTotalLabel({
   );
 }
 
+function numericYear(row: Row): number {
+  return Number.parseInt(String(valueAt(row, "year")), 10);
+}
+
 /**
- * True when a series that the data reports in some year is missing in
- * another year: a real gap. A series that the data never reports (other
- * assessed and extrabudgetary in an approved regular-budget file) is not a
- * gap.
+ * True when at least one of the keys has a break in its line: a year without
+ * a reported value between two years with reported values. The year can be a
+ * row without a value for the key (connectNulls off draws no line there) or a
+ * year that the rows leave out (two reported years more than one year apart).
+ * Missing values before the first or after the last reported year are not a
+ * break.
  */
-export function hasReportingGaps(
+export function hasLineGaps(
   rows: readonly Row[],
   keys: readonly string[],
 ): boolean {
-  const reported = keys.filter((key) =>
-    rows.some((row) => isReported(valueAt(row, key))),
-  );
-  return rows.some((row) =>
-    reported.some((key) => !isReported(valueAt(row, key))),
-  );
+  const ordered = [...rows].sort((a, b) => numericYear(a) - numericYear(b));
+  return keys.some((key) => {
+    let previous: number | null = null;
+    let missingSince = false;
+    for (const [index, row] of ordered.entries()) {
+      if (!isReported(valueAt(row, key))) {
+        if (previous !== null) missingSince = true;
+        continue;
+      }
+      if (previous !== null) {
+        if (missingSince) return true;
+        const step = numericYear(row) - numericYear(ordered[previous]);
+        if (Number.isFinite(step) && step > 1) return true;
+      }
+      previous = index;
+      missingSince = false;
+    }
+    return false;
+  });
 }
 
 /**

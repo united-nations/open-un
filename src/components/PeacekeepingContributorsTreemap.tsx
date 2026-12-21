@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -35,6 +36,9 @@ import type {
 import { peacekeepingContributorSources } from "@/lib/peacekeepingSources";
 import { PEACEKEEPING_ASSESSMENT_COLOR } from "@/lib/peacekeepingBudget";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
+import type { RankedDetailItem } from "@un-eosg/ui/components/ranked-detail-list";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -42,7 +46,7 @@ const currency = sharedFormatBudget;
 
 export function PeacekeepingContributorsTreemap() {
   const chartSearch = useChartSearch("Member States");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const years = useYearRanges().peacekeepingContributors;
   // The global calendar year selects the cycle that ends in it.
   const calendarYear = useGlobalYear();
@@ -129,6 +133,7 @@ export function PeacekeepingContributorsTreemap() {
               {
                 key: contributor.name,
                 label: contributor.name,
+                keywords: memberStateKeywords(contributor.name),
                 value: contributor.net_assessment,
                 color: PEACEKEEPING_ASSESSMENT_COLOR,
                 textColor: "var(--color-un-white)",
@@ -147,6 +152,24 @@ export function PeacekeepingContributorsTreemap() {
     [open, positiveContributors],
   );
   const signedContributors = current?.contributors ?? [];
+  // The chart draws positive net assessments only. A Member State with a
+  // negative net assessment (credits above its assessment) is a row of the
+  // List view and opens the same panel; the total includes it.
+  const negativeListItems: RankedDetailItem[] = signedContributors
+    .filter((contributor) => contributor.net_assessment < 0)
+    .map((contributor) => ({
+      id: `negative:${contributor.name}`,
+      label: contributor.name,
+      amount: contributor.net_assessment,
+      value: currency(contributor.net_assessment),
+      color: PEACEKEEPING_ASSESSMENT_COLOR,
+      group: {
+        key: "member-states",
+        label: "Member States",
+        color: PEACEKEEPING_ASSESSMENT_COLOR,
+      },
+      onOpen: () => open(contributor),
+    }));
   // Printed section totals can include an amount that has no Member State
   // row in the source. It counts only in the total of all Member States.
   const unitemized = current?.meta.verification.unitemized_in_source ?? [];
@@ -198,17 +221,22 @@ export function PeacekeepingContributorsTreemap() {
             never
           >
             search={chartSearch}
+            yearControl={<ChartYearSelector />}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
             controls={undefined}
             showRowLabels={false}
             selectedId={openName}
+            additionalListItems={searchListItems(
+              negativeListItems,
+              chartSearch.value,
+            )}
             rows={rows.map((row) => ({ ...row, value: visibleTotal }))}
             summaries={[
               {
                 key: "visible-total",
-                label: "Displayed total",
+                label: "Total net assessments",
                 value: (
                   <Tooltip
                     interactive
@@ -274,13 +302,14 @@ export function PeacekeepingContributorsTreemap() {
                 ),
               },
             ]}
-            totalLabel="Total"
+            totalLabel="Total net assessments"
+            showLeafValues
             plotClassName={BIG_CHART_HEIGHT_CLASS}
             formatValue={(value) => currency(value)}
             formatAccessibleValue={(value) => currency(value)}
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
-                No contributors with a positive net assessment.
+                No Member State has a positive net assessment.
               </div>
             }
           />

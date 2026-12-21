@@ -410,6 +410,7 @@ export function ContributorSidebar({
                   {trendsData.length > 0 && (
                     <div className="mt-3">
                       <FinancingInstrumentChart
+                        yearSelect
                         data={trendsData}
                         allowNegative
                         compact

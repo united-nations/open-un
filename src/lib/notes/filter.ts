@@ -1,3 +1,6 @@
+/** Sample words for the FAQ filter; a test checks each finds a question. */
+export const FAQ_FILTER_EXAMPLES = ["World Bank", "UNHCR", "proposed"];
+
 /** Lower case without diacritics, so "cote" finds "Côte". */
 export function foldText(text: string): string {
   return text

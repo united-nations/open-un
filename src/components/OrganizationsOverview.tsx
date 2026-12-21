@@ -7,13 +7,31 @@ import { PersonnelDashboard } from "@/components/PersonnelDashboard";
 import { clearSidebarHash } from "@/hooks/useDeepLink";
 import { SHOW_STAFF } from "@/lib/featureFlags";
 
-export function OrganizationsOverview({ children }: { children: ReactNode }) {
+type OverviewProps = {
+  children: ReactNode;
+  /** Shown below the organizations chart in the revenue view. */
+  revenueNote?: ReactNode;
+};
+
+export function OrganizationsOverview({
+  children,
+  revenueNote,
+}: OverviewProps) {
   // Staff data is extended-variant only: no Financing/Staff switch, no staff view.
-  if (!SHOW_STAFF) return <EntitiesTreemap active>{children}</EntitiesTreemap>;
-  return <OrganizationsWithStaff>{children}</OrganizationsWithStaff>;
+  if (!SHOW_STAFF)
+    return (
+      <EntitiesTreemap active revenueNote={revenueNote}>
+        {children}
+      </EntitiesTreemap>
+    );
+  return (
+    <OrganizationsWithStaff revenueNote={revenueNote}>
+      {children}
+    </OrganizationsWithStaff>
+  );
 }
 
-function OrganizationsWithStaff({ children }: { children: ReactNode }) {
+function OrganizationsWithStaff({ children, revenueNote }: OverviewProps) {
   const [view, setView] = useState("financing");
   const container = useRef<HTMLDivElement>(null);
 
@@ -67,6 +85,7 @@ function OrganizationsWithStaff({ children }: { children: ReactNode }) {
         <EntitiesTreemap
           active={view === "financing"}
           overviewControl={measureControl}
+          revenueNote={revenueNote}
         >
           {children}
         </EntitiesTreemap>

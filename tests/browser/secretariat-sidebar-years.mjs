@@ -366,9 +366,12 @@ try {
   );
   dialog = detailPanel(page);
   await dialog.waitFor();
-  // Calendar 2025 (the default) selects the 2024/25 assessment cycle.
+  // The page opens on its latest assessment cycle (keyed by its first year).
   assert.equal(urlYear(page), null);
-  const assessmentYear = 2024;
+  const assessmentYear = Math.max(
+    ...JSON.parse(fs.readFileSync("public/data/manifest.json", "utf8"))
+      .peacekeepingContributors.years,
+  );
   assert.equal(
     await selectedYearLabel(yearSelector(page)),
     fiscalLabel(assessmentYear),

@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 
 import { useEffect, useRef, useState } from "react";
 import { useNarrowDefault } from "@/hooks/useNarrowDefault";
@@ -97,6 +98,7 @@ export function LocationsMap() {
           />
         </div>
       )}
+      <ChartYearSelector />
     </>
   );
 

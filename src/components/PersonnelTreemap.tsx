@@ -14,7 +14,10 @@ import {
   entityShortName,
   normalizeEntityForDisplay,
 } from "@/lib/entities";
-import { getSystemGroupingStyle } from "@/lib/systemGroupings";
+import {
+  getSystemGroupingStyle,
+  systemGroupingTrailingRank,
+} from "@/lib/systemGroupings";
 import { formatPeople, type PersonnelData } from "@/lib/personnel";
 import { usePanelHashValue } from "@/hooks/useDeepLink";
 import type { Entity } from "@/types";
@@ -41,8 +44,8 @@ export function PersonnelTreemap({
   controls?: React.ReactNode;
 }) {
   const chartSearch = useChartSearch("organizations");
-  // A second list on the page; only the main list keeps `?filter=`.
-  const listOptions = useListOptions(null);
+  // The header search filters the List view; no second filter field.
+  const listOptions = useListOptions(null, { filter: false });
   const personnelLink = usePanelHashValue("personnel");
   const organizations = data.organizations;
   const available = organizations.length > 0;
@@ -84,8 +87,13 @@ export function PersonnelTreemap({
   const rows: GroupedTreemapRow<string, string, PersonnelTile>[] = [
     ...groups.entries(),
   ]
+    // Largest group first, with Other and Uncategorized last, as on the
+    // Organizations chart (see `layout` below).
     .sort(
-      ([a], [b]) =>
+      ([a, membersA], [b, membersB]) =>
+        systemGroupingTrailingRank(a) - systemGroupingTrailingRank(b) ||
+        membersB.reduce((sum, item) => sum + item.count, 0) -
+          membersA.reduce((sum, item) => sum + item.count, 0) ||
         getSystemGroupingStyle(a).order - getSystemGroupingStyle(b).order ||
         a.localeCompare(b),
     )
@@ -152,7 +160,17 @@ export function PersonnelTreemap({
         leadingControls={controls}
         rows={rows}
         plotClassName={BIG_CHART_HEIGHT_CLASS}
-        layout={{ rowGap: 0, subgroupGap: 0, leafGap: 0 }}
+        // Every group is its own band, small groups side by side, so that
+        // no "Other (n)" band sits next to the group "Other". The rows are
+        // sorted by value.
+        layout={{
+          rowOrder: "input",
+          orderedBands: true,
+          minBandHeight: 28,
+          rowGap: 3,
+          subgroupGap: 0,
+          leafGap: 0,
+        }}
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
         selectedId={selectedId}
         totalLabel="Staff"

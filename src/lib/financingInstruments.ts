@@ -72,13 +72,13 @@ export const FINANCING_INSTRUMENT_TOOLTIPS: Record<string, string> = {
     ]),
   ),
   Assessed:
-    "Assessed contributions: mandatory contributions from Member States, calculated using an agreed scale of assessments.",
+    "Assessed contributions: fixed amount contributions calculated based on agreed formula that UN Member States undertake to pay when signing a treaty.",
   "Voluntary un-earmarked":
-    "Voluntary core (unearmarked) contributions: voluntary contributions without restrictions on use.",
+    "Voluntary core (un-earmarked) contributions: voluntary contributions without restrictions on their use.",
   "Voluntary earmarked":
-    "Voluntary earmarked (non-core) contributions: voluntary contributions for specific purposes or programmes.",
+    "Voluntary non-core (earmarked) contributions: voluntary contributions for specific purposes, programmes or projects.",
   Other:
-    "Revenue classified by CEB as other revenue. This financing instrument is distinct from aggregated contributor categories such as Foundations (not itemized) and from revenue with an unidentified contributor.",
+    "Revenue from other activities: revenue linked to UN entity’s other activities that is not considered a “contribution” under the organization’s accounting policies.",
   Unresolved:
     "Revenue that cannot be assigned to one of the four main financing instruments in the contributor data.",
 };

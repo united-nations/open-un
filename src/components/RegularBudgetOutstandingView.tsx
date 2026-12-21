@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
 
@@ -47,6 +48,9 @@ import type {
   RegularBudgetOutstandingContributor,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+import { useMapSearch } from "@/components/MapSearch";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
+import { usePanelHashValue } from "@/hooks/useDeepLink";
 
 type SortKey = "name" | "amount" | "share" | "relative" | "change" | "percent";
 const TABLE_COLUMNS = "28% 13% 14% 21% 12% 12%";
@@ -56,9 +60,12 @@ export function RegularBudgetOutstandingView({
 }: {
   onSelect: (name: string, year: number) => void;
 }) {
+  // One find field for the chart, the table and the list (in the header).
   const chartSearch = useChartSearch("Member States");
-  // A second list on the page; only the main list keeps `?filter=`.
-  const listOptions = useListOptions(null);
+  const listOptions = useListOptions(null, { filter: false });
+  // The panel lives in RegularBudgetContributorsTreemap; the URL says which
+  // Member State is open.
+  const openName = usePanelHashValue("regular-budget-contributor");
   const { rows, error } = useRegularBudgetOutstanding();
   const range = useYearRanges().regularBudgetOutstanding;
   const assessmentYears = useYearRanges().regularBudgetContributors.years;
@@ -143,9 +150,30 @@ export function RegularBudgetOutstandingView({
         );
       });
   }, [snapshot, previous, assessments, year, sort]);
+  // The chart draws positive balances only; the table and the list show all.
+  const searchItems = useMemo(
+    () =>
+      tableRows
+        .filter((row) => view !== "treemap" || row.amount > 0)
+        .map((row) => ({ label: row.name })),
+    [tableRows, view],
+  );
+  const search = useMapSearch(
+    searchItems,
+    (item) => [item.label, ...memberStateKeywords(item.label)],
+    "Member States",
+    chartSearch,
+    { filters: view !== "treemap" },
+  );
+  const matchingNames = search.matches
+    ? new Set(search.matches.map((item) => item.label))
+    : null;
+  const shownRows = matchingNames
+    ? tableRows.filter((row) => matchingNames.has(row.name))
+    : tableRows;
   if (error)
     return (
-      <section className="mt-12" role="alert">
+      <section className="mt-12 text-sm text-red-700" role="alert">
         {error}
       </section>
     );
@@ -153,7 +181,7 @@ export function RegularBudgetOutstandingView({
     throw new Error(`Outstanding contributions: no snapshot for ${year}`);
   if (!rows)
     return (
-      <section className="mt-12" role="status">
+      <section className="mt-12 text-sm text-gray-500" role="status">
         Loading outstanding contributions…
       </section>
     );
@@ -173,6 +201,7 @@ export function RegularBudgetOutstandingView({
         {
           key: row.name,
           label: row.name,
+          keywords: memberStateKeywords(row.name),
           value: row.amount,
           color: "var(--color-au-chico)",
           data: row,
@@ -284,6 +313,8 @@ export function RegularBudgetOutstandingView({
                 value={view}
                 onValueChange={setView}
               />
+              <ChartYearSelector />
+              {search.field}
               <p className="text-sm text-gray-600" data-outstanding-as-of>
                 Outstanding at{" "}
                 <span className="font-medium whitespace-nowrap text-gray-900">
@@ -329,10 +360,11 @@ export function RegularBudgetOutstandingView({
               formatAccessibleValue={money}
               hideHeader
               hideList
+              selectedId={openName}
               showRowLabels={false}
               layout={{ rowGap: 2, leafGap: 2 }}
               emptyContent={
-                <p className="p-6 text-sm text-gray-600">
+                <p className="p-6 text-sm text-gray-500">
                   No positive outstanding balances. Use the table to see zero
                   balances.
                 </p>
@@ -342,7 +374,18 @@ export function RegularBudgetOutstandingView({
             <RankedDetailList
               {...listOptions}
               label="Outstanding balances by Member State"
-              items={tableRows.map((row) => ({
+              empty={
+                <p className="text-sm text-gray-500">
+                  {tableRows.length
+                    ? "No Member States match the search."
+                    : "No Member States are reported."}
+                </p>
+              }
+              rankAmong={tableRows.map((row) => ({
+                id: row.name,
+                amount: row.amount,
+              }))}
+              items={shownRows.map((row) => ({
                 id: row.name,
                 label: row.name,
                 amount: row.amount,
@@ -376,7 +419,7 @@ export function RegularBudgetOutstandingView({
                   </tr>
                 </thead>
                 <tbody className="block max-h-[560px] overflow-x-hidden overflow-y-auto [scrollbar-gutter:stable]">
-                  {tableRows.map((row) => (
+                  {shownRows.map((row) => (
                     <tr
                       key={row.name}
                       className="grid border-t border-gray-100"
@@ -419,8 +462,12 @@ export function RegularBudgetOutstandingView({
                   ))}
                 </tbody>
               </table>
-              {!tableRows.length && (
-                <p className="p-4 text-sm">No Member States reported.</p>
+              {!shownRows.length && (
+                <p className="p-4 text-sm text-gray-500">
+                  {tableRows.length
+                    ? "No Member States match the search."
+                    : "No Member States are reported."}
+                </p>
               )}
             </div>
           )}

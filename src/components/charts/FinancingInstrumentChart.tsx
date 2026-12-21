@@ -12,12 +12,14 @@ import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import type { BudgetNodeSource } from "@/types";
 import { sourcePages, sourcePageUrl } from "@/lib/sourceReferences";
-import { useId, useRef, useState } from "react";
+import { Fragment, useId, useRef, useState, type ReactNode } from "react";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FinancingInstrumentLabel } from "../FinancingInstrumentLabel";
 import { isolatedDot } from "./isolatedDot";
 import { SingleYearFigure } from "./SingleYearFigure";
+import { TrendGapNote } from "./TrendGapNote";
 import {
+  hasLineGaps,
   isReported,
   shareRow,
   trendTotalLabel,
@@ -57,6 +59,11 @@ export interface FinancingSeries {
   legendLabel?: string;
   color: string;
   tooltip?: string;
+  /**
+   * A control beside the legend item that explains the series, such as an
+   * info button that also works on touch. It replaces the legend tooltip.
+   */
+  info?: ReactNode;
 }
 
 // Four reported financing types plus a conditional unresolved display series.
@@ -135,9 +142,10 @@ interface FinancingInstrumentChartProps {
   accessibleTableLabel?: string;
   currencyLabel?: string;
   /**
-   * A click on a year selects that year for the page (as the year selector
-   * and the panel year selector do), and a line marks the selected year.
-   * On by default; set false where the x values are not page years.
+   * A click on a year selects that year (as the panel year selector does),
+   * and a line marks the selected year. Only for trend charts in side
+   * panels, where the x values are page years: trend charts on the page do
+   * not change the year.
    */
   yearSelect?: boolean;
 }
@@ -208,7 +216,7 @@ export function FinancingInstrumentChart({
   tooltipSources,
   accessibleTableLabel,
   currencyLabel = "nominal US dollars",
-  yearSelect = true,
+  yearSelect = false,
   outsideClassification,
 }: FinancingInstrumentChartProps) {
   /** A missing value of a series that the year's classification has. */
@@ -447,15 +455,18 @@ export function FinancingInstrumentChart({
           role={filterable ? "group" : undefined}
           aria-label={filterable ? "Trend filters" : undefined}
         >
-          {activeSeries.map((s) =>
-            filterable ? (
+          {activeSeries.map((s) => {
+            const item = filterable ? (
               <LegendLabel
                 key={s.key}
                 label={s.legendLabel ?? getFinancingInstrumentLabel(s.label)}
                 color={s.color}
                 explanation={
-                  s.tooltip ??
-                  fundingSources[FINANCING_SOURCE_KEYS[s.label]]?.explanation
+                  s.info
+                    ? undefined
+                    : (s.tooltip ??
+                      fundingSources[FINANCING_SOURCE_KEYS[s.label]]
+                        ?.explanation)
                 }
                 selected={!hiddenKeys.includes(s.key)}
                 onToggle={() =>
@@ -471,10 +482,18 @@ export function FinancingInstrumentChart({
                 key={s.key}
                 type={s.label}
                 color={s.color}
-                tooltip={s.tooltip}
+                tooltip={s.info ? undefined : s.tooltip}
               />
-            ),
-          )}
+            );
+            return s.info ? (
+              <span key={s.key} className="inline-flex items-center">
+                {item}
+                {s.info}
+              </span>
+            ) : (
+              <Fragment key={s.key}>{item}</Fragment>
+            );
+          })}
         </div>
       )}
       <div className="relative">
@@ -670,6 +689,16 @@ export function FinancingInstrumentChart({
           Negative amounts are not shown in the chart but included in tooltips.
         </p>
       )}
+      <TrendGapNote
+        show={
+          variant !== "bar" &&
+          !singleYear &&
+          hasLineGaps(
+            plotData,
+            visibleSeries.map((series) => series.key),
+          )
+        }
+      />
       {tableLabel && (
         <div className="sr-only focus-within:not-sr-only focus-within:mt-3 focus-within:max-w-full focus-within:overflow-x-auto">
           <table className="w-full text-left text-xs">

@@ -7,7 +7,7 @@ const { budgetMeasureLabel, budgetBasisBreakNote } = await moduleAt(
   "src/lib/budgetMeasure.ts",
 );
 const { budgetFundingPoint } = await moduleAt("src/lib/budgetFunding.ts");
-const { hasReportingGaps } = await moduleAt(
+const { hasLineGaps } = await moduleAt(
   "src/components/charts/trendCoverage.ts",
 );
 const manifest = JSON.parse(
@@ -51,23 +51,21 @@ test("measure labels: approved and proposed never say expenditure", () => {
 });
 
 test("gaps note: a series never reported is not a gap; a missing year is", () => {
-  const full = [
-    {
-      year: "2024",
-      regular_budget: 1,
-      other_assessed: null,
-      extrabudgetary: null,
-    },
-    {
-      year: "2025",
-      regular_budget: 2,
-      other_assessed: null,
-      extrabudgetary: null,
-    },
-  ];
-  assert.equal(hasReportingGaps(full, KEYS), false);
+  const point = (year, value) => ({
+    year,
+    regular_budget: value,
+    other_assessed: null,
+    extrabudgetary: null,
+  });
+  const full = [point("2024", 1), point("2025", 2)];
+  assert.equal(hasLineGaps(full, KEYS), false);
+  // A trailing year without the node ends the line; it does not break it.
+  assert.equal(hasLineGaps([...full, budgetFundingPoint(2026)], KEYS), false);
   assert.equal(
-    hasReportingGaps([...full, budgetFundingPoint(2026)], KEYS),
+    hasLineGaps(
+      [point("2023", 1), budgetFundingPoint(2024), point("2025", 2)],
+      KEYS,
+    ),
     true,
   );
 });
@@ -90,11 +88,7 @@ test("approved and proposed nodes in every year have no gaps note", () => {
       );
       // Every year has the node: a note would be false.
       if (points.every((point) => KEYS.some((k) => point[k] !== null))) {
-        assert.equal(
-          hasReportingGaps(points, KEYS),
-          false,
-          `${stem} ${node.id}`,
-        );
+        assert.equal(hasLineGaps(points, KEYS), false, `${stem} ${node.id}`);
         checked += 1;
       }
     }

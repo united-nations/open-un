@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { ChartHeading } from "@/components/ContentHeading";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 
@@ -67,7 +68,7 @@ export function RegularBudgetPaymentTimelineCard({
             Payment status within the year
           </ChartHeading>
         </div>
-        <div className="mb-3 flex items-start">
+        <div className="mb-3 flex flex-wrap items-center gap-3">
           {loaded && (
             <BinaryToggle
               variant="segmented"
@@ -80,6 +81,7 @@ export function RegularBudgetPaymentTimelineCard({
               onValueChange={setMeasure}
             />
           )}
+          <ChartYearSelector />
         </div>
         {/* Keeps the rows aligned with the payment-status card beside it:
             its status pills sit here, directly above its chart. */}

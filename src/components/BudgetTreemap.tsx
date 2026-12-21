@@ -106,6 +106,7 @@ import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
 import { YearNotice } from "@/components/YearNotice";
 import { StageNotice } from "@/components/StageNotice";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { GroupBySelect } from "@/components/GroupBySelect";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
@@ -144,6 +145,7 @@ import {
   TRUST_FUND_GROUP_COLORS,
 } from "@/lib/secretariatGroupings";
 import { useListOptions } from "@/hooks/useListOptions";
+import { searchListItems } from "@/lib/listFilter";
 import {
   BUDGET_ROUNDING_TOLERANCE,
   activeBudgetOmissions,
@@ -924,7 +926,7 @@ export function BudgetTreemap({
   fundingKeyActive = false,
 }: BudgetTreemapProps) {
   const chartSearch = useChartSearch("budget items");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const yearRanges = useYearRanges();
   const isTrustFund = dataset === "budget-trust-funds";
   const usesOverviewGroupLayout = isTrustFund && trustFundLevel === "fund";
@@ -2172,6 +2174,25 @@ export function BudgetTreemap({
     isMobile,
   ]);
 
+  // Programme budget: tile keys are not the panel ids (a unit's tile key
+  // names its section too). The open panel marks the tile that opened it:
+  // the tile with its id as key, else the tile of its node, else a tile that
+  // opens it (such as a residual tile of a section).
+  const programmeSelectedKey = useMemo(() => {
+    if (!usesSharedProgrammeBudget || !selected) return null;
+    const leaves = sharedRows.flatMap((row) => [
+      ...(row.leaves ?? []),
+      ...(row.subgroups ?? []).flatMap((subgroup) => subgroup.leaves),
+    ]);
+    return (
+      (
+        leaves.find((item) => item.key === selected.id) ??
+        leaves.find((item) => item.data?.node.id === selected.id) ??
+        leaves.find((item) => item.data?.sidebarNodeId === selected.id)
+      )?.key ?? null
+    );
+  }, [usesSharedProgrammeBudget, selected, sharedRows]);
+
   const accountingNodes = (filteredData?.nodes ?? []).filter((node) =>
     usesSharedTrustFundExpenses
       ? isTrustFundAccountingNode(node) &&
@@ -2437,6 +2458,7 @@ export function BudgetTreemap({
       className={`${usesOverviewGroupLayout ? "mb-6" : "mb-3"} flex flex-col flex-wrap gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3`}
     >
       <div className="flex flex-wrap items-center gap-4">
+        <ChartYearSelector />
         {isAlignedPpb && onPpbGroupingChange && (
           <BinaryToggle
             variant="segmented"
@@ -2480,9 +2502,13 @@ export function BudgetTreemap({
     </div>
   );
 
-  const standaloneControls = toolbarControls && (
+  // The year sits next to the stage toggle where the chart has one.
+  const standaloneControls = (
     <div className="mb-4 space-y-3">
-      <div className="flex flex-wrap items-center gap-3">{toolbarControls}</div>
+      <div className="flex flex-wrap items-center gap-3">
+        {toolbarControls}
+        <ChartYearSelector />
+      </div>
       {legendControls}
     </div>
   );
@@ -2505,12 +2531,11 @@ export function BudgetTreemap({
           requestKey={`${dataset}-${year}`}
         />
         {standaloneControls}
-        {controls}
         <div
           className="flex w-full items-center justify-center bg-gray-50"
           style={{ height: `${canvasHeight}px` }}
         >
-          <p className="text-lg text-gray-500">Loading…</p>
+          <p className="text-sm text-gray-500">Loading…</p>
         </div>
         {panel}
       </div>
@@ -2665,17 +2690,12 @@ export function BudgetTreemap({
             BudgetFundingSource
           >
             search={chartSearch}
+            // With a stage toggle, the year sits next to it.
+            yearControl={toolbarControls ? undefined : <ChartYearSelector />}
             narrowView="chart"
             listSegments
             listOptions={listOptions}
             otherRows={isTrustFund ? "list" : undefined}
-            footer={
-              isTrustFund ? (
-                <p className="text-sm text-gray-600">
-                  List includes zero and negative expenditure.
-                </p>
-              ) : undefined
-            }
             rows={sharedRows
               .map((row) =>
                 usesSharedProgrammeBudget
@@ -2694,13 +2714,18 @@ export function BudgetTreemap({
                     : undefined,
                 })),
               }))}
-            additionalListItems={signedFundListItems}
+            additionalListItems={searchListItems(
+              signedFundListItems,
+              chartSearch.value,
+            )}
             showRowLabels
             // Group labels sit above the tiles (row bands). Trust funds: largest
             // group first; small groups merge into "Other (n)", which zooms in.
             // Programme budget: budget parts keep their order in ordered bands.
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-            selectedId={usesSharedTrustFundExpenses ? selectedId : undefined}
+            selectedId={
+              usesSharedTrustFundExpenses ? selectedId : programmeSelectedKey
+            }
             layout={
               usesSharedTrustFundExpenses
                 ? { rowOrder: "value-desc", rowGap: 3 }
@@ -2723,6 +2748,7 @@ export function BudgetTreemap({
               filterRow ? (
                 <>
                   {toolbarControls}
+                  {toolbarControls && <ChartYearSelector />}
                   {ppbGroupingControl}
                   {groupingControl}
                   {filterRow}

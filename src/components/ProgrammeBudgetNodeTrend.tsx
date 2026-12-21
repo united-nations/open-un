@@ -70,7 +70,6 @@ export function ProgrammeBudgetNodeTrend({
 }) {
   const [data, setData] = useState<FinancingInstrumentDataPoint[] | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
-  const [measureLabel, setMeasureLabel] = useState("Expenditure");
   const [basisNote, setBasisNote] = useState<string | undefined>(undefined);
   const [sourceFiles, setSourceFiles] = useState<
     Record<string, { file: BudgetData; node: BudgetNode }>
@@ -101,7 +100,6 @@ export function ProgrammeBudgetNodeTrend({
           throw new Error(
             `${dataset}: mixed measures ${[...measures].join("; ")}`,
           );
-        setMeasureLabel([...measures][0]);
         setBasisNote(
           budgetBasisBreakNote(
             rows.map(({ year, file }) => ({ year, meta: file.meta })),
@@ -145,7 +143,6 @@ export function ProgrammeBudgetNodeTrend({
   return (
     <>
       <SidebarStackedTrend
-        measureLabel={measureLabel}
         key={`${dataset}-${node.id}`}
         tooltipSources={(year, keys) => {
           const row = sourceFiles[year];

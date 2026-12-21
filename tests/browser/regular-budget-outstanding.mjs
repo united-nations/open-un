@@ -25,7 +25,7 @@ const hoverFraction =
   (Math.max(...outstandingYears) - Math.min(...outstandingYears));
 const url = `${portalUrl}/secretariat/programme-budget/contributors/`;
 try {
-  // The latest outstanding snapshot (2026); the site default year is 2025.
+  // The latest outstanding snapshot (2026), also the page's latest year.
   await page.goto(`${url}?year=2026`, { waitUntil: "networkidle" });
   const section = page.locator("#regular-budget-outstanding");
   await section

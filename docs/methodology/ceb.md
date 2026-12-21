@@ -413,7 +413,8 @@ explicit encoding, terminology and reviewed region-name normalization. The agree
 also applies to geographic labels. Contributor and location naming conventions
 otherwise remain separate. Display marker positions are navigation aids, not
 source evidence for expenditure at a coordinate or territorial boundaries.
-Existing regional/global/fallback placements remain illustrative display metadata.
+Existing regional/fallback placements remain illustrative display metadata.
+The map shows the global amount in a box beside the map, not at a map position.
 
 ### Independent dimensions and presentation
 
@@ -424,7 +425,7 @@ SDG × country allocation is constructed through proportional splitting. UNINFO
 cross-dimensional information is separately identified as UNINFO.
 
 All displayed source amounts are nominal USD; CPI adjustment is disabled. The
-notes published by CEB appear on About and, in a section that opens, in "About
+notes published by CEB appear, in a section that opens, on About and in "About
 the data" on every CEB data page. Data pages link to About and keep
 selected-year data details locally. The general CEB note includes the source's Kosovo qualification; there is no separate
 Kosovo-specific notice on individual records.

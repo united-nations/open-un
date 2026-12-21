@@ -13,7 +13,7 @@ see:
   - { label: "UN System", href: "/system/" }
   - { label: "UN Secretariat", href: "/secretariat/" }
 sources:
-  - { label: "UN System Chart", url: "https://sdgs.un.org/sites/default/files/2025-05/un_system_chart.pdf" }
+  - { label: "UN System Chart", url: "https://systemchart.un.org/" }
 owner: open-data
 last_checked: 2026-12-18
 status: current

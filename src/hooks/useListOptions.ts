@@ -19,30 +19,36 @@ import { withQueryParam } from "@/lib/urlParams";
  * static HTML has no query; changes
  * replace the history entry. Without `param` (a second list on the same
  * page, or a list in a side panel), the text is local.
+ *
+ * With `filter: false`, the list has no filter field. Use it for a chart
+ * that has a find field in its header: that field already filters the
+ * List view, and a second field would duplicate it.
  */
 export function useListOptions(
   param: string | null = LIST_FILTER_PARAM,
+  { filter = true }: { filter?: boolean } = {},
 ): GroupedTreemapListOptions {
   const [value, setValue] = useState("");
+  const urlParam = filter ? param : null;
   useEffect(() => {
-    if (!param) return;
-    const initial = new URLSearchParams(window.location.search).get(param);
+    if (!urlParam) return;
+    const initial = new URLSearchParams(window.location.search).get(urlParam);
     // Reading the URL once after hydration; later changes come from the field.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (initial) setValue(initial);
-  }, [param]);
+  }, [urlParam]);
   const onChange = useCallback(
     (next: string) => {
       setValue(next);
-      if (!param) return;
+      if (!urlParam) return;
       const href = withQueryParam(
         window.location.href,
-        param,
+        urlParam,
         next.trim() ? next : null,
       );
       window.history.replaceState(window.history.state, "", href);
     },
-    [param],
+    [urlParam],
   );
   return useMemo(
     () => ({
@@ -50,19 +56,21 @@ export function useListOptions(
       headingLevel: 3,
       rank: false,
       share: true,
-      filter: {
-        value,
-        onChange,
-        label: "Filter this list",
-        placeholder: "Filter by name",
-        minItems: LIST_FILTER_MIN_ITEMS,
-        matches: listItemMatches,
-      },
+      filter: filter
+        ? {
+            value,
+            onChange,
+            label: "Filter this list",
+            placeholder: "Filter by name",
+            minItems: LIST_FILTER_MIN_ITEMS,
+            matches: listItemMatches,
+          }
+        : undefined,
       labels: {
         count: (shown: number, total: number) =>
           shown === total ? `${total} items` : `${shown} of ${total} items`,
       },
     }),
-    [value, onChange],
+    [value, onChange, filter],
   );
 }

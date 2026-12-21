@@ -117,7 +117,7 @@ test("panel, year change, close: the panel closes and Back undoes the year", () 
     if (nextHistoryAction(current().hash, hash) === "push")
       stack.push({ ...current(), hash, state: { [PANEL_HISTORY_KEY]: true } });
   };
-  // writeParam(…, "push") in globalYear.ts.
+  // writeParams(…, "push") in globalYear.ts.
   const setYear = (year) =>
     stack.push({
       ...current(),

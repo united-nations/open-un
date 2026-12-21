@@ -96,7 +96,7 @@ export function PooledFundsView({
   });
   if (!mptf.value || !ocha.value)
     return (
-      <p role="status" className="min-h-96 py-12 text-sm text-gray-600">
+      <p role="status" className="min-h-96 py-12 text-sm text-gray-500">
         {mptf.error || ocha.error
           ? "Pooled fund data could not be loaded. Please reload to try again."
           : "Loading pooled funds…"}

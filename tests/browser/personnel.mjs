@@ -51,14 +51,12 @@ try {
   );
   const chart = page.locator("#personnel-organizations");
   assert.equal(
-    await yearSelector(page).count(),
+    await page
+      .getByTestId("personnel-dashboard")
+      .getByRole("button", { name: /^Year: / })
+      .count(),
     1,
-    "One global year control in the section tab row",
-  );
-  assert.equal(
-    await chart.getByRole("button", { name: /Year/ }).count(),
-    0,
-    "The treemap has no year control of its own",
+    "The staff chart has the year control in its header",
   );
   assert.equal(
     await chart

@@ -106,9 +106,6 @@ function ProgrammeLinksBlock({ row }: { row: ProgrammeLinkRow }) {
           <CountLink item={row.results} />
         </Fact>
       </div>
-      <p className="mt-2 text-xs text-gray-500">
-        In the proposed programme budget 2027 (A/81/6).
-      </p>
     </div>
   );
 }

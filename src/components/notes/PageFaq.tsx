@@ -46,7 +46,7 @@ export function PageFaq({
 }) {
   // Gated questions (e.g. staff) are absent where their feature is off.
   const shown = ids.filter(isNoteEnabled);
-  const showQuestions = shown.length > 0 || isRouteEnabled("/about/faq");
+  const showQuestions = shown.length > 0;
   return (
     <>
       <PageBody
@@ -74,25 +74,22 @@ export function PageFaq({
       {showQuestions && (
         <PageBody
           className="pt-0"
-          aria-labelledby={shown.length > 0 ? "page-faq-heading" : undefined}
-          aria-label={shown.length > 0 ? undefined : "Questions"}
+          aria-labelledby="page-faq-heading"
           data-page-faq
         >
-          {shown.length > 0 && (
-            <>
-              <SectionHeading id="page-faq-heading">
-                Questions about this page
-              </SectionHeading>
-              <div className="mt-3 max-w-3xl border-t border-gray-200">
-                {shown.map((id) => (
-                  <FaqItem key={id} faq={getFaq(id)} />
-                ))}
-              </div>
-            </>
+          <SectionHeading id="page-faq-heading">
+            Questions about this page
+          </SectionHeading>
+          <div className="mt-3 max-w-3xl border-t border-gray-200">
+            {shown.map((id) => (
+              <FaqItem key={id} faq={getFaq(id)} />
+            ))}
+          </div>
+          {isRouteEnabled("/about/faq") && (
+            <p className="mt-6">
+              <QuestionsCta />
+            </p>
           )}
-          <p className={shown.length > 0 ? "mt-6" : undefined}>
-            <QuestionsCta />
-          </p>
         </PageBody>
       )}
     </>

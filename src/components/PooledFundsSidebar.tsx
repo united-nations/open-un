@@ -272,6 +272,7 @@ export function PooledFundsSidebar({
               Deposits over time
             </FinancialPanelHeading>
             <FinancingInstrumentChart
+              yearSelect
               data={data.annual.map((annual) => ({
                 year: String(annual.year),
                 deposits: annual.funds[fundId]?.deposits ?? null,

@@ -22,8 +22,8 @@ const budgets = [programme, peacekeeping, extrabudgetary];
 const contributorsFor = budgets.map((href) => `${href}/contributors`);
 const expected = {
   [organizations]: [pooledFunds, assessments, overview],
-  [contributors]: [pooledFunds, assessments, ...contributorsFor],
-  [assessments]: [organizations, contributors, `${programme}/contributors`],
+  [contributors]: [pooledFunds, ...contributorsFor],
+  [assessments]: [organizations, `${programme}/contributors`],
   [overview]: [...budgets, organizations],
   [operations]: [peacekeeping, programme, overview],
 };
@@ -166,9 +166,60 @@ try {
     await nav.getByRole("link", { name: "Trust Funds", exact: true }).count(),
     0,
   );
+  // Notes below a chart: the text links to the same page as the card at
+  // its right; the target follows the chart view in the URL.
+  const noteTargets = (route, search = "") =>
+    page
+      .goto(`${portalUrl}${route}/${search}`, { waitUntil: "networkidle" })
+      .then(() =>
+        page.locator("[data-related-page-note] a").evaluateAll((links) =>
+          links.map((link) => {
+            const url = new URL(link.href);
+            return url.pathname.replace(/\/$/, "") + url.search;
+          }),
+        ),
+      );
+  const revenue = `${organizations}?measure=revenue`;
+  const byOrganization = `${assessments}?by=organization`;
+  if (enabled(assessments)) {
+    assert.deepEqual(await noteTargets(contributors), [
+      assessments,
+      assessments,
+    ]);
+    assert.ok(
+      await page.locator("[data-related-page-note]").evaluate((note) => {
+        const text = note.querySelector("p").getBoundingClientRect();
+        const card = note.querySelector("ul").getBoundingClientRect();
+        return card.left >= text.right;
+      }),
+      "The card is at the right of the text",
+    );
+    assert.deepEqual(await noteTargets(assessments), [
+      contributors,
+      contributors,
+    ]);
+    await page
+      .getByRole("radio", { name: "By organization", exact: true })
+      .check();
+    assert.equal(new URL(page.url()).searchParams.get("by"), "organization");
+    assert.deepEqual(await noteTargets(assessments, "?by=organization"), [
+      revenue,
+      revenue,
+    ]);
+    assert.ok(
+      await page
+        .getByRole("radio", { name: "By organization", exact: true })
+        .isChecked(),
+    );
+    assert.deepEqual(await noteTargets(organizations), []);
+    assert.deepEqual(await noteTargets(organizations, "?measure=revenue"), [
+      byOrganization,
+      byOrganization,
+    ]);
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "Related pages: destinations, scope labels, previews, profile visibility, merged extraction notices, page order and mobile fit passed.",
+    "Related pages: destinations, scope labels, previews, profile visibility, merged extraction notices, chart notes, view links, page order and mobile fit passed.",
   );
 } finally {
   await browser.close();

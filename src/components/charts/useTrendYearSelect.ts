@@ -24,9 +24,9 @@ function isTap(event: SyntheticEvent | undefined): boolean {
 }
 
 /**
- * Year selection from a trend chart, on pages and in side panels: a click on
- * a year (the x value under the pointer) makes it the page year, as the year
- * selector does. On touch screens a tap shows the tooltip first, and a
+ * Year selection from a trend chart in a side panel: a click on a year (the
+ * x value under the pointer) makes it the year of the panel and the page, as
+ * the panel year selector does. Trend charts on the page do not use it. On touch screens a tap shows the tooltip first, and a
  * second tap on the same year selects it, so that reading a value does not
  * change the page. Calendar years and July–June cycles count; other x values
  * and years that the page does not have are left alone.

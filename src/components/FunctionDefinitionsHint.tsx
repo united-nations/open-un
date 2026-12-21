@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { InfoHint } from "@/components/InfoHint";
-import { UN_FUNCTIONS } from "@/lib/functions";
+import { UN_FUNCTIONS, type UnFunctionKey } from "@/lib/functions";
 
 const CURRENT = UN_FUNCTIONS.filter((item) => item.key !== "legacy-other");
 
@@ -31,6 +31,35 @@ export function FunctionDefinitionsHint({ children }: { children: ReactNode }) {
   return (
     <Tooltip interactive width={360} content={<FunctionDefinitions />}>
       <InfoHint>{children}</InfoHint>
+    </Tooltip>
+  );
+}
+
+/**
+ * An info button beside a function name: hover, keyboard focus or a tap
+ * shows the definition of that function.
+ */
+export function FunctionInfo({
+  functionKey,
+  className,
+}: {
+  functionKey: UnFunctionKey;
+  className?: string;
+}) {
+  const definition = UN_FUNCTIONS.find((item) => item.key === functionKey);
+  if (!definition) throw new Error(`Unknown function: ${functionKey}`);
+  return (
+    <Tooltip
+      interactive
+      touch="toggles"
+      width={320}
+      content={<p>{definition.description}</p>}
+    >
+      <InfoHint
+        role="button"
+        aria-label={`What “${definition.label}” means`}
+        className={className}
+      />
     </Tooltip>
   );
 }

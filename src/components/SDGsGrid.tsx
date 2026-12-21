@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 
 import { PanelNotFound } from "@/components/PanelNotFound";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
@@ -14,17 +15,27 @@ import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import {
+  MagnifiedTile,
+  TileCueMark,
   TreemapTileInteractionCue,
   activateTreemapTileOnKeyDown,
+  estimateWrappedLines,
+  tileCueInSpace,
   treemapTileFillInteractionClassName,
   treemapTileInteractionClassName,
   treemapTileLayoutTransitionClassName,
   treemapTileBaseBorderClassName,
+  type MagnifiedLeaf,
+  type TileCue,
 } from "@un-eosg/ui/components/treemap-tile-interaction";
+import { foldForFilter } from "@un-eosg/ui/components/ranked-detail-list";
+import { useChartSearch } from "@/hooks/useChartSearch";
+import { useMapSearch } from "@/components/MapSearch";
 import { squarifyDense } from "@/lib/treemapLayout";
 
 import React, {
   useEffect,
+  useId,
   useLayoutEffect,
   useState,
   useCallback,
@@ -52,7 +63,6 @@ import { useGlobalYear } from "@/lib/globalYear";
 import {
   SDG,
   SDGExpensesData,
-  SDG_EXTRA_GROUPS,
   getSDGKey,
   getSDGLabel,
   getSDGColor,
@@ -79,6 +89,61 @@ const SDG_GAP = 0.4;
 const SDG_LABEL_INSET = 1;
 const SDG_TRANSITION_MS = 1400;
 const ITEMS_PER_ROW = 6;
+/** Text of the "opens details" cue, as on the shared treemap tiles. */
+const SEE_DETAILS = "See details";
+/** Call to action in the larger copy of a small tile, as on GroupedTreemap. */
+const MAGNIFIED_OPEN = "Click to see details";
+/** Container width of the `@4xl` heading (larger text beside the number). */
+const WIDE_HEADING_MIN_WIDTH = 896;
+
+/**
+ * Estimated height in px of the goal heading at the top of a tile (number,
+ * title and amount; the amount keeps its line in the overview, where it is
+ * transparent). Infinity when a word of the title does not fit the width.
+ * - "chart": 8px padding, the number beside a 12px title (15px lines).
+ * - "grid": 6px padding, the number above the 12px title.
+ * - "grid-wide": 16px padding, a larger number beside a 14px title.
+ */
+function goalHeadingHeight(
+  title: string,
+  width: number,
+  layout: "chart" | "grid" | "grid-wide",
+): number {
+  const amountLine = 2 + 20;
+  if (layout === "chart") {
+    const lines = estimateWrappedLines(title, width - 16 - 32);
+    return 1 + 16 + 2 + lines * 15 + amountLine;
+  }
+  if (layout === "grid") {
+    const lines = estimateWrappedLines(title, width - 12);
+    return 12 + 20 + 2 + 2 + lines * 15 + amountLine;
+  }
+  // 14px text is about 8/6.8 as wide as the 12px text of the estimate.
+  const lines = estimateWrappedLines(title, ((width - 32 - 44) * 6.8) / 8);
+  return 32 + Math.max(30, 2 + lines * 17.5 + amountLine);
+}
+
+/**
+ * The "opens details" cue of a goal tile, centred in the space below its
+ * heading (as `tileCueInSpace`). Null when the heading is cut off or no
+ * cue fits: the tile then opens a larger copy of itself under the pointer,
+ * as small tiles of the other treemaps do.
+ */
+function goalCue(
+  title: string,
+  rect: { width: number; height: number },
+  layout: "chart" | "grid" | "grid-wide",
+  cueLabel: string | null,
+): TileCue | null {
+  if (rect.width < 64 || rect.height < 48) return null;
+  const heading = goalHeadingHeight(title, rect.width, layout);
+  if (!(heading <= rect.height)) return null;
+  return tileCueInSpace(
+    rect.width,
+    { top: heading, height: rect.height - heading },
+    cueLabel,
+  );
+}
 
 // Grid layout: equal squares with room for names on phones.
 // Positions are percentages of the container, so cellHeight must be scaled by
@@ -168,12 +233,31 @@ function treemapLayout(
   return results;
 }
 
+/**
+ * The find field matches a goal (not one of its organizations) by its
+ * number or by its name. A number query ("1", "SDG 1", "Goal 1") matches
+ * that goal only, not goals 10 to 17; other text is found in "SDG n name".
+ * `query` is folded (`foldForFilter`).
+ */
+function goalMatchesQuery(sdgNumber: number, query: string): boolean {
+  if (!query) return false;
+  const number = /^(?:sdg|goal)?\s*(\d+)$/.exec(query);
+  if (number) return sdgNumber > 0 && Number(number[1]) === sdgNumber;
+  return foldForFilter(
+    sdgNumber > 0
+      ? `SDG ${sdgNumber} ${getSDGLabel(sdgNumber)}`
+      : getSDGLabel(sdgNumber),
+  ).includes(query);
+}
+
 export default function SDGsGrid({
   treemapOnly = false,
 }: {
   treemapOnly?: boolean;
 }) {
-  const listOptions = useListOptions();
+  // The header find field filters the List view; no second field there.
+  const listOptions = useListOptions(null, { filter: false });
+  const chartSearch = useChartSearch("goals and organizations");
   const yearRanges = useYearRanges();
   const SDG_YEARS = yearRanges.sdgExpenses.years;
 
@@ -196,6 +280,10 @@ export default function SDGsGrid({
   const [loadError, setLoadError] = useState<Error | null>(null);
   if (loadError) throw loadError;
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
+  // The larger copy of a small goal tile under the pointer or focus.
+  const [magnified, setMagnified] = useState<MagnifiedLeaf | null>(null);
+  const lastPointerType = useRef<string | null>(null);
+  const descriptionPrefix = useId();
   const selectedYear = useGlobalYear();
   const hasYearData = SDG_YEARS.includes(selectedYear);
 
@@ -400,6 +488,39 @@ export default function SDGsGrid({
   const visibleSDGData = filteredSDGData.filter(
     (row) => showSpending || showList || row.sdgNumber > 0,
   );
+  // The find field matches the goals by number and name, and the goals of
+  // the organizations it matches. The goal and each organization are tested
+  // one by one, so a kept goal always has a marked goal or organization
+  // tile. The chart draws the organizations with positive amounts; the list
+  // keeps the goals of all organizations with an amount. It counts the
+  // goals of the current view.
+  const goalOrganizations = (row: (typeof visibleSDGData)[number]) =>
+    Object.keys(row.entities).filter((entity) =>
+      showList
+        ? (row.entities[entity] ?? 0) !== 0
+        : (row.entities[entity] ?? 0) > 0,
+    );
+  const search = useMapSearch(
+    visibleSDGData.map((row) => ({ label: String(row.sdgNumber), row })),
+    ({ row }) => [getSDGLabel(row.sdgNumber), ...goalOrganizations(row)],
+    "goals and organizations",
+    chartSearch,
+    {
+      filters: showList,
+      matches: ({ row }, folded) =>
+        goalMatchesQuery(row.sdgNumber, folded) ||
+        goalOrganizations(row).some((entity) =>
+          foldForFilter(entity).includes(folded),
+        ),
+    },
+  );
+  const query = foldForFilter(chartSearch.value);
+  const matchingGoals = search.matches
+    ? new Set(search.matches.map((item) => item.row.sdgNumber))
+    : null;
+  /** The goal itself matches (not only one of its organizations). */
+  const goalMatches = (sdgNumber: number) => goalMatchesQuery(sdgNumber, query);
+
   const items: TreemapItem[] = filteredSDGData
     .filter((d) => d.total > 0)
     .map((d) => ({
@@ -469,6 +590,54 @@ export default function SDGsGrid({
       positionLookup[item.name] = { x: 0, y: 100, width: 100, height: 0 };
     }
   }
+
+  // The cue of each goal tile that opens details. In the overview all goals
+  // have the same size, so they all show the same cue: the pill when it
+  // fits every goal, else the arrow when it fits every goal, else none (all
+  // magnify). In the chart, each goal takes the cue that fits its size.
+  const cueLayout = showSpending
+    ? "chart"
+    : containerSize.width >= WIDE_HEADING_MIN_WIDTH
+      ? "grid-wide"
+      : "grid";
+  const tilePx = (rect: Rect) => ({
+    width: (rect.width * containerSize.width) / 100,
+    height: (rect.height * containerSize.height) / 100,
+  });
+  const openable = filteredSDGData.filter(
+    (row) =>
+      getSDGDetail(row.sdgNumber, sdgs) &&
+      positionLookup[row.sdgNumber.toString()] &&
+      (showSpending || row.sdgNumber > 0),
+  );
+  const cueFor = (sdgNumber: number, cueLabel: string | null) =>
+    goalCue(
+      getSDGLabel(sdgNumber),
+      tilePx(positionLookup[sdgNumber.toString()]),
+      cueLayout,
+      cueLabel,
+    );
+  const gridCues = showSpending
+    ? []
+    : openable.map((row) => cueFor(row.sdgNumber, SEE_DETAILS));
+  const gridCueLabel = gridCues.every((cue) => cue?.kind === "pill")
+    ? SEE_DETAILS
+    : null;
+  const gridMagnifies = gridCues.some((cue) => cue === null);
+  const goalCues = new Map<number, TileCue | null>(
+    openable.map((row) => [
+      row.sdgNumber,
+      showSpending
+        ? cueFor(row.sdgNumber, SEE_DETAILS)
+        : gridMagnifies
+          ? null
+          : cueFor(row.sdgNumber, gridCueLabel),
+    ]),
+  );
+  const clearMagnified = (key?: string) =>
+    setMagnified((current) =>
+      key === undefined || current?.key === key ? null : current,
+    );
 
   const viewControl = (
     <SegmentedControl
@@ -555,8 +724,13 @@ export default function SDGsGrid({
       <>
         <div className="mb-3">
           <ChartHeader
-            controls={viewControl}
-            search={organizationControl}
+            controls={
+              <>
+                {viewControl}
+                {organizationControl}
+              </>
+            }
+            yearControl={<ChartYearSelector />}
             summaries={[
               {
                 key: "total",
@@ -570,8 +744,8 @@ export default function SDGsGrid({
           ref={gridRef}
           className={`flex w-full items-center justify-center bg-gray-100 ${BIG_CHART_HEIGHT_CLASS}`}
         >
-          <p className="text-lg text-gray-500">
-            No goal expenditure for this selection
+          <p className="text-sm text-gray-500">
+            No goal expenditure is reported for this selection.
           </p>
         </div>
       </>
@@ -584,8 +758,14 @@ export default function SDGsGrid({
         className="relative"
         header={
           <ChartHeader
-            controls={viewControl}
-            search={organizationControl}
+            controls={
+              <>
+                {viewControl}
+                {organizationControl}
+              </>
+            }
+            yearControl={<ChartYearSelector />}
+            search={search.field}
             summaries={[
               {
                 key: "total",
@@ -604,9 +784,20 @@ export default function SDGsGrid({
           <RankedDetailList
             {...listOptions}
             label="Expenditure by Sustainable Development Goal"
+            empty={
+              <p className="text-sm text-gray-500">
+                {matchingGoals
+                  ? "No goals or organizations match the search."
+                  : "No goals match the selected filters."}
+              </p>
+            }
+            rankAmong={filteredSDGData.map((row) => ({
+              id: String(row.sdgNumber),
+              amount: row.total,
+            }))}
             items={filteredSDGData.flatMap((row) => {
               const sdg = getSDGDetail(row.sdgNumber, sdgs);
-              return sdg
+              return sdg && (!matchingGoals || matchingGoals.has(row.sdgNumber))
                 ? [
                     {
                       id: String(sdg.number),
@@ -657,46 +848,82 @@ export default function SDGsGrid({
                     )
                   : [];
 
+              const selected = selectedSDG?.number === sdgNumber;
+              // A goal that opens details shows a centred cue, or, when it
+              // is too small for its heading and a cue, a larger copy of
+              // itself. Only a goal without details keeps a tooltip.
+              const cue = activate ? (goalCues.get(sdgNumber) ?? null) : null;
+              const magnifies = Boolean(activate) && cue === null;
+              const magnifiedKey = String(sdgNumber);
+              const headingTitle =
+                sdgNumber <= 0 ? shortTitle : `SDG ${sdgNumber}: ${shortTitle}`;
+              const startMagnify = (
+                event:
+                  | React.MouseEvent<HTMLElement>
+                  | React.FocusEvent<HTMLElement>,
+              ) => {
+                if (!magnifies) return;
+                // A tap opens the details at once: no preview.
+                if (
+                  event.type === "mouseenter" &&
+                  lastPointerType.current === "touch"
+                )
+                  return;
+                const bounds = event.currentTarget.getBoundingClientRect();
+                setMagnified({
+                  key: magnifiedKey,
+                  opens: true,
+                  anchor:
+                    "clientX" in event
+                      ? { x: event.clientX, y: event.clientY }
+                      : { x: bounds.left + bounds.width / 2, y: bounds.top },
+                  name: headingTitle,
+                  value: formatBudget(sdgData.total),
+                  color,
+                });
+              };
+              const descriptionId = `${descriptionPrefix}-goal-${sdgNumber}`;
+              const searchMiss =
+                matchingGoals !== null && !matchingGoals.has(sdgNumber);
+              // A match by organization marks the organization's tiles (in
+              // the chart); a match by goal marks the goal.
+              const goalHit =
+                matchingGoals !== null &&
+                !searchMiss &&
+                (goalMatches(sdgNumber) || !showEntities);
+              const entityHit = (name: string) =>
+                matchingGoals !== null &&
+                !searchMiss &&
+                !goalMatches(sdgNumber) &&
+                foldForFilter(name).includes(query);
+
               return (
                 <Tooltip
                   key={sdgNumber}
+                  disabled={Boolean(activate)}
                   interactive
                   touch={activate ? "activates" : "toggles"}
                   width={320}
                   content={
-                    <>
-                      <FinancialTooltip
-                        title={
-                          sdgNumber <= 0
-                            ? getSDGLabel(sdgNumber)
-                            : `SDG ${sdgNumber}: ${shortTitle}`
-                        }
-                        context={
-                          sdgNumber <= 0
-                            ? SDG_EXTRA_GROUPS[sdgNumber].description
-                            : sdg?.title
-                        }
-                        total={{
-                          label: "Expenditure",
-                          value: formatBudget(sdgData.total),
-                        }}
-                        actionHint="Select to explore details"
-                      />
-                    </>
+                    <FinancialTooltip
+                      title={headingTitle}
+                      total={{
+                        label: "Expenditure",
+                        value: formatBudget(sdgData.total),
+                      }}
+                    />
                   }
                 >
                   <div
-                    className={`absolute overflow-hidden text-white ${treemapTileLayoutTransitionClassName} ${activate ? treemapTileInteractionClassName : "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"}`}
+                    className={`absolute overflow-hidden text-white ${treemapTileLayoutTransitionClassName} ${activate ? treemapTileInteractionClassName : "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"} ${selected || goalHit ? "z-10" : ""} ${searchMiss ? "opacity-60" : ""}`}
                     role={activate ? "button" : undefined}
                     tabIndex={sdgNumber <= 0 && !showSpending ? -1 : 0}
                     aria-hidden={
                       sdgNumber <= 0 && !showSpending ? true : undefined
                     }
-                    aria-label={
-                      sdgNumber > 0
-                        ? `SDG ${sdgNumber}: ${shortTitle}`
-                        : shortTitle
-                    }
+                    aria-current={selected ? "true" : undefined}
+                    aria-label={headingTitle}
+                    aria-describedby={activate ? descriptionId : undefined}
                     style={{
                       left: `${pos.x}%`,
                       top: `${pos.y}%`,
@@ -706,19 +933,57 @@ export default function SDGsGrid({
                       pointerEvents:
                         sdgNumber <= 0 && !showSpending ? "none" : undefined,
                     }}
-                    onClick={activate}
-                    onKeyDown={
+                    onClick={
                       activate
-                        ? (event) =>
-                            activateTreemapTileOnKeyDown(event, activate)
+                        ? () => {
+                            clearMagnified();
+                            activate();
+                          }
                         : undefined
                     }
+                    onKeyDown={
+                      activate
+                        ? (event) => {
+                            lastPointerType.current = null;
+                            activateTreemapTileOnKeyDown(event, () => {
+                              clearMagnified();
+                              activate();
+                            });
+                          }
+                        : undefined
+                    }
+                    onPointerEnter={(event) => {
+                      lastPointerType.current = event.pointerType;
+                    }}
+                    onPointerDown={(event) => {
+                      lastPointerType.current = event.pointerType;
+                    }}
+                    onMouseEnter={magnifies ? startMagnify : undefined}
+                    onFocus={magnifies ? startMagnify : undefined}
+                    onMouseMove={
+                      magnifies
+                        ? (event) => {
+                            const anchor = {
+                              x: event.clientX,
+                              y: event.clientY,
+                            };
+                            setMagnified((current) =>
+                              current?.key === magnifiedKey
+                                ? { ...current, anchor }
+                                : current,
+                            );
+                          }
+                        : undefined
+                    }
+                    onMouseLeave={() => clearMagnified(magnifiedKey)}
+                    onBlur={() => clearMagnified(magnifiedKey)}
                   >
                     <span
                       aria-hidden="true"
                       className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : "motion-safe:transition-[background-color] motion-reduce:transition-none"}`}
                       style={{
                         backgroundColor: color,
+                        opacity: searchMiss ? 0.35 : undefined,
                         transitionDuration: `${SDG_TRANSITION_MS}ms,150ms`,
                       }}
                     />
@@ -746,11 +1011,20 @@ export default function SDGsGrid({
                           <span
                             aria-hidden="true"
                             className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : ""}`}
-                            style={{ backgroundColor: color }}
+                            style={{
+                              backgroundColor: color,
+                              opacity:
+                                query &&
+                                !searchMiss &&
+                                !goalMatches(sdgNumber) &&
+                                !entityHit(rect.data.name)
+                                  ? 0.35
+                                  : undefined,
+                            }}
                           />
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]"
+                            className={`pointer-events-none absolute inset-0 z-[1] ${entityHit(rect.data.name) ? "shadow-[inset_0_0_0_3px_var(--color-un-black)]" : "shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]"}`}
                           />
                           <TreemapLabel
                             data-entity-label
@@ -824,6 +1098,19 @@ export default function SDGsGrid({
                       className={`pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)] ${activate ? treemapTileBaseBorderClassName : ""}`}
                     />
                     {activate && <TreemapTileInteractionCue />}
+                    {/* The open goal needs no cue: its panel is open. */}
+                    {!selected && <TileCueMark cue={cue} label={SEE_DETAILS} />}
+                    {activate && (
+                      <span id={descriptionId} className="sr-only">
+                        {`Expenditure: ${formatBudget(sdgData.total)}. ${selected ? "" : `${SEE_DETAILS}.`}`.trim()}
+                      </span>
+                    )}
+                    {(selected || goalHit) && (
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 z-30 ${selected ? "shadow-[inset_0_0_0_3px_var(--color-un-black),inset_0_0_0_4px_var(--color-un-white)]" : "shadow-[inset_0_0_0_3px_var(--color-un-black)]"}`}
+                      />
+                    )}
                   </div>
                 </Tooltip>
               );
@@ -831,6 +1118,12 @@ export default function SDGsGrid({
           </div>
         )}
       </ChartFrame>
+      {magnified &&
+        !showList &&
+        goalCues.has(Number(magnified.key)) &&
+        goalCues.get(Number(magnified.key)) === null && (
+          <MagnifiedTile leaf={magnified} openLabel={MAGNIFIED_OPEN} />
+        )}
 
       {modal}
     </>

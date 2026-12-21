@@ -1,4 +1,5 @@
 "use client";
+import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -46,6 +47,7 @@ import {
   clearSidebarHash,
 } from "@/hooks/useDeepLink";
 import { useListOptions } from "@/hooks/useListOptions";
+import { memberStateKeywords } from "@/lib/memberStateTerms";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -60,7 +62,7 @@ function statusCount(
 
 export function RegularBudgetContributorsTreemap() {
   const chartSearch = useChartSearch("Member States");
-  const listOptions = useListOptions();
+  const listOptions = useListOptions(null, { filter: false });
   const years = useYearRanges().regularBudgetContributors;
   const selectedYear = useGlobalYear();
   const hasYear = years.years.includes(selectedYear);
@@ -144,6 +146,7 @@ export function RegularBudgetContributorsTreemap() {
         .map((contributor) => ({
           key: contributor.name,
           label: contributor.name,
+          keywords: memberStateKeywords(contributor.name),
           value: contributor.assessment_amount,
           color: STATUS_STYLES[contributor.payment_status].color,
           paleFill: contributor.payment_status === "not_paid_in_full",
@@ -196,6 +199,7 @@ export function RegularBudgetContributorsTreemap() {
             never
           >
             search={chartSearch}
+            yearControl={<ChartYearSelector />}
             narrowView="chart"
             listOptions={listOptions}
             viewControlPlacement="start"
@@ -238,7 +242,9 @@ export function RegularBudgetContributorsTreemap() {
             summaries={[
               {
                 key: "net",
-                label: "Total",
+                label: hiddenGroups.length
+                  ? "Matching assessments"
+                  : "Total assessments",
                 value: (
                   <Tooltip
                     interactive
@@ -305,7 +311,7 @@ export function RegularBudgetContributorsTreemap() {
                 ),
               },
             ]}
-            totalLabel="Total"
+            totalLabel="Total assessments"
             layout={{
               rowOrder: "input",
               consolidateSmallRows: false,
@@ -329,7 +335,7 @@ export function RegularBudgetContributorsTreemap() {
             data.meta.year,
             data.meta.assessment_total,
           ) && (
-            <p className="mt-2 text-sm text-gray-500" data-assessment-credit>
+            <p className="mt-2 text-sm text-gray-600" data-assessment-credit>
               {regularBudgetCreditNote(
                 data.meta.year,
                 data.meta.assessment_total,
@@ -342,7 +348,7 @@ export function RegularBudgetContributorsTreemap() {
       {hasYear && loading && (
         <div className="flex h-[650px] items-center justify-center bg-gray-100">
           <p className="text-sm text-gray-500">
-            Loading regular-budget assessments...
+            Loading regular-budget assessments…
           </p>
         </div>
       )}

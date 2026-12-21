@@ -1,6 +1,6 @@
 "use client";
 
-import { yearLabel } from "@/components/GlobalYearSelector";
+import { yearLabel } from "@/components/ChartYearSelector";
 import { setGlobalYear } from "@/lib/globalYear";
 import type { YearKind } from "@/lib/pageYears";
 

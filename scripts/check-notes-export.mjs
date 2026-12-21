@@ -88,16 +88,23 @@ for (const [page, entry] of Object.entries(PAGES)) {
     assert.ok(html.includes(`/about/faq/"`), "home: link to all questions");
     continue;
   }
-  // Every enabled data page has the shared footer.
-  assert.ok(html.includes("data-page-faq"), `${page}: page footer`);
+  // Every enabled data page has About the data; the questions block shows
+  // only on pages with enabled questions, after the credit.
+  const hasQuestions = entry.faq.some(enabled);
+  assert.equal(
+    html.includes("data-page-faq"),
+    hasQuestions,
+    `${page}: questions block`,
+  );
   const block = html.match(
     /<section[^>]*aria-labelledby="about-the-data"[^>]*>([\s\S]*?)<\/section>/,
   );
   assert.ok(block, `${page}: About the data`);
-  assert.ok(
-    html.indexOf(block[0]) < html.indexOf("data-page-faq"),
-    `${page}: credit before FAQ`,
-  );
+  if (hasQuestions)
+    assert.ok(
+      html.indexOf(block[0]) < html.indexOf("data-page-faq"),
+      `${page}: credit before FAQ`,
+    );
   assert.match(block[1], /href="https:\/\//, `${page}: source owner link`);
   // The reading notes only; the CEB notes are a separate list.
   const readingNotes = block[1].match(

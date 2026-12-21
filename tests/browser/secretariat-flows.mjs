@@ -142,7 +142,8 @@ const checkControls = async (section) => {
     .locator("[data-sankey-column]")
     .evaluateAll((slots) =>
       slots.map((slot) => {
-        const button = slot.querySelector("button");
+        // A column with one choice has a static label instead of a menu.
+        const button = slot.querySelector("button") ?? slot.firstElementChild;
         const svg = slot
           .closest(".overflow-x-auto")
           .querySelector("svg[role=group]");
@@ -226,17 +227,21 @@ try {
     .getByText("Total expenditure", { exact: true })
     .locator("..")
     .innerText();
-  for (const label of ["Left column", "Right column"]) {
-    await section.getByRole("button", { name: label, exact: true }).click();
+  // The funding and priority columns have one choice: a label, no menu.
+  for (const [label, choice] of [
+    ["Funding by", "Funding mechanism"],
+    ["For", "Priority area"],
+  ]) {
     assert.equal(
-      await page
-        .getByRole("menuitemradio", { name: "None", exact: true })
-        .count(),
+      await section.getByRole("button", { name: label, exact: true }).count(),
       0,
     );
-    await page.keyboard.press("Escape");
+    await section
+      .getByText(`${label}: ${choice}`, { exact: true })
+      .first()
+      .waitFor();
   }
-  await select(section, "Middle column", "Entity category");
+  await select(section, "Through", "Entity category");
   await section
     .getByText("Entity categories are preliminary.", { exact: true })
     .waitFor();
@@ -244,7 +249,7 @@ try {
   await checkControls(section);
   await checkLabelLayout(section);
   await checkRibbonColors(section);
-  await select(section, "Middle column", "Entity");
+  await select(section, "Through", "Entity");
   assert.equal(
     await section
       .getByText("Entity categories are preliminary.", { exact: true })
@@ -260,7 +265,7 @@ try {
         .count()) <= 13,
     );
   }
-  await select(section, "Middle column", "None");
+  await select(section, "Through", "None");
   assert.equal(await columnCount(section), 2);
   assert.deepEqual(
     await section
@@ -270,7 +275,6 @@ try {
       ),
     ["188", "878"],
   );
-  await select(section, "Left column", "Funding mechanism");
   assert.equal(
     await section
       .getByText("Total expenditure", { exact: true })

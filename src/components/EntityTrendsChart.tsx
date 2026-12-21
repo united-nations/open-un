@@ -12,9 +12,9 @@ import {
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
 import { isolatedDot } from "./charts/isolatedDot";
 import { SingleYearFigure } from "./charts/SingleYearFigure";
-import { isReported } from "./charts/trendCoverage";
+import { hasLineGaps, isReported } from "./charts/trendCoverage";
+import { TrendGapNote } from "./charts/TrendGapNote";
 import { formatBudget } from "@un-eosg/ui/format-budget";
-import { useTrendYearSelect } from "./charts/useTrendYearSelect";
 
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 
@@ -27,7 +27,6 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ReferenceLine,
 } from "recharts";
 import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import {
@@ -264,10 +263,6 @@ export function EntityTrendsChart() {
       Expenditure: item.expenses,
     }));
   }, [availableSystemGroups, data, selectedEntity]);
-  const singleYears = useTrendYearSelect(
-    true,
-    revenueExpensesData.map((row) => row.year),
-  );
 
   // Data for right chart (compare expenses)
   const compareData = React.useMemo(() => {
@@ -295,10 +290,6 @@ export function EntityTrendsChart() {
       return point;
     });
   }, [availableSystemGroups, data, compareSelected, getSelectedLabel]);
-  const compareYears = useTrendYearSelect(
-    true,
-    compareData.map((row) => row.year),
-  );
 
   // Get line configurations for compare chart
   const { compareLines, colorMap } = React.useMemo(() => {
@@ -383,8 +374,8 @@ export function EntityTrendsChart() {
             style={{ height: TREND_CHART_HEIGHT }}
           >
             {loading ? (
-              <div className="flex h-full items-center justify-center text-gray-500">
-                Loading trends...
+              <div className="flex h-full items-center justify-center text-sm text-gray-500">
+                Loading trends…
               </div>
             ) : loadError ? (
               <div
@@ -401,7 +392,7 @@ export function EntityTrendsChart() {
                 Select Revenue or Expenditure to show the trend.
               </div>
             ) : revenueExpensesData.length === 0 ? (
-              <div className="flex h-full items-center justify-center text-gray-500">
+              <div className="flex h-full items-center justify-center text-sm text-gray-500">
                 No data available for {getSelectedLabel(selectedEntity)}
               </div>
             ) : singleOnlyYear ? (
@@ -415,9 +406,6 @@ export function EntityTrendsChart() {
                 <LineChart
                   data={revenueExpensesData}
                   margin={TREND_CHART_MARGIN}
-                  onClick={singleYears.onClick}
-                  onMouseLeave={singleYears.onMouseLeave}
-                  className={singleYears.className}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
@@ -438,20 +426,8 @@ export function EntityTrendsChart() {
                     ])}
                     tickFormatter={formatBudgetTick}
                   />
-                  {singleYears.selected && (
-                    <ReferenceLine
-                      x={singleYears.selected}
-                      stroke="var(--color-un-blue)"
-                      strokeDasharray="4 3"
-                    />
-                  )}
                   <Tooltip
-                    content={(props) => (
-                      <FinancialChartTooltip
-                        {...props}
-                        hint={singleYears.hint(String(props.label ?? ""))}
-                      />
-                    )}
+                    content={(props) => <FinancialChartTooltip {...props} />}
                   />
                   {showRevenue && (
                     <Line
@@ -487,6 +463,17 @@ export function EntityTrendsChart() {
               </ResponsiveContainer>
             )}
           </div>
+          <TrendGapNote
+            show={
+              !loading &&
+              !loadError &&
+              !singleOnlyYear &&
+              hasLineGaps(
+                revenueExpensesData,
+                singleSeries.map((series) => series.key),
+              )
+            }
+          />
         </div>
 
         {/* Chart B: Compare expenses (multi-selection) */}
@@ -512,8 +499,8 @@ export function EntityTrendsChart() {
             style={{ height: TREND_CHART_HEIGHT }}
           >
             {loading ? (
-              <div className="flex h-full items-center justify-center text-gray-500">
-                Loading trends...
+              <div className="flex h-full items-center justify-center text-sm text-gray-500">
+                Loading trends…
               </div>
             ) : loadError ? (
               <div
@@ -540,13 +527,7 @@ export function EntityTrendsChart() {
               />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart
-                  data={compareData}
-                  margin={TREND_CHART_MARGIN}
-                  onClick={compareYears.onClick}
-                  onMouseLeave={compareYears.onMouseLeave}
-                  className={compareYears.className}
-                >
+                <LineChart data={compareData} margin={TREND_CHART_MARGIN}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                   <XAxis
                     dataKey="year"
@@ -564,20 +545,8 @@ export function EntityTrendsChart() {
                     )}
                     tickFormatter={formatBudgetTick}
                   />
-                  {compareYears.selected && (
-                    <ReferenceLine
-                      x={compareYears.selected}
-                      stroke="var(--color-un-blue)"
-                      strokeDasharray="4 3"
-                    />
-                  )}
                   <Tooltip
-                    content={(props) => (
-                      <FinancialChartTooltip
-                        {...props}
-                        hint={compareYears.hint(String(props.label ?? ""))}
-                      />
-                    )}
+                    content={(props) => <FinancialChartTooltip {...props} />}
                   />
                   {compareLines.map((line) => (
                     <Line
@@ -595,6 +564,17 @@ export function EntityTrendsChart() {
               </ResponsiveContainer>
             )}
           </div>
+          <TrendGapNote
+            show={
+              !loading &&
+              !loadError &&
+              !compareOnlyYear &&
+              hasLineGaps(
+                compareData,
+                compareLines.map((line) => line.dataKey),
+              )
+            }
+          />
         </div>
       </div>
     </>

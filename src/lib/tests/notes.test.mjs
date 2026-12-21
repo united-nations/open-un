@@ -343,3 +343,25 @@ test("FAQ filter folds case and diacritics and needs every word", async () => {
   assert.ok(faqMatches(faq, "un-women"));
   assert.ok(!faqMatches(faq, "unhcr payments"));
 });
+
+test("every FAQ filter example finds a published question", async () => {
+  const { faqMatches, FAQ_FILTER_EXAMPLES } = await moduleAt(
+    "src/lib/notes/filter.ts",
+  );
+  const faqs = published.filter((note) => note.kind === "faq");
+  for (const example of FAQ_FILTER_EXAMPLES) {
+    assert.ok(
+      faqs.some((note) =>
+        faqMatches(
+          {
+            question: note.question,
+            short: note.short,
+            aliases: note.aliases ?? [],
+          },
+          example,
+        ),
+      ),
+      `No FAQ matches the filter example "${example}"`,
+    );
+  }
+});

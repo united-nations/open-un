@@ -17,6 +17,8 @@ import {
   trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
+import { hasLineGaps } from "./charts/trendCoverage";
+import { TrendGapNote } from "./charts/TrendGapNote";
 
 import * as React from "react";
 import {
@@ -439,6 +441,15 @@ export function ContributorTrendsChart() {
             </ResponsiveContainer>
           )}
         </div>
+        <TrendGapNote
+          show={
+            selected.size > 0 &&
+            hasLineGaps(
+              chartData,
+              lines.map((line) => line.dataKey),
+            )
+          }
+        />
         {[...selected].some((id) => id.startsWith("cat:")) && (
           <p className="mt-2 text-sm text-slate-600">
             Category lines have a gap where the category has no reported
