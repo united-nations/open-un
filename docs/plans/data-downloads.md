@@ -66,7 +66,7 @@ Row counts are for all years in the manifest.
 | /system/contributors | `contributor_revenue` (from `categoryContributions`, so a contributor with several categories is split as on the page) | 101.6k |
 | /system/locations | `location_expenditure`; `function_by_location_level` | 36.4k; 126 |
 | /system/functions | `function_expenditure` | 1k |
-| /system/goals | `goal_expenditure`; `goal_expenditure_by_accounting_basis` | 2.6k; 2.2k |
+| /system/goals | `goal_expenditure` (with the accounting basis of each reported figure) | 2.6k |
 | /system/contributors/assessments | `assessments`; `outstanding_assessments` (2024–2025 only) | ~9k; ~60 |
 | /secretariat | `secretariat_expenditure` (records, not cells) | 2.5k |
 | /secretariat/programme-budget | `programme_budget` (node × stage × year, with the document and page of each figure) | 11.7k |
