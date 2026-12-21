@@ -11,7 +11,11 @@ import { CebSystemAssessmentTrends } from "@/components/CebAssessmentTrendsChart
 import { CebAssessmentOutstandingChart } from "@/components/CebAssessmentOutstandingChart";
 import { CebAssessmentOutstandingTrendsChart } from "@/components/CebAssessmentOutstandingTrendsChart";
 import { CebAssessmentSidebars } from "@/components/CebAssessmentSidebars";
-import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
+import {
+  CEB_ASSESSMENTS_CHART,
+  CEB_ASSESSMENTS_SECTION,
+  CEB_OUTSTANDING_CHART,
+} from "@/lib/cebAssessments";
 import {
   SYSTEM_ASSESSMENTS_PATH,
   SYSTEM_CONTRIBUTORS_PATH,
@@ -76,7 +80,9 @@ export default function SystemAssessmentsPage() {
           >
             Assessed contributions and payments
           </SectionHeading>
-          <CebAssessmentsTreemap />
+          <div id={CEB_ASSESSMENTS_CHART}>
+            <CebAssessmentsTreemap />
+          </div>
           <CebAssessmentGroupNote
             contributors={
               <RelatedPageNote href={SYSTEM_CONTRIBUTORS_PATH}>
@@ -128,7 +134,9 @@ export default function SystemAssessmentsPage() {
             Outstanding assessments
           </SectionHeading>
           <div className="grid items-start gap-8 lg:grid-cols-2">
-            <CebAssessmentOutstandingChart />
+            <div id={CEB_OUTSTANDING_CHART} className="min-w-0">
+              <CebAssessmentOutstandingChart />
+            </div>
             <CebAssessmentOutstandingTrendsChart />
           </div>
         </section>

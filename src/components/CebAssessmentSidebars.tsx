@@ -6,7 +6,9 @@ import { EntitySidebar } from "@/components/EntitySidebar";
 import { clearSidebarHash, useDeepLink } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
+  CEB_ASSESSMENTS_CHART,
   CEB_ASSESSMENTS_HASH,
+  CEB_OUTSTANDING_CHART,
   includeAssessmentOrganization,
   loadCebAssessments,
 } from "@/lib/cebAssessments";
@@ -128,7 +130,15 @@ export function CebAssessmentSidebars() {
     return () => window.clearTimeout(timer);
   }, [kind, loading, error, value, close, contributorLink, entityLink]);
   return (
-    <>
+    // The panels belong to the chart they open from (see DetailDrawer).
+    <div
+      className="contents"
+      data-panel-owner={
+        section === "outstanding"
+          ? CEB_OUTSTANDING_CHART
+          : CEB_ASSESSMENTS_CHART
+      }
+    >
       {loading && kind && (
         <span className="sr-only" role="status">
           Loading details…
@@ -164,6 +174,6 @@ export function CebAssessmentSidebars() {
           onClose={close}
         />
       )}
-    </>
+    </div>
   );
 }

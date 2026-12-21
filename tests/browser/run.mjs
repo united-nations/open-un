@@ -35,6 +35,7 @@ const portalChecks = [
   "sidebar-years",
   "sidebar-text",
   "panel-title-layout",
+  "panel-focus",
   "budget-breakdown-navigation",
   "data-integrity-fixes",
   "secretariat-sidebar-years",

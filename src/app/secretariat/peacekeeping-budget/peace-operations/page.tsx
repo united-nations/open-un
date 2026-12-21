@@ -27,7 +27,10 @@ export default function PeaceOperationsPage() {
         description="Peace operations include peacekeeping and special political missions. Explore where they operate and compare expenditure across missions."
       />
       <PageBody>
-        <FieldMissionsMap />
+        {/* One element for the chart and its panel (see panelFocusPath). */}
+        <div>
+          <FieldMissionsMap />
+        </div>
       </PageBody>
       <SecretariatMethodologyLink page="peace-operations" />
       <RelatedDataPages page="/secretariat/peacekeeping-budget/peace-operations" />

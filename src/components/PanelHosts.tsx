@@ -23,7 +23,7 @@ import {
   createUncategorizedEntity,
   normalizeEntityForDisplay,
 } from "@/lib/entities";
-import { UN_FUNCTIONS } from "@/lib/functions";
+import { FUNCTIONS_CHART, UN_FUNCTIONS } from "@/lib/functions";
 import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
 import { getSDGColor, getSDGDetail, type SDG } from "@/lib/sdgs";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -261,13 +261,20 @@ export function PanelHosts() {
   const path = usePathname().replace(/\/+$/, "") || "/";
   const owned = OWNERS[path] ?? [];
   return (
-    <>
+    // The tiles of the Functions chart open organization panels from here, so
+    // that chart owns them (see DetailDrawer). Elsewhere, no chart does.
+    <div
+      className="contents"
+      data-panel-owner={
+        path === "/system/functions" ? FUNCTIONS_CHART : undefined
+      }
+    >
       {!owned.includes("entity") && <EntityHost />}
       {!owned.includes("donor") && <DonorHost />}
       {!owned.includes("assessment") && <AssessmentHost />}
       {!owned.includes("sdg") && <GoalHost />}
       {!owned.includes("function") && <FunctionHost />}
       {!owned.includes("country") && <CountryHost />}
-    </>
+    </div>
   );
 }

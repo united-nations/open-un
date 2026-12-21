@@ -42,12 +42,15 @@ export default function TrustFundsPage() {
         }
       />
       <PageBody>
-        <BudgetTreemap
-          dataset="budget-trust-funds"
-          hashPrefix="trust-fund"
-          activeFundingSources={["extrabudgetary"]}
-          trustFundLevel="fund"
-        />
+        {/* One element for the chart and its panel (see panelFocusPath). */}
+        <div>
+          <BudgetTreemap
+            dataset="budget-trust-funds"
+            hashPrefix="trust-fund"
+            activeFundingSources={["extrabudgetary"]}
+            trustFundLevel="fund"
+          />
+        </div>
       </PageBody>
       <SecretariatMethodologyLink page="trust-funds" />
       <RelatedDataPages page="/secretariat/trust-funds" />

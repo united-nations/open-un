@@ -4,8 +4,10 @@
  * of the site is dimmed: other page content, the site header and the footer.
  * DetailDrawer marks the owning element with `data-panel-focus-source` and
  * its ancestors up to <body> with `data-panel-focus-path`; every other child
- * of a path element is dimmed (for the header: the children of its
- * display-contents wrapper). Layers in <body> stay as they are: the panel
+ * of a path element is dimmed (for a display-contents wrapper, as around the
+ * site header and the section tabs: its children). The sticky bars keep a
+ * solid background and dim only their content, so that the chart does not
+ * show through them on scroll. Layers in <body> stay as they are: the panel
  * itself and the popovers, lists and dialogs opened from it. Wide screens
  * only: below 1024px the panel is a modal with its own backdrop.
  */
@@ -21,14 +23,35 @@
       [role="dialog"],
       [role="tooltip"]
     ),
-  /* The header wrapper has display: contents (no box, so no opacity or
-     filter of its own): dim its children instead. */
+  /* A wrapper with display: contents (SiteHeader, SectionSubnav) has no box,
+     so no opacity or filter of its own: dim its children instead. */
+  html[data-panel-focus="on"]
+    [data-panel-focus-path]
+    > .contents:not(
+      [data-panel-focus-path],
+      [data-panel-focus-source],
+      :has([data-detail-drawer])
+    )
+    > :not(header, .section-subnav),
+  /* The header menus open inside the header: no dim while one is open. */
   html[data-panel-focus="on"]
     body[data-panel-focus-path]
     > [data-site-header]
+    > header:not(:has([aria-expanded="true"]))
+    > *,
+  html[data-panel-focus="on"]
+    [data-panel-focus-path]
+    > .contents
+    > .section-subnav
     > * {
     opacity: 0.35;
     filter: grayscale(1);
+  }
+
+  /* No chart colors through the bars, as their own content is dimmed. */
+  html[data-panel-focus="on"] [data-site-header] > header,
+  html[data-panel-focus="on"] .section-subnav {
+    background-color: var(--background);
   }
 }
 
@@ -36,9 +59,31 @@
   html[data-panel-focus]
     [data-panel-focus-path]
     > :not([data-panel-focus-path], [data-panel-focus-source]),
-  html[data-panel-focus] body[data-panel-focus-path] > [data-site-header] > * {
+  html[data-panel-focus]
+    [data-panel-focus-path]
+    > .contents:not([data-panel-focus-path], [data-panel-focus-source])
+    > :not(header, .section-subnav),
+  html[data-panel-focus]
+    body[data-panel-focus-path]
+    > [data-site-header]
+    > header
+    > *,
+  html[data-panel-focus]
+    [data-panel-focus-path]
+    > .contents
+    > .section-subnav
+    > * {
     transition:
       opacity 200ms ease,
       filter 200ms ease;
+  }
+
+  /* A header menu that opens is readable at once. */
+  html[data-panel-focus]
+    body[data-panel-focus-path]
+    > [data-site-header]
+    > header:has([aria-expanded="true"])
+    > * {
+    transition: none;
   }
 }

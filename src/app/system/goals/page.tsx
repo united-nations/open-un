@@ -24,7 +24,10 @@ export default function SystemGoalsPage() {
         description="Explore reported expenditure across the Sustainable Development Goals. Select a goal to see which UN organizations report expenditure against it."
       />
       <PageBody>
-        <SDGsGrid />
+        {/* One element for the chart and its panel (see panelFocusPath). */}
+        <div>
+          <SDGsGrid />
+        </div>
         <SDGsTrendsChart />
       </PageBody>
       <CebMethodologyLink tab="goals" />

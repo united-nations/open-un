@@ -55,17 +55,22 @@ function useWideLayout() {
  */
 function Column({
   heading,
+  treemapId,
   treemap,
   trends,
 }: {
   heading: string;
+  /** Names the chart that owns the fund panels (see DetailDrawer). */
+  treemapId: string;
   treemap: ReactNode;
   trends: ReactNode;
 }) {
   return (
     <section className="grid min-w-0 content-start gap-y-6 lg:row-span-3 lg:grid-rows-subgrid">
       <SectionHeading>{heading}</SectionHeading>
-      <div className="min-w-0 space-y-3">{treemap}</div>
+      <div id={treemapId} className="min-w-0 space-y-3">
+        {treemap}
+      </div>
       <div className="flex min-w-0 flex-col gap-3">{trends}</div>
     </section>
   );
@@ -180,6 +185,7 @@ export function PooledFundsView({
       <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2 lg:gap-y-6">
         <Column
           heading="Multi-Partner Trust Fund Office"
+          treemapId="mptf-funds-chart"
           treemap={
             mptfAnnual ? (
               <PooledFundsTreemap
@@ -235,6 +241,7 @@ export function PooledFundsView({
         />
         <Column
           heading="Humanitarian pooled funds (OCHA)"
+          treemapId="ocha-funds-chart"
           treemap={
             ochaAnnual ? (
               <OchaFundsTreemap
@@ -305,26 +312,30 @@ export function PooledFundsView({
         )}
       </p>
       {mptfFund && mptfData.funds[mptfFund] && (
-        <PooledFundsSidebar
-          key={`mptf:${mptfFund}`}
-          data={mptfData}
-          fundId={mptfFund}
-          onClose={() => {
-            setMptfFund(null);
-            clearSidebarHash();
-          }}
-        />
+        <div className="contents" data-panel-owner="mptf-funds-chart">
+          <PooledFundsSidebar
+            key={`mptf:${mptfFund}`}
+            data={mptfData}
+            fundId={mptfFund}
+            onClose={() => {
+              setMptfFund(null);
+              clearSidebarHash();
+            }}
+          />
+        </div>
       )}
       {ochaFund && ochaData.funds[ochaFund] && (
-        <OchaFundsSidebar
-          key={`ocha:${ochaFund}`}
-          data={ochaData}
-          fundId={ochaFund}
-          onClose={() => {
-            setOchaFund(null);
-            clearSidebarHash();
-          }}
-        />
+        <div className="contents" data-panel-owner="ocha-funds-chart">
+          <OchaFundsSidebar
+            key={`ocha:${ochaFund}`}
+            data={ochaData}
+            fundId={ochaFund}
+            onClose={() => {
+              setOchaFund(null);
+              clearSidebarHash();
+            }}
+          />
+        </div>
       )}
       {((mptfFund && !mptfData.funds[mptfFund]) ||
         (ochaFund && !ochaData.funds[ochaFund])) && (

@@ -32,7 +32,10 @@ export default async function SecretariatPage() {
         }
       />
       <PageBody>
-        <SecretariatOverview />
+        {/* One element for the chart and its panel (see panelFocusPath). */}
+        <div>
+          <SecretariatOverview />
+        </div>
         <SecretariatOverviewTrends series={trends} />
         <WideScreenOnly note="The financial flow diagram needs a wider screen. Open this page on a tablet or computer to see it.">
           <SecretariatFlows />

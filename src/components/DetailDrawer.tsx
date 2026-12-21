@@ -55,6 +55,24 @@ function clearFocusMarks() {
 }
 
 /**
+ * The chart that `data-panel-owner` names (an element id), for panels that
+ * one component renders for several charts (CebAssessmentSidebars).
+ */
+function namedOwnerPath(anchor: Element, main: Element) {
+  const id = anchor
+    .closest("[data-panel-owner]")
+    ?.getAttribute("data-panel-owner");
+  if (!id) return null;
+  const owner = document.getElementById(id);
+  if (!owner || !main.contains(owner))
+    throw new Error(`Panel owner #${id} is not on this page.`);
+  const path: Element[] = [];
+  for (let node = owner; node !== main; node = node.parentElement!)
+    path.push(node.parentElement!);
+  return { owner, path };
+}
+
+/**
  * Panel focus (feature flag `panelFocus`): while a side panel is open on a
  * wide screen, the chart that owns it keeps full emphasis and the rest of the
  * site (other page content, header and footer) is dimmed (panel-focus.css).
@@ -69,7 +87,8 @@ function usePanelFocus(anchor: RefObject<HTMLSpanElement | null>) {
     const main = document.getElementById("main-content");
     const found =
       anchor.current && main
-        ? panelFocusPath<Element>(anchor.current, main)
+        ? (namedOwnerPath(anchor.current, main) ??
+          panelFocusPath<Element>(anchor.current, main))
         : null;
     if (!found) return;
 

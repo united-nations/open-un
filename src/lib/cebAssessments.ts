@@ -10,6 +10,9 @@ import { REGULAR_BUDGET_STATUS_STYLES } from "@/lib/regularBudgetContributors";
 
 export const CEB_ASSESSMENTS_HASH = "assessment";
 export const CEB_ASSESSMENTS_SECTION = "ceb-assessments";
+/** The charts that own the panels of the Assessed Contributions page. */
+export const CEB_ASSESSMENTS_CHART = "ceb-assessments-chart";
+export const CEB_OUTSTANDING_CHART = "ceb-assessments-outstanding-chart";
 export const CEB_ASSESSMENT_COLORS = {
   assessed: FINANCING_INSTRUMENT_COLORS.assessed,
   current: REGULAR_BUDGET_STATUS_STYLES.paid_on_time.color,

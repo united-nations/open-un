@@ -1,5 +1,6 @@
 import { SystemPageSources } from "@/components/PageSources";
 import type { Metadata } from "next";
+import { FUNCTIONS_CHART } from "@/lib/functions";
 import { PageBody } from "@/components/PageBody";
 import { PageHeading } from "@/components/PageHeading";
 import { CebMethodologyLink } from "@/components/Methodology";
@@ -24,7 +25,10 @@ export default function SystemFunctionsPage() {
         description="UN organizations work on development, humanitarian assistance, peace operations and global issues. Compare expenditure across these areas and see how it changes over time."
       />
       <PageBody>
-        <FunctionsChart />
+        {/* Owns its panels, also those that PanelHosts opens. */}
+        <div id={FUNCTIONS_CHART}>
+          <FunctionsChart />
+        </div>
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <FunctionsTrendsChart />
         </div>

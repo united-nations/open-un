@@ -66,3 +66,6 @@ export const FUNCTION_SERIES = UN_FUNCTIONS.map(
     tooltip: description,
   }),
 );
+
+/** The element of the Functions chart, which owns the panels of that page. */
+export const FUNCTIONS_CHART = "functions-chart";

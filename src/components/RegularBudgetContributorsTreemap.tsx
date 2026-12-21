@@ -172,202 +172,209 @@ export function RegularBudgetContributorsTreemap() {
       id="regular-budget-contributors"
       className="relative w-full scroll-mt-40"
     >
-      {SHOW_REGULAR_BUDGET_OUTSTANDING && (
-        <SectionHeading anchor="regular-budget-contributors" className="mb-3">
-          Assessed contributions
-        </SectionHeading>
-      )}
-      {!hasYear && (
-        <YearNotice
-          year={selectedYear}
-          years={years.years}
-          what="Regular budget assessment data"
-        />
-      )}
-      {hasYear && (
-        <DelayedChartLoading
-          pending={loadedData?.meta.year !== selectedYear}
-          requestKey={selectedYear}
-        />
-      )}
-      {hasYear && data && (
-        <>
-          <GroupedTreemap<
-            RegularBudgetPaymentStatus,
-            never,
-            RegularBudgetContributor,
-            never
-          >
-            search={chartSearch}
-            yearControl={<ChartYearSelector />}
-            narrowView="chart"
-            listOptions={listOptions}
-            viewControlPlacement="start"
-            secondaryControls={
-              <div className="mt-3 flex flex-wrap items-center gap-3">
-                <div
-                  className="flex flex-wrap gap-2"
-                  role="group"
-                  aria-label="Payment statuses"
-                >
-                  {STATUS_ORDER.map((status) => {
-                    const style = STATUS_STYLES[status];
-                    return (
-                      <LegendLabel
-                        key={status}
-                        label={`${style.label} (${statusCount(data, status)})`}
-                        color={style.swatch}
-                        selected={!hiddenGroups.includes(status)}
-                        onToggle={() =>
-                          setHiddenGroups((current) =>
-                            current.includes(status)
-                              ? current.filter((key) => key !== status)
-                              : [...current, status],
-                          )
-                        }
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-            }
-            rows={rows
-              .filter((row) => !hiddenGroups.includes(row.key))
-              .map((row) => ({
-                ...row,
-                value: (data?.contributors ?? [])
-                  .filter((item) => item.payment_status === row.key)
-                  .reduce((sum, item) => sum + item.assessment_amount, 0),
-              }))}
-            summaries={[
-              {
-                key: "net",
-                label: hiddenGroups.length
-                  ? "Matching assessments"
-                  : "Total assessments",
-                value: (
-                  <Tooltip
-                    interactive
-                    width={380}
-                    content={
-                      <SourceCalculation
-                        amount={matchingTotal}
-                        references={
-                          hasPrintedTotal && printedTotal
-                            ? [
-                                {
-                                  ...data.meta.sources.assessment_document,
-                                  pdfPage: printedTotal.pdfPage,
-                                  pdfPageScope: "row",
-                                  rowLabel: "Total",
-                                  columnHeader: printedTotal.column,
-                                  operand: {
-                                    amount: printedTotal.amount,
-                                    currency: "USD",
-                                  },
-                                },
-                              ]
-                            : matchingAssessments.flatMap((item) =>
-                                regularBudgetAssessmentSources(item, data),
-                              )
-                        }
-                      />
-                    }
+      <div id="regular-budget-contributors-chart">
+        {SHOW_REGULAR_BUDGET_OUTSTANDING && (
+          <SectionHeading anchor="regular-budget-contributors" className="mb-3">
+            Assessed contributions
+          </SectionHeading>
+        )}
+        {!hasYear && (
+          <YearNotice
+            year={selectedYear}
+            years={years.years}
+            what="Regular budget assessment data"
+          />
+        )}
+        {hasYear && (
+          <DelayedChartLoading
+            pending={loadedData?.meta.year !== selectedYear}
+            requestKey={selectedYear}
+          />
+        )}
+        {hasYear && data && (
+          <>
+            <GroupedTreemap<
+              RegularBudgetPaymentStatus,
+              never,
+              RegularBudgetContributor,
+              never
+            >
+              search={chartSearch}
+              yearControl={<ChartYearSelector />}
+              narrowView="chart"
+              listOptions={listOptions}
+              viewControlPlacement="start"
+              secondaryControls={
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <div
+                    className="flex flex-wrap gap-2"
+                    role="group"
+                    aria-label="Payment statuses"
                   >
-                    <SrcAggregate
-                      partsId={partsId(
-                        "contributor-rows",
-                        "regular-budget",
-                        data.meta.year,
-                        hiddenGroups.join("+"),
-                      )}
-                      from={`regular-budget-contributors-${data.meta.year}.json · contributors[].assessment_amount (sum)`}
-                      build={() =>
-                        budgetRowsAggregate(
-                          `Regular budget assessments ${data.meta.year}, as shown`,
-                          matchingTotal,
-                          matchingAssessments.map((item) => ({
-                            label: item.name,
-                            amount: item.assessment_amount,
-                            references: regularBudgetAssessmentSources(
-                              item,
-                              data,
-                            ),
-                          })),
-                          !hiddenGroups.length
-                            ? {
-                                value: data.meta.assessment_total,
-                                from: `regular-budget-contributors-${data.meta.year}.json · meta.assessment_total`,
-                              }
-                            : undefined,
-                        )
+                    {STATUS_ORDER.map((status) => {
+                      const style = STATUS_STYLES[status];
+                      return (
+                        <LegendLabel
+                          key={status}
+                          label={`${style.label} (${statusCount(data, status)})`}
+                          color={style.swatch}
+                          selected={!hiddenGroups.includes(status)}
+                          onToggle={() =>
+                            setHiddenGroups((current) =>
+                              current.includes(status)
+                                ? current.filter((key) => key !== status)
+                                : [...current, status],
+                            )
+                          }
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              }
+              rows={rows
+                .filter((row) => !hiddenGroups.includes(row.key))
+                .map((row) => ({
+                  ...row,
+                  value: (data?.contributors ?? [])
+                    .filter((item) => item.payment_status === row.key)
+                    .reduce((sum, item) => sum + item.assessment_amount, 0),
+                }))}
+              summaries={[
+                {
+                  key: "net",
+                  label: hiddenGroups.length
+                    ? "Matching assessments"
+                    : "Total assessments",
+                  value: (
+                    <Tooltip
+                      interactive
+                      width={380}
+                      content={
+                        <SourceCalculation
+                          amount={matchingTotal}
+                          references={
+                            hasPrintedTotal && printedTotal
+                              ? [
+                                  {
+                                    ...data.meta.sources.assessment_document,
+                                    pdfPage: printedTotal.pdfPage,
+                                    pdfPageScope: "row",
+                                    rowLabel: "Total",
+                                    columnHeader: printedTotal.column,
+                                    operand: {
+                                      amount: printedTotal.amount,
+                                      currency: "USD",
+                                    },
+                                  },
+                                ]
+                              : matchingAssessments.flatMap((item) =>
+                                  regularBudgetAssessmentSources(item, data),
+                                )
+                          }
+                        />
                       }
                     >
-                      <span tabIndex={0} className="cursor-help">
-                        {formatCurrency(matchingTotal)}
-                      </span>
-                    </SrcAggregate>
-                  </Tooltip>
-                ),
-              },
-            ]}
-            totalLabel="Total assessments"
-            layout={{
-              rowOrder: "input",
-              consolidateSmallRows: false,
-              leafGap: 2,
-            }}
-            plotClassName={BIG_CHART_HEIGHT_CLASS}
-            rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-            selectedId={activeName}
-            formatValue={(value) => formatCurrency(value)}
-            formatAccessibleValue={(value) => formatCurrency(value)}
-            showLeafValues
-            emptyContent={
-              <div className="flex h-full items-center justify-center">
-                <p className="text-sm text-gray-500">
-                  No Member States match the selected statuses.
-                </p>
-              </div>
-            }
-          />
-          {regularBudgetCreditNote(
-            data.meta.year,
-            data.meta.assessment_total,
-          ) && (
-            <p className="mt-2 text-sm text-gray-600" data-assessment-credit>
-              {regularBudgetCreditNote(
-                data.meta.year,
-                data.meta.assessment_total,
-              )}
-            </p>
-          )}
-        </>
-      )}
+                      <SrcAggregate
+                        partsId={partsId(
+                          "contributor-rows",
+                          "regular-budget",
+                          data.meta.year,
+                          hiddenGroups.join("+"),
+                        )}
+                        from={`regular-budget-contributors-${data.meta.year}.json · contributors[].assessment_amount (sum)`}
+                        build={() =>
+                          budgetRowsAggregate(
+                            `Regular budget assessments ${data.meta.year}, as shown`,
+                            matchingTotal,
+                            matchingAssessments.map((item) => ({
+                              label: item.name,
+                              amount: item.assessment_amount,
+                              references: regularBudgetAssessmentSources(
+                                item,
+                                data,
+                              ),
+                            })),
+                            !hiddenGroups.length
+                              ? {
+                                  value: data.meta.assessment_total,
+                                  from: `regular-budget-contributors-${data.meta.year}.json · meta.assessment_total`,
+                                }
+                              : undefined,
+                          )
+                        }
+                      >
+                        <span tabIndex={0} className="cursor-help">
+                          {formatCurrency(matchingTotal)}
+                        </span>
+                      </SrcAggregate>
+                    </Tooltip>
+                  ),
+                },
+              ]}
+              totalLabel="Total assessments"
+              layout={{
+                rowOrder: "input",
+                consolidateSmallRows: false,
+                leafGap: 2,
+              }}
+              plotClassName={BIG_CHART_HEIGHT_CLASS}
+              rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
+              selectedId={activeName}
+              formatValue={(value) => formatCurrency(value)}
+              formatAccessibleValue={(value) => formatCurrency(value)}
+              showLeafValues
+              emptyContent={
+                <div className="flex h-full items-center justify-center">
+                  <p className="text-sm text-gray-500">
+                    No Member States match the selected statuses.
+                  </p>
+                </div>
+              }
+            />
+            {regularBudgetCreditNote(
+              data.meta.year,
+              data.meta.assessment_total,
+            ) && (
+              <p className="mt-2 text-sm text-gray-600" data-assessment-credit>
+                {regularBudgetCreditNote(
+                  data.meta.year,
+                  data.meta.assessment_total,
+                )}
+              </p>
+            )}
+          </>
+        )}
 
-      {hasYear && loading && (
-        <div className="flex h-[650px] items-center justify-center bg-gray-100">
-          <p className="text-sm text-gray-500">
-            Loading regular-budget assessments…
-          </p>
-        </div>
-      )}
-      {hasYear && !loading && error && (
-        <div className="flex h-80 items-center justify-center bg-gray-100 px-6 text-center">
-          <p className="text-sm text-red-700">{error}</p>
-        </div>
-      )}
+        {hasYear && loading && (
+          <div className="flex h-[650px] items-center justify-center bg-gray-100">
+            <p className="text-sm text-gray-500">
+              Loading regular-budget assessments…
+            </p>
+          </div>
+        )}
+        {hasYear && !loading && error && (
+          <div className="flex h-80 items-center justify-center bg-gray-100 px-6 text-center">
+            <p className="text-sm text-red-700">{error}</p>
+          </div>
+        )}
+      </div>
       {activeName && (
-        <RegularBudgetContributorSidebar
-          key={activeName}
-          name={activeName}
-          years={years.years}
-          onClose={() => {
-            setSelectedName(null);
-            setPending(null);
-            clearSidebarHash();
-          }}
-        />
+        <div
+          className="contents"
+          data-panel-owner="regular-budget-contributors-chart"
+        >
+          <RegularBudgetContributorSidebar
+            key={activeName}
+            name={activeName}
+            years={years.years}
+            onClose={() => {
+              setSelectedName(null);
+              setPending(null);
+              clearSidebarHash();
+            }}
+          />
+        </div>
       )}
       <PaymentChartScaleProvider>
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-x-6 lg:gap-y-0">
