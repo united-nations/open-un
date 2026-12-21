@@ -91,12 +91,6 @@ const COLUMNS: readonly Column[] = [
       "The label used on the page (for example “Voluntary core” for Voluntary un-earmarked and “Other financing instruments” for Unresolved).",
   },
   AMOUNT_COLUMN,
-  {
-    key: "financing_incomplete",
-    type: "boolean",
-    description:
-      "True if part of this organization’s revenue from this contributor in this year falls under a historical CEB financing code outside the four financing types.",
-  },
   ROW_TYPE_COLUMN,
   SOURCE_ORGANIZATION_CODES_COLUMN,
   {
@@ -175,10 +169,6 @@ const contributors: DownloadBuilder = {
             const entry = byDonor.get(key);
             if (!entry)
               throw new Error(`${where}: no by_donor entry at ${organization}`);
-            if (typeof entry.financingIncomplete !== "boolean")
-              throw new Error(
-                `${where}: no financingIncomplete at ${organization}`,
-              );
             for (const type of Object.keys(amounts))
               if (!FINANCING_INSTRUMENT_ORDER.includes(type as never))
                 throw new Error(`${where}: financing instrument ${type}`);
@@ -219,7 +209,6 @@ const contributors: DownloadBuilder = {
                 financing_instrument: type,
                 financing_instrument_label: getFinancingInstrumentLabel(type),
                 amount_usd: cents(amount),
-                financing_incomplete: entry.financingIncomplete,
                 row_type: kind,
                 source_organization_codes: codesOf(
                   info.sourceCodes,

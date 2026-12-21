@@ -43,7 +43,7 @@ Review fixes accepted:
 - `assessment_rate_percent` with format `0.000`.
 - Trust-fund contributions: adjustments and the residual are rows; test against `statement_total_usd`.
 - `row_type` uses the data's `record_kind` words (`reported_named`, `reported_aggregate`, `calculated_balance`) plus `derived_total` and `memo`.
-- "Other financing instruments": label `Unresolved` rows, R-codes in the source-code column, no `unresolvedContributions` (double count), `financing_incomplete` column.
+- "Other financing instruments": label `Unresolved` rows, R-codes in the source-code column, no `unresolvedContributions` (double count). No `financing_incomplete` column: the `Unresolved` rows already show it.
 - README names the overlaps: CEB assessments of "UN Secretariat" and "Peacekeeping Operations" overlap the Secretariat assessment files; trust-fund flows include MPTF transfers.
 - `location_expenditure` from `geographic-expenses` only, with `reporting_level`.
 - Data version: each dataset's `as_of` / `retrievedAt` plus an input hash, not the git commit.
@@ -69,7 +69,7 @@ Row counts are for all years in the manifest.
 | /system/goals | `goal_expenditure`; `goal_expenditure_by_accounting_basis` | 2.6k; 2.2k |
 | /system/contributors/assessments | `assessments`; `outstanding_assessments` (2024–2025 only) | ~9k; ~60 |
 | /secretariat | `secretariat_expenditure` (records, not cells) | 2.5k |
-| /secretariat/programme-budget | `programme_budget` (node × stage × year); `programme_budget_sources` | 11.7k; ~26k |
+| /secretariat/programme-budget | `programme_budget` (node × stage × year, with the document and page of each figure) | 11.7k |
 | /secretariat/programme-budget/contributors | `regular_budget_assessments`; `regular_budget_outstanding` | 1.5k; 1.7k |
 | /secretariat/peacekeeping-budget | `peacekeeping_budget` | 2.9k |
 | /secretariat/peacekeeping-budget/contributors | `peacekeeping_assessments` | 8.5k |

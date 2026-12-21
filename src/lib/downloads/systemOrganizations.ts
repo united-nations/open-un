@@ -78,12 +78,6 @@ const COLUMNS: readonly Column[] = [
       "For revenue rows, the label used on the page (for example “Voluntary core” for Voluntary un-earmarked). Empty for expenditure rows.",
   },
   AMOUNT_COLUMN,
-  {
-    key: "financing_incomplete",
-    type: "boolean",
-    description:
-      "For revenue rows, true if the contributor detail for this organization and year includes revenue under a historical CEB code outside the four financing types (shown as “Other financing instruments” on the Contributors page). Empty for expenditure rows.",
-  },
   SOURCE_ORGANIZATION_CODES_COLUMN,
   ROW_TYPE_COLUMN,
 ];
@@ -112,7 +106,6 @@ const organizations: DownloadBuilder = {
             financing_instrument: null,
             financing_instrument_label: null,
             amount_usd: cents(row.amount),
-            financing_incomplete: null,
             source_organization_codes: joined(row.source_codes),
             row_type: "reported_named",
           });
@@ -137,13 +130,6 @@ const organizations: DownloadBuilder = {
           record.total,
           `${where}: by_donor`,
         );
-        const incomplete = record.by_donor.some((donor) => {
-          if (typeof donor.financingIncomplete !== "boolean")
-            throw new Error(
-              `${where}: ${donor.donor} has no financingIncomplete`,
-            );
-          return donor.financingIncomplete;
-        });
         const types = FINANCING_INSTRUMENT_ORDER.filter(
           (type) => type in record.by_type,
         );
@@ -156,7 +142,6 @@ const organizations: DownloadBuilder = {
             financing_instrument: type,
             financing_instrument_label: getFinancingInstrumentLabel(type),
             amount_usd: cents(record.by_type[type]),
-            financing_incomplete: incomplete,
             source_organization_codes: joined(record.source_codes),
             row_type: "reported_named",
           });
