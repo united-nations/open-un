@@ -1,49 +1,105 @@
 /*
  * Panel focus (feature flag `panelFocus`; see DetailDrawer). While a side
- * panel is open, the chart that owns it stays at full emphasis and the rest
- * of the site is dimmed: other page content, the site header and the footer.
- * DetailDrawer marks the owning element with `data-panel-focus-source` and
- * its ancestors up to <body> with `data-panel-focus-path`; every other child
- * of a path element is dimmed (for a display-contents wrapper, as around the
- * site header and the section tabs: its children). The sticky bars keep a
- * solid background and dim only their content, so that the chart does not
- * show through them on scroll. Layers in <body> stay as they are: the panel
- * itself and the popovers, lists and dialogs opened from it. Wide screens
- * only: below 1024px the panel is a modal with its own backdrop.
+ * panel is open, the whole site is dimmed, except the selected item in the
+ * chart that owns the panel.
+ *
+ * Outside that chart: DetailDrawer marks the chart with
+ * `data-panel-focus-source` and its ancestors up to <body> with
+ * `data-panel-focus-path`; every other child of a path element is dimmed (for
+ * a display-contents wrapper, as around the site header and the section tabs:
+ * its children). The sticky bars keep a solid background and dim only their
+ * content, so that the chart does not show through them on scroll.
+ *
+ * Inside that chart: everything around the marks is dimmed, such as the
+ * controls, totals, group labels and notes. The marks are the treemap tiles,
+ * the map drawing and the open row of a list. They are left alone here,
+ * because the charts fade the tiles and bubbles that are not selected. When
+ * the open item has no mark (no amount in this year, or filtered out), the
+ * whole chart is dimmed.
+ *
+ * Layers in <body> stay as they are: the panel itself and the popovers,
+ * tooltips, lists and dialogs. Wide screens only: below 1024px the panel is a
+ * modal with its own backdrop.
+ *
+ * The part `svg:not(:not([data-focus-map] *), button *, [hidden] *)` means "an svg in
+ * [data-focus-map], not an icon in a button or a hidden map": in :has(), only :not() can look
+ * at ancestors.
  */
 @media (min-width: 1024px) {
   html[data-panel-focus="on"]
-    [data-panel-focus-path]
-    > :not(
-      [data-panel-focus-path],
-      [data-panel-focus-source],
-      [data-detail-drawer],
-      :has([data-detail-drawer]),
-      [data-radix-popper-content-wrapper],
-      [role="dialog"],
-      [role="tooltip"]
-    ),
-  /* A wrapper with display: contents (SiteHeader, SectionSubnav) has no box,
-     so no opacity or filter of its own: dim its children instead. */
-  html[data-panel-focus="on"]
-    [data-panel-focus-path]
-    > .contents:not(
-      [data-panel-focus-path],
-      [data-panel-focus-source],
-      :has([data-detail-drawer])
-    )
-    > :not(header, .section-subnav),
-  /* The header menus open inside the header: no dim while one is open. */
-  html[data-panel-focus="on"]
-    body[data-panel-focus-path]
-    > [data-site-header]
-    > header:not(:has([aria-expanded="true"]))
-    > *,
-  html[data-panel-focus="on"]
-    [data-panel-focus-path]
-    > .contents
-    > .section-subnav
-    > * {
+    :is(
+      /* Outside the chart. */
+      [data-panel-focus-path] > :not(
+        [data-panel-focus-path],
+        [data-panel-focus-source],
+        [data-detail-drawer],
+        :has([data-detail-drawer]),
+        [data-radix-popper-content-wrapper],
+        /* The enlarged copy of a small tile; the tooltip of a map. */
+        [data-treemap-magnified],
+        .undp-container,
+        :has(> .undp-container),
+        [role="dialog"],
+        [role="tooltip"]
+      ),
+      /* A wrapper with display: contents (SiteHeader, SectionSubnav) has no
+         box, so no opacity or filter of its own: dim its children instead. */
+      [data-panel-focus-path] > .contents:not(
+        [data-panel-focus-path],
+        [data-panel-focus-source],
+        :has([data-detail-drawer])
+      ) > :not(header, .section-subnav),
+      /* The header menus open inside the header: no dim while one is open. */
+      body[data-panel-focus-path] > [data-site-header] > header:not(:has([aria-expanded="true"])) > *,
+      [data-panel-focus-path] > .contents > .section-subnav > *,
+      /* Inside the chart: all that neither is nor holds a mark. */
+      [data-panel-focus-source]:has([data-treemap-tile][aria-current="true"],
+[data-goal-tile][aria-current="true"],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"]):has([data-treemap-tile],
+[data-goal-tile],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-map-overlay-point],
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"]) > :not([data-treemap-tile],
+[data-goal-tile],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-map-overlay-point],
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"], :has([data-treemap-tile],
+[data-goal-tile],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-map-overlay-point],
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"])),
+      [data-panel-focus-source]:has([data-treemap-tile][aria-current="true"],
+[data-goal-tile][aria-current="true"],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"]) :has([data-treemap-tile],
+[data-goal-tile],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-map-overlay-point],
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"]) > :not([data-treemap-tile],
+[data-goal-tile],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-map-overlay-point],
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"], :has([data-treemap-tile],
+[data-goal-tile],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-map-overlay-point],
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"])),
+      /* The open item has no mark: the whole chart. */
+      [data-panel-focus-source]:not(:has([data-treemap-tile][aria-current="true"],
+[data-goal-tile][aria-current="true"],
+svg:not(:not([data-focus-map] *), button *, [hidden] *),
+[data-ranked-list-item][aria-current="true"],
+[data-list-row][aria-current="true"]))
+    ) {
     opacity: 0.35;
     filter: grayscale(1);
   }
@@ -55,35 +111,28 @@
   }
 }
 
+/*
+ * The fade. On close the marks of the selection are gone at once, so inside
+ * the chart it covers all elements outside the tiles, which have their own.
+ */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   html[data-panel-focus]
-    [data-panel-focus-path]
-    > :not([data-panel-focus-path], [data-panel-focus-source]),
-  html[data-panel-focus]
-    [data-panel-focus-path]
-    > .contents:not([data-panel-focus-path], [data-panel-focus-source])
-    > :not(header, .section-subnav),
-  html[data-panel-focus]
-    body[data-panel-focus-path]
-    > [data-site-header]
-    > header
-    > *,
-  html[data-panel-focus]
-    [data-panel-focus-path]
-    > .contents
-    > .section-subnav
-    > * {
+    :is(
+      [data-panel-focus-path] > *,
+      [data-panel-focus-path] > .contents > *,
+      [data-panel-focus-path] > .contents > .section-subnav > *,
+      body > [data-site-header] > header:not(:has([aria-expanded="true"])) > *,
+      [data-panel-focus-source]
+        :not(
+          [data-treemap-tile],
+          [data-treemap-tile] *,
+          [data-goal-tile],
+          [data-goal-tile] *,
+          svg *
+        )
+    ) {
     transition:
       opacity 200ms ease,
       filter 200ms ease;
-  }
-
-  /* A header menu that opens is readable at once. */
-  html[data-panel-focus]
-    body[data-panel-focus-path]
-    > [data-site-header]
-    > header:has([aria-expanded="true"])
-    > * {
-    transition: none;
   }
 }

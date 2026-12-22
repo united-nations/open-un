@@ -8,7 +8,7 @@ import { YearNotice } from "@/components/YearNotice";
 import { ChartYearSelector } from "@/components/ChartYearSelector";
 import { CebAssessmentOutstandingNotes } from "@/components/CebAssessmentOutstandingNotes";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { navigateToSidebar, usePanelHashValue } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   loadCebAssessmentOutstanding,
@@ -36,6 +36,7 @@ export function CebAssessmentOutstandingChart() {
   const { years } = useYearRanges().cebAssessmentOutstanding;
   const year = useGlobalYear();
   const hasYearData = years.includes(year);
+  const openPanel = usePanelHashValue("entity");
   const [showAll, setShowAll] = useState(false);
   const [shownYear, setShownYear] = useState(year);
   if (shownYear !== year) {
@@ -173,6 +174,12 @@ export function CebAssessmentOutstandingChart() {
                           `${record.entity}@outstanding`,
                         )
                       }
+                      aria-current={
+                        openPanel === `${record.entity}@outstanding`
+                          ? "true"
+                          : undefined
+                      }
+                      data-list-row=""
                       className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3.25rem] sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
                       aria-label={`${record.label}: ${value}. ${percent} of annual assessments. ${outstandingDate(record)}. Open organization details`}
                     >

@@ -109,6 +109,7 @@ export function FinancialBubbleMap<TPoint extends BubblePoint>({
       <div
         ref={container}
         data-testid={testId}
+        data-focus-map=""
         className={cn(
           "financial-bubble-map relative w-full bg-white",
           className,

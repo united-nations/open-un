@@ -334,6 +334,7 @@ export function XBContributorPanel({
     .filter((row) => row.amount < 0)
     .map((row) => ({
       id: `negative:${row.name}`,
+      selected: row.name === selected,
       label: row.name,
       amount: row.amount,
       value: formatBudget(row.amount),

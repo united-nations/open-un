@@ -127,6 +127,11 @@ export function PersonnelMap({
           },
         ],
   );
+  // The map names its points by label. A country without a point fades all.
+  const selectedPoint =
+    selectedIso3 &&
+    (points.find((point) => point.iso3 === selectedIso3)?.label ??
+      selectedIso3);
   // The find field counts the items of the current view and matches the
   // names, codes and regions, as the chart does.
   const search = useMapSearch(
@@ -225,6 +230,7 @@ export function PersonnelMap({
               .filter((row) => !matchingIso3 || matchingIso3.has(row.iso3))
               .map((row) => ({
                 id: row.iso3,
+                selected: row.iso3 === selectedIso3,
                 label: row.label,
                 amount: row.count,
                 value: `${formatPeople(row.count)} staff`,
@@ -276,8 +282,10 @@ export function PersonnelMap({
           <div className="relative">
             <FinancialBubbleMap
               data={points}
-              highlightedDataPoints={search.highlighted}
-              dimmedOpacity={search.dimmedOpacity}
+              highlightedDataPoints={
+                selectedPoint ? [selectedPoint] : search.highlighted
+              }
+              dimmedOpacity={selectedPoint ? undefined : search.dimmedOpacity}
               colors={[staffColor]}
               colorDomain={["Staff"]}
               radius={referenceRadius}

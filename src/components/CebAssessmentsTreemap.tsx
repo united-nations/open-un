@@ -250,6 +250,7 @@ export function CebAssessmentsTreemap() {
             .filter((group) => !hasArea(group))
             .map((group) => ({
               id: group.id,
+              selected: group.id === selectedId,
               label: group.name,
               amount: group.assessed.value ?? 0,
               value: formatAssessmentAmount(group.assessed),

@@ -159,6 +159,7 @@ export function PeacekeepingContributorsTreemap() {
     .filter((contributor) => contributor.net_assessment < 0)
     .map((contributor) => ({
       id: `negative:${contributor.name}`,
+      selected: contributor.name === openName,
       label: contributor.name,
       amount: contributor.net_assessment,
       value: currency(contributor.net_assessment),

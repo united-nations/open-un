@@ -389,6 +389,7 @@ export function SecretariatOverview() {
             : priorityAreaColor(placement);
           return {
             id: `negative:${id}`,
+            selected: entity.code === openCode,
             label:
               entity.name && entity.name !== entityShortName(entity.code)
                 ? `${entity.name} (${entityShortName(entity.code)})`
@@ -411,7 +412,7 @@ export function SecretariatOverview() {
           };
         });
     });
-  }, [current, entityNames, fundingSet, byFunding, openEntity]);
+  }, [current, entityNames, fundingSet, byFunding, openEntity, openCode]);
   const selectedTileKey =
     tiles.find(
       (tile) => tile.id === selectedTileId && tile.entity.code === openCode,

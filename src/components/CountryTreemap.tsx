@@ -12,7 +12,6 @@ import {
   type GroupedTreemapSearch,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { formatBudget } from "@/lib/entities";
-import { usePanelHashValue } from "@/hooks/useDeepLink";
 import {
   geographicStyle,
   geographicSubregion,
@@ -41,6 +40,8 @@ interface CountryExpense {
 interface CountryTreemapProps {
   data: CountryExpense[];
   search: GroupedTreemapSearch;
+  /** The location whose panel is open. */
+  selectedId: string | null;
   onCountryClick: (country: CountryExpense) => void;
 }
 
@@ -98,6 +99,7 @@ export function CountryFinancialTooltip({
 export function CountryTreemap({
   data,
   search,
+  selectedId,
   onCountryClick,
 }: CountryTreemapProps) {
   const positiveCountries = data.filter(
@@ -160,9 +162,6 @@ export function CountryTreemap({
           })),
       } satisfies GroupedTreemapRow<string, string, CountryExpense, never>;
     });
-  // The panel lives in CountryMap; the URL says which country is open.
-  const selectedIso3 = usePanelHashValue("country");
-
   return (
     <>
       <GroupedTreemap<string, string, CountryExpense, never>
@@ -185,7 +184,7 @@ export function CountryTreemap({
         formatValue={formatBudget}
         showLeafValues
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
-        selectedId={selectedIso3}
+        selectedId={selectedId}
         formatAccessibleValue={formatAccessibleBudget}
         emptyContent={
           <div className="flex h-full items-center justify-center text-sm text-gray-500">

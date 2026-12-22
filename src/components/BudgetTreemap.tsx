@@ -2229,6 +2229,7 @@ export function BudgetTreemap({
               });
           return {
             id: node.id,
+            selected: node.id === selectedId,
             label: node.label,
             amount: node.amount,
             value: formatBudgetNode(node),

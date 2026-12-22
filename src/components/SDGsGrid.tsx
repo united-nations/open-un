@@ -802,6 +802,7 @@ export default function SDGsGrid({
                     {
                       id: String(sdg.number),
                       label: getSDGLabel(sdg.number),
+                      selected: selectedSDG?.number === sdg.number,
                       amount: row.total,
                       value: formatBudget(row.total),
                       color: getSDGColor(sdg.number),
@@ -849,6 +850,9 @@ export default function SDGsGrid({
                   : [];
 
               const selected = selectedSDG?.number === sdgNumber;
+              // Another goal is open: a lighter fill with dark text, as on
+              // the other treemaps (DIMMED_FILL_OPACITY there).
+              const dimmed = selectedSDG !== null && !selected;
               // A goal that opens details shows a centred cue, or, when it
               // is too small for its heading and a cue, a larger copy of
               // itself. Only a goal without details keeps a tooltip.
@@ -915,12 +919,13 @@ export default function SDGsGrid({
                   }
                 >
                   <div
-                    className={`absolute overflow-hidden text-white ${treemapTileLayoutTransitionClassName} ${activate ? treemapTileInteractionClassName : "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"} ${selected || goalHit ? "z-10" : ""} ${searchMiss ? "opacity-60" : ""}`}
+                    className={`absolute overflow-hidden ${dimmed ? "text-un-black" : "text-white"} ${treemapTileLayoutTransitionClassName} ${activate ? treemapTileInteractionClassName : "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"} ${selected || goalHit ? "z-10" : ""} ${searchMiss ? "opacity-60" : ""}`}
                     role={activate ? "button" : undefined}
                     tabIndex={sdgNumber <= 0 && !showSpending ? -1 : 0}
                     aria-hidden={
                       sdgNumber <= 0 && !showSpending ? true : undefined
                     }
+                    data-goal-tile=""
                     aria-current={selected ? "true" : undefined}
                     aria-label={headingTitle}
                     aria-describedby={activate ? descriptionId : undefined}
@@ -983,7 +988,7 @@ export default function SDGsGrid({
                       className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : "motion-safe:transition-[background-color] motion-reduce:transition-none"}`}
                       style={{
                         backgroundColor: color,
-                        opacity: searchMiss ? 0.35 : undefined,
+                        opacity: searchMiss ? 0.35 : dimmed ? 0.45 : undefined,
                         transitionDuration: `${SDG_TRANSITION_MS}ms,150ms`,
                       }}
                     />
@@ -1012,7 +1017,8 @@ export default function SDGsGrid({
                             aria-hidden="true"
                             className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : ""}`}
                             style={{
-                              backgroundColor: color,
+                              // The fill of the goal is enough when dimmed.
+                              backgroundColor: dimmed ? "transparent" : color,
                               opacity:
                                 query &&
                                 !searchMiss &&
@@ -1064,7 +1070,13 @@ export default function SDGsGrid({
                         aria-hidden="true"
                         className={`pointer-events-none absolute inset-0 -z-10 ${activate ? treemapTileFillInteractionClassName : ""}`}
                         style={{
-                          backgroundColor: showSpending ? color : "transparent",
+                          // Dimmed: the same color, but solid, so that the
+                          // organization tiles below stay hidden.
+                          backgroundColor: !showSpending
+                            ? "transparent"
+                            : dimmed
+                              ? `color-mix(in srgb, ${color} 45%, white)`
+                              : color,
                         }}
                       />
                       <div

@@ -484,6 +484,10 @@ export function ContributorsTreemap() {
         return [
           {
             id: `negative:${contributor.name}:${contributor.category}`,
+            selected:
+              !assessmentId &&
+              contributor.name === selectedContributor?.name &&
+              contributor.category === selectedContributor.category,
             label: getDisplayName(contributor.name),
             keywords: [
               contributor.name,
@@ -501,7 +505,7 @@ export function ContributorsTreemap() {
           },
         ];
       }),
-    [signedContributors, byFunding, open],
+    [signedContributors, byFunding, open, assessmentId, selectedContributor],
   );
 
   const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);

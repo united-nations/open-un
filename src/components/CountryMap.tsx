@@ -356,9 +356,17 @@ export function CountryMap({
     ? new Set(mapSearch.matches.map((point) => point.id))
     : null;
 
+  const handleClose = () => {
+    setSelectedCountry(null);
+    clearSidebarHash();
+  };
+
   const handleClick = (d: GeographicMapPoint | undefined) => {
     if (d && d.data) {
       if (d.data.level !== "country" || !/^[A-Z]{3}$/.test(d.data.iso3)) {
+        // One panel at a time; this one has no link of its own.
+        setSelectedCountry(null);
+        clearSidebarHash("replace");
         setSelectedGeography({
           iso3: d.data.iso3,
           name: d.data.name,
@@ -366,6 +374,7 @@ export function CountryMap({
         });
         return;
       }
+      setSelectedGeography(null);
       setSelectedCountry({
         iso3: d.data.iso3,
         name: d.data.name,
@@ -378,6 +387,9 @@ export function CountryMap({
 
   const handleTreemapClick = (country: CountryExpense) => {
     if (country.level !== "country" || !/^[A-Z]{3}$/.test(country.iso3)) {
+      // One panel at a time; this one has no link of its own.
+      setSelectedCountry(null);
+      clearSidebarHash("replace");
       setSelectedGeography({
         iso3: country.iso3,
         name: country.name,
@@ -385,6 +397,7 @@ export function CountryMap({
       });
       return;
     }
+    setSelectedGeography(null);
     setSelectedCountry({
       iso3: country.iso3,
       name: country.name,
@@ -394,10 +407,8 @@ export function CountryMap({
     replaceToSidebar("country", country.iso3);
   };
 
-  const handleClose = () => {
-    setSelectedCountry(null);
-    clearSidebarHash();
-  };
+  /** The location whose panel is open: only its mark keeps full color. */
+  const openLocation = selectedCountry?.iso3 ?? selectedGeography?.iso3;
 
   const reportingLevels = (
     <div
@@ -566,6 +577,7 @@ export function CountryMap({
                 const subregion = geographicSubregion(row);
                 return {
                   id: row.iso3,
+                  selected: row.iso3 === openLocation,
                   label: row.name,
                   description: GEOGRAPHIC_LEVELS.find(
                     (level) => level.key === row.level,
@@ -603,8 +615,12 @@ export function CountryMap({
                 subject="location"
                 ariaLabel={`Map of UN System geographic expenditure in ${selectedYear}`}
                 data={mapData}
-                highlightedDataPoints={mapSearch.highlighted}
-                dimmedOpacity={mapSearch.dimmedOpacity}
+                highlightedDataPoints={
+                  openLocation ? [openLocation] : mapSearch.highlighted
+                }
+                dimmedOpacity={
+                  openLocation ? undefined : mapSearch.dimmedOpacity
+                }
                 colors={GEOGRAPHIC_LEVELS.map((item) => item.color)}
                 colorDomain={GEOGRAPHIC_LEVELS.map((item) => item.key)}
                 radius={BUBBLE_REFERENCE_RADIUS}
@@ -619,10 +635,12 @@ export function CountryMap({
                     const selected =
                       selectedGeography?.level === "global" &&
                       selectedGeography.iso3 === global.iso3;
-                    // Dimmed like the map bubbles that the search leaves out.
-                    const dimmed =
-                      mapSearch.highlighted !== undefined &&
-                      !mapSearch.highlighted.includes(globalPoint.label);
+                    // Dimmed like the map bubbles that the selection or the
+                    // search leaves out.
+                    const dimmed = openLocation
+                      ? !selected
+                      : mapSearch.highlighted !== undefined &&
+                        !mapSearch.highlighted.includes(globalPoint.label);
                     return (
                       <Tooltip
                         interactive
@@ -667,6 +685,7 @@ export function CountryMap({
         ) : (
           <>
             <CountryTreemap
+              selectedId={openLocation ?? null}
               search={chartSearch}
               data={filteredData}
               onCountryClick={(country) =>

@@ -496,6 +496,7 @@ export function EntitiesTreemap({
         const color = byFunding ? KEY_ACTIVE_GROUP_COLOR : style.hexColor;
         return {
           id: `negative:${code}`,
+          selected: active && selectedEntity?.entity === code,
           label:
             entity.entity_long && entity.entity_long !== entity.entity
               ? `${entity.entity_long} (${entity.entity})`
@@ -510,7 +511,7 @@ export function EntitiesTreemap({
           onOpen: () => openEntity(entity),
         };
       });
-  }, [budgetData, entities, byFunding, openEntity]);
+  }, [budgetData, entities, byFunding, openEntity, active, selectedEntity]);
   const measureLabel = showRevenue ? "revenue" : "expenditure";
 
   if (loading) {

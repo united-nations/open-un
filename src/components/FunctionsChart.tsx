@@ -134,6 +134,7 @@ export function FunctionsChart() {
       .filter(([, amounts]) => (amounts[item.key] ?? 0) < 0)
       .map(([entity, amounts]) => ({
         id: `negative:${item.key}:${entity}`,
+        selected: entity === openEntity,
         label: entity,
         amount: amounts[item.key] ?? 0,
         value: formatBudget(amounts[item.key] ?? 0),

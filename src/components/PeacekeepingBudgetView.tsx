@@ -956,6 +956,7 @@ export function PeacekeepingBudgetView() {
                   )
                   .map((row) => ({
                     id: row.code,
+                    selected: row.code === selectedCode,
                     label: row.name,
                     description: row.account?.note ?? row.code,
                     amount: row.total,

@@ -40,7 +40,10 @@ import {
 } from "@/lib/regularBudgetContributors";
 import { RegularBudgetContributorSidebar } from "@/components/RegularBudgetContributorSidebar";
 import { regularBudgetCreditNote } from "@/lib/regularBudgetCredits";
-import { RegularBudgetOutstandingView } from "@/components/RegularBudgetOutstandingView";
+import {
+  OUTSTANDING_CHART,
+  RegularBudgetOutstandingView,
+} from "@/components/RegularBudgetOutstandingView";
 import {
   useDeepLink,
   replaceToSidebar,
@@ -60,6 +63,8 @@ function statusCount(
   return data.meta.not_paid_in_full_count;
 }
 
+const CONTRIBUTORS_CHART = "regular-budget-contributors-chart";
+
 export function RegularBudgetContributorsTreemap() {
   const chartSearch = useChartSearch("Member States");
   const listOptions = useListOptions(null, { filter: false });
@@ -74,6 +79,8 @@ export function RegularBudgetContributorsTreemap() {
     message: string;
   } | null>(null);
   const [selectedName, setSelectedName] = useState<string | null>(null);
+  /** The chart that the panel was opened from; it owns the panel. */
+  const [ownerChart, setOwnerChart] = useState(CONTRIBUTORS_CHART);
   const [pending, setPending] = useDeepLink({
     hashPrefix: "regular-budget-contributor",
     onNavigateAway: () => setSelectedName(null),
@@ -155,6 +162,7 @@ export function RegularBudgetContributorsTreemap() {
           data: contributor,
           onActivate: () => {
             setPending(null);
+            setOwnerChart(CONTRIBUTORS_CHART);
             setSelectedName(contributor.name);
             replaceToSidebar("regular-budget-contributor", contributor.name);
           },
@@ -172,7 +180,7 @@ export function RegularBudgetContributorsTreemap() {
       id="regular-budget-contributors"
       className="relative w-full scroll-mt-40"
     >
-      <div id="regular-budget-contributors-chart">
+      <div id={CONTRIBUTORS_CHART}>
         {SHOW_REGULAR_BUDGET_OUTSTANDING && (
           <SectionHeading anchor="regular-budget-contributors" className="mb-3">
             Assessed contributions
@@ -360,12 +368,9 @@ export function RegularBudgetContributorsTreemap() {
         )}
       </div>
       {activeName && (
-        <div
-          className="contents"
-          data-panel-owner="regular-budget-contributors-chart"
-        >
+        <div className="contents" data-panel-owner={ownerChart}>
           <RegularBudgetContributorSidebar
-            key={activeName}
+            key={`${ownerChart}:${activeName}`}
             name={activeName}
             years={years.years}
             onClose={() => {
@@ -390,6 +395,7 @@ export function RegularBudgetContributorsTreemap() {
         <RegularBudgetOutstandingView
           onSelect={(name) => {
             setPending(null);
+            setOwnerChart(OUTSTANDING_CHART);
             setSelectedName(name);
             replaceToSidebar("regular-budget-contributor", name);
           }}

@@ -173,6 +173,7 @@ export function TrustFundContributorsTreemap() {
     .filter(({ flow }) => flow.amount_usd < 0)
     .map(({ contributor, flow }) => ({
       id: `negative:${flow.group}:${contributor.name}`,
+      selected: contributor.name === openName,
       label: contributor.name,
       amount: flow.amount_usd,
       value: currency(flow.amount_usd),

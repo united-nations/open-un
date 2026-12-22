@@ -1,5 +1,6 @@
-// While a side panel is open, everything except its chart is dimmed. The
-// sticky bars keep a solid background, so the chart does not show through.
+// While a side panel is open, the whole page is dimmed except the selected
+// item of its chart. The sticky bars keep a solid background, so the chart
+// does not show through.
 // Arguments, if any, limit the run to the paths that contain one of them.
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -26,6 +27,11 @@ const PANELS = [
   ["/system/pooled-funds/#mptf-fund=2DT00", 1, "mptf-funds-chart"],
   ["/system/pooled-funds/#ocha-fund=cbpf-afghanistan", 1, "ocha-funds-chart"],
   ["/secretariat/#secretariat-entity=OCHA", 1],
+  ["/secretariat/programme-budget/#regular-budget=section-2", 2],
+  [
+    "/secretariat/trust-funds/#trust-fund=trust-fund-entity%3AOCHA%3Afund%3ADDN",
+    2,
+  ],
   ["/secretariat/peacekeeping-budget/#pko-mission=UNMISS", 2],
   [
     "/secretariat/peacekeeping-budget/contributors/#peacekeeping-contributor=France",
@@ -43,6 +49,8 @@ const PANELS = [
     process.argv.slice(2).some((part) => path.includes(part)),
 );
 assert.ok(PANELS.length, "No panel matches the arguments.");
+/** The chart draws no tile for these: a function, and a fund without data. */
+const WITHOUT_MARK = ["#function=", "#mptf-fund="];
 const DIM = 0.35;
 
 /** What the reader sees: the opacity and background of each part. */
@@ -65,6 +73,10 @@ const readState = (page) =>
     probe.style.background = "var(--background)";
     const solid = getComputedStyle(probe).backgroundColor;
     probe.remove();
+    // The tiles, the map drawing and the open row; the charts fade the tiles
+    // and bubbles that are not selected.
+    const MARKS =
+      '[data-treemap-tile], [data-goal-tile], [data-focus-map] svg, [data-map-overlay-point], [data-ranked-list-item][aria-current="true"], [data-list-row][aria-current="true"]';
     const source = document.querySelector("[data-panel-focus-source]");
     return {
       bars: bars.map((bar) => opacity(bar)),
@@ -74,6 +86,34 @@ const readState = (page) =>
       footer: opacity([...document.querySelectorAll("footer")].at(-1)),
       source: source && opacity(source),
       owner: source?.id,
+      // The open item: its tile or row, or the map, which fades the others.
+      open: [...(source?.querySelectorAll(MARKS) ?? [])].filter(
+        (mark) =>
+          (mark.matches('[aria-current="true"]') ||
+            mark.matches("[data-focus-map] svg:not(button *)")) &&
+          mark.getClientRects().length > 0,
+      ).length,
+      dimmedOpen: [
+        ...(source?.querySelectorAll('[aria-current="true"]') ?? []),
+      ].filter((mark) => mark.matches(MARKS) && opacity(mark) < 1).length,
+      // Tiles of other items with a full-colour fill.
+      brightTiles: [
+        ...(source?.querySelectorAll(
+          ":is([data-treemap-tile], [data-goal-tile]):not([aria-current]) > span:first-child",
+        ) ?? []),
+      ].filter((fill) => opacity(fill) > 0.5).length,
+      // Text in the chart, outside its marks, that is not dimmed.
+      bright: [...(source?.querySelectorAll("*") ?? [])]
+        .filter(
+          (element) =>
+            !element.closest(MARKS) &&
+            [...element.childNodes].some(
+              (node) => node.nodeType === 3 && node.data.trim(),
+            ) &&
+            element.getClientRects().length > 0 &&
+            opacity(element) > 0.36,
+        )
+        .map((element) => element.textContent.trim().slice(0, 40)),
       otherCharts: [...document.querySelectorAll('main [id$="-chart"]')]
         .filter((chart) => chart !== source && !source?.contains(chart))
         .map((chart) => opacity(chart)),
@@ -82,7 +122,11 @@ const readState = (page) =>
 
 const all = (values, expected) => values.every((value) => value === expected);
 const dimmed = (state) =>
-  state.source === 1 &&
+  // Without a mark for the open item, the whole chart is dimmed.
+  state.source === (state.open ? 1 : DIM) &&
+  state.dimmedOpen === 0 &&
+  state.brightTiles === 0 &&
+  state.bright.length === 0 &&
   all(state.bars, 1) &&
   all(state.solid, true) &&
   all([...state.links, ...state.otherCharts, state.title, state.footer], DIM);
@@ -118,7 +162,36 @@ try {
     await expectState(page, dimmed, path);
     const state = await readState(page);
     assert.equal(state.bars.length, 1 + tabRows, `rows of tabs: ${path}`);
+    assert.equal(
+      state.open > 0,
+      !WITHOUT_MARK.some((part) => path.includes(part)),
+      `open item in the chart: ${path}`,
+    );
     if (owner) assert.equal(state.owner, owner, `owner chart: ${path}`);
+
+    // The list keeps only the open row, when it shows that row.
+    const list = page
+      .locator("[data-panel-focus-source]")
+      .getByRole("radio", { name: "List", exact: true });
+    if (path.includes("donor=Germany") || path.includes("country=KEN")) {
+      await list.first().locator("..").click();
+      await page.waitForSelector(
+        '[data-ranked-list-item][aria-current="true"]',
+      );
+      await expectState(page, dimmed, `list view: ${path}`);
+    }
+
+    if (path.includes("regular-budget-contributor=")) {
+      // A panel belongs to the chart that it was opened from.
+      const chart = page.locator("#regular-budget-outstanding-chart");
+      await chart.locator("[data-treemap-tile]").first().click();
+      await expectState(
+        page,
+        (next) =>
+          dimmed(next) && next.owner === "regular-budget-outstanding-chart",
+        "opened from the outstanding balances",
+      );
+    }
 
     if (path.startsWith("/system/goals/")) {
       // An open header menu is readable: it is inside the header.

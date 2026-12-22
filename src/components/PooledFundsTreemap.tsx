@@ -114,6 +114,7 @@ export function PooledFundsTreemap({
           .filter((fund) => fund[metric] === null || fund[metric]! <= 0)
           .map((fund) => ({
             id: fund.id,
+            selected: fund.id === fundLink,
             label: fund.name,
             value: formatPooledAmount(fund[metric]),
             amount: fund[metric] ?? 0,

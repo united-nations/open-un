@@ -462,6 +462,7 @@ export function FieldMissionsMap({
             .filter((point) => !matchingCodes || matchingCodes.has(point.label))
             .map((point) => ({
               id: point.label,
+              selected: point.label === selectedMission,
               label: point.data.location.name,
               description: entityShortName(point.label),
               amount: point.data.amount,
@@ -477,7 +478,10 @@ export function FieldMissionsMap({
         />
       ) : (
         <MapInteraction subject="mission">
-          <div className="relative border border-gray-200 bg-white">
+          <div
+            className="relative border border-gray-200 bg-white"
+            data-focus-map=""
+          >
             <MapBoundaryDisclaimer />
             <div
               className="absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-sm border border-gray-200 bg-white/95 px-3 py-2 text-xs text-gray-700 shadow-sm max-sm:static max-sm:m-2 max-sm:w-fit max-sm:shadow-none"
@@ -513,8 +517,10 @@ export function FieldMissionsMap({
               isWorldMap
               showColorScale={false}
               showLabels={false}
-              highlightedDataPoints={search.highlighted}
-              dimmedOpacity={search.dimmedOpacity}
+              highlightedDataPoints={
+                selectedMission ? [selectedMission] : search.highlighted
+              }
+              dimmedOpacity={selectedMission ? undefined : search.dimmedOpacity}
               footNote=""
               ariaLabel={
                 kinds.includes("spm") && kinds.includes("pko")
