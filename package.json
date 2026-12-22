@@ -30,7 +30,7 @@
     "@radix-ui/react-switch": "^1.2.6",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@sentry/nextjs": "^11.28.0",
-    "@un-eosg/ui": "github:UN-EOSG-Analytics/ui#6257e6bc8a1ab02a12f3bf2ee6afbb283d97f085",
+    "@un-eosg/ui": "github:UN-EOSG-Analytics/ui#7e7e2f993e33d9404afa2c8dd72c7da2034ce45d",
     "@undp/data-viz": "^2.2.3",
     "@undp/design-system-react": "^1.5.5",
     "class-variance-authority": "^0.7.1",

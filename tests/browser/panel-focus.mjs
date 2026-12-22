@@ -179,6 +179,21 @@ try {
         '[data-ranked-list-item][aria-current="true"]',
       );
       await expectState(page, dimmed, `list view: ${path}`);
+      // Escape belongs to a text field, but not to a view switch.
+      const find = page
+        .locator("[data-panel-focus-source]")
+        .locator('input[type="search"], input[type="text"]')
+        .first();
+      await find.click();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(500);
+      await expectState(page, dimmed, `Escape in the find field: ${path}`);
+      await list.first().locator("..").click();
+      // While the switch's tooltip is on the page, Escape closes only that.
+      await page.waitForTimeout(300);
+      await page.waitForSelector('[role="tooltip"]', { state: "detached" });
+      await page.keyboard.press("Escape");
+      await expectState(page, restored, `Escape on the view switch: ${path}`);
     }
 
     if (path.includes("regular-budget-contributor=")) {
