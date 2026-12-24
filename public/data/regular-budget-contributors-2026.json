@@ -1,18 +1,18 @@
 {
   "meta": {
     "year": 2026,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-22",
     "due_date": "2026-02-08",
     "member_state_count": 193,
     "assessment_total": 3262963498,
     "assessment_amount_column": "Total contributions",
-    "paid_in_full_count": 152,
+    "paid_in_full_count": 153,
     "paid_on_time_count": 55,
-    "paid_late_count": 97,
-    "not_paid_in_full_count": 41,
+    "paid_late_count": 98,
+    "not_paid_in_full_count": 40,
     "amount_reconciliation": {
-      "checked_paid_states": 152,
-      "exact_matches": 152,
+      "checked_paid_states": 153,
+      "exact_matches": 153,
       "discrepancies": []
     },
     "sources": {
@@ -23,8 +23,8 @@
       "honour_roll": {
         "url": "https://www.un.org/en/ga/contributions/honourroll.shtml",
         "archive_url": "https://www.un.org/en/ga/contributions/previous_honourrolls.shtml",
-        "sha256": "bed827196bfa242e534d39ebf21ccd985964b4b80f938b15d6bbf54b2d2d420d",
-        "retrieved_at": "2026-12-10T19:54:15+00:00"
+        "sha256": "dae38b6aefdd8f2ccca89e61b6030620df2d6794ceaf71aea68be7addc6ae7c7",
+        "retrieved_at": "2026-12-24T11:43:37+00:00"
       },
       "scale": {
         "url": "https://www.un.org/en/ga/contributions/scale.shtml",
@@ -1499,8 +1499,8 @@
       "name": "Eritrea",
       "assessment_rate": 0.001,
       "assessment_amount": 31790,
-      "payment_status": "not_paid_in_full",
-      "payment_date": null,
+      "payment_status": "paid_late",
+      "payment_date": "2026-12-22",
       "pdfPage": 9
     },
     {
