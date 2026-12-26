@@ -114,7 +114,7 @@ The portal uses nominal source USD; CPI adjustment is disabled. See
 
 **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Recharts, [UNDP Data Visualization Library](https://github.com/UNDP-Data/undp-visualization-library) (for map component)
 
-**Data Processing:** Python 3.13+, pandas, requests
+**Data Processing:** Python 3.14+, pandas, requests
 
 ## Project Structure
 

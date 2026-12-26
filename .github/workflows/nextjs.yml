@@ -56,7 +56,7 @@ jobs:
       SYNC_HONOUR_ROLL: ${{ github.event_name == 'schedule' || inputs.sync_honour_roll }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           # Queued schedules must use the latest baseline, not an older event SHA.
           ref: ${{ github.ref }}
@@ -70,33 +70,32 @@ jobs:
         run: echo "HONOUR_ROLL_DIAGNOSTICS=$RUNNER_TEMP/honour-roll" >> "$GITHUB_ENV"
       - name: Setup uv
         if: env.SYNC_HONOUR_ROLL == 'true'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: "3.13"
-          version: "0.12.3"
-          enable-cache: true
+          version: latest-known
+          require-checksums: true
       - name: Test honour-roll validation and failure safety
         if: env.SYNC_HONOUR_ROLL == 'true'
         run: |
-          uv run --frozen python -m unittest discover -s python/tests -p 'test_honour_roll*.py'
+          uv run --locked python -m unittest discover -s python/tests -p 'test_honour_roll*.py'
           node --test scripts/tests/honour-roll-alert.test.mjs
       - name: Fetch and validate honour roll
         if: env.SYNC_HONOUR_ROLL == 'true'
         timeout-minutes: 8
-        run: uv run --frozen python python/sync_honour_roll.py --diagnostics-dir "$HONOUR_ROLL_DIAGNOSTICS"
+        run: uv run --locked python python/sync_honour_roll.py --diagnostics-dir "$HONOUR_ROLL_DIAGNOSTICS"
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@v6.1.1
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
           cache: pnpm
       - name: Setup Pages
         if: ${{ !inputs.dry_run }}
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v5.0.0
       - name: Restore cache
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: |
             .next/cache
@@ -136,7 +135,7 @@ jobs:
           PYCODE
       - name: Upload artifact
         if: ${{ !inputs.dry_run }}
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v3.0.1
         with:
           name: github-pages-${{ github.run_attempt }}
           path: ./out
@@ -185,7 +184,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4.0.5
         with:
           artifact_name: ${{ needs.build.outputs.artifact_name }}
 
@@ -199,9 +198,9 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Open failure issue or close it after recovery
-        uses: actions/github-script@v8
+        uses: actions/github-script@v8.0.0
         env:
           HONOUR_ROLL_BUILD_RESULT: ${{ needs.build.result }}
           HONOUR_ROLL_DEPLOY_RESULT: ${{ needs.deploy.result }}

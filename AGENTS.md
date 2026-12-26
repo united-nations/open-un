@@ -20,7 +20,7 @@ npm run format       # prettier --write on src/
 uv run python/NN-<script>.py   # Run a data pipeline step
 ```
 
-Package manager is **pnpm** (`pnpm-lock.yaml`, used in CI), though `npm run` works locally. Python uses **uv** (`uv.lock`, Python 3.13+). Python regression tests run with `uv run python -m unittest discover -s python/tests`; source-citation tests run with `uv run python python/test_budget_source_citations.py`.
+Package manager is **pnpm** (`pnpm-lock.yaml`, used in CI), though `npm run` works locally. Python uses **uv** (`uv.lock`, Python 3.14+). Python regression tests run with `uv run python -m unittest discover -s python/tests`; source-citation tests run with `uv run python python/test_budget_source_citations.py`.
 
 ## Architecture
 
