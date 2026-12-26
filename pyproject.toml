@@ -3,7 +3,7 @@ name = "un-website-boilerplate"
 version = "0.1.0"
 description = "UN Website Boilerplate"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = [
     "bs4>=0.0.2",
     "country-converter>=1.3.2",
