@@ -72,16 +72,17 @@ jobs:
         if: env.SYNC_HONOUR_ROLL == 'true'
         uses: astral-sh/setup-uv@v10.4.2
         with:
-          enable-cache: true
+          version: latest-known
+          require-checksums: true
       - name: Test honour-roll validation and failure safety
         if: env.SYNC_HONOUR_ROLL == 'true'
         run: |
-          uv run --frozen python -m unittest discover -s python/tests -p 'test_honour_roll*.py'
+          uv run --locked python -m unittest discover -s python/tests -p 'test_honour_roll*.py'
           node --test scripts/tests/honour-roll-alert.test.mjs
       - name: Fetch and validate honour roll
         if: env.SYNC_HONOUR_ROLL == 'true'
         timeout-minutes: 8
-        run: uv run --frozen python python/sync_honour_roll.py --diagnostics-dir "$HONOUR_ROLL_DIAGNOSTICS"
+        run: uv run --locked python python/sync_honour_roll.py --diagnostics-dir "$HONOUR_ROLL_DIAGNOSTICS"
       - name: Setup pnpm
         uses: pnpm/action-setup@v6.1.1
       - name: Setup Node

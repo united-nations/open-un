@@ -48,8 +48,9 @@ jobs:
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.2
         with:
-          enable-cache: true
+          version: latest-known
+          require-checksums: true
       - name: Test source parsing, preservation on failure, and Git publication
-        run: uv run --frozen python -m unittest discover -s python/tests -p 'test_honour_roll*.py' -v
+        run: uv run --locked python -m unittest discover -s python/tests -p 'test_honour_roll*.py' -v
       - name: Test incident notifications and recovery
         run: node --test scripts/tests/honour-roll-alert.test.mjs
