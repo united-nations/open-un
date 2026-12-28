@@ -1,0 +1,105 @@
+{
+  "note": "Reviewed list. An organization is added only after its amounts pass the checks in docs/methodology/iati.md. transactionTypes: IATI codes 3 (disbursement) and 4 (expenditure). countryTolerance: accepted sum of absolute country differences from CEB, as a share of the CEB country total.",
+  "publishers": {
+    "wfp": {
+      "organization": "WFP",
+      "ref": "XM-DAC-41140",
+      "transactionTypes": ["4"],
+      "unit": "a part of a country strategic plan",
+      "countryTolerance": 0.05
+    },
+    "unhcr": {
+      "organization": "UNHCR",
+      "ref": "XM-DAC-41121",
+      "transactionTypes": ["3", "4"],
+      "unit": "the operation in one country in one year",
+      "countryTolerance": 0.05
+    },
+    "unicef": {
+      "organization": "UNICEF",
+      "ref": "XM-DAC-41122",
+      "transactionTypes": ["4"],
+      "unit": "a planned output of a country programme",
+      "countryTolerance": 0.1
+    },
+    "undp": {
+      "organization": "UNDP",
+      "ref": "XM-DAC-41114",
+      "transactionTypes": ["4"],
+      "hierarchy": "2",
+      "unit": "a project output",
+      "countryTolerance": 0.2
+    },
+    "who": {
+      "organization": "WHO",
+      "ref": "XM-DAC-928",
+      "transactionTypes": ["3", "4"],
+      "unit": "a planned output of the programme budget in one country",
+      "countryTolerance": 0.2
+    },
+    "fao": {
+      "organization": "FAO",
+      "ref": "XM-DAC-41301",
+      "transactionTypes": ["4"],
+      "unit": "a project",
+      "countryTolerance": 0.25
+    }
+  },
+  "reviewedLargePostings": {
+    "XM-DAC-41114-OUTPUT-00126602": "USD 14,989 million posted in September 2024 and reversed in October 2024; the year nets to the project's real expenditure.",
+    "XM-DAC-41114-OUTPUT-01000686": "USD 2,238 million posted in September 2024 and reversed in October 2024."
+  },
+  "reviewedNotPersonal": {
+    "BD Cooperation with Dr. Plant": "Dr. Plant is a company.",
+    "UNDP DR PLANT Biodiversity Conservation and Sustainable Utilization Project ?": "Dr. Plant is a company.",
+    "CHILD FRIENDLY AND SR SOCIAL PROTECTION": "SR is an abbreviation."
+  },
+  "reviewedCountryExceptions": {
+    "WHO": {
+      "2024": {
+        "countries": ["HUN", "IND", "IRN"],
+        "reason": "The CEB 2024 country amounts for these three countries break with 2022, 2023 and 2025 (India falls from about USD 70 million to 0.4, Hungary rises from about 1 to 77), while the IATI amounts for India and Hungary are in line with those years; for Iran, IATI nets to a small negative amount. Left out of the comparison only."
+      }
+    }
+  },
+  "headquarters": {
+    "XM-DAC-41140-PSA": "WFP programme support and administration, published under Italy, the host country of WFP headquarters.",
+    "XM-DAC-41140-TF": "WFP trust funds, published under Italy."
+  },
+  "reviewedGaps": {
+    "note": "Countries where the IATI files hold less than a quarter of the organization's CEB amount. named: the files leave the country out, and the page says so. notNamed: the amount is published under a regional office or without a country, or the office does not run programmes.",
+    "named": [
+      "UNICEF MOZ 2024",
+      "UNICEF MOZ 2025",
+      "UNHCR CIV 2025",
+      "WHO HTI 2024"
+    ],
+    "notNamed": [
+      "UNHCR CHL 2024",
+      "UNHCR CZE 2024",
+      "UNHCR DOM 2024",
+      "UNHCR SVK 2024",
+      "UNDP TUV 2025",
+      "UNICEF AUS 2024",
+      "UNICEF AUS 2025",
+      "UNICEF CHE 2024",
+      "UNICEF CHE 2025",
+      "UNICEF DNK 2024",
+      "UNICEF DNK 2025",
+      "UNICEF ESP 2024",
+      "UNICEF ESP 2025",
+      "UNICEF FRA 2024",
+      "UNICEF FRA 2025",
+      "UNICEF GBR 2024",
+      "UNICEF GBR 2025",
+      "UNICEF ITA 2024",
+      "UNICEF ITA 2025",
+      "UNICEF JPN 2024",
+      "UNICEF JPN 2025",
+      "UNICEF KOR 2024",
+      "UNICEF KOR 2025"
+    ]
+  },
+  "reviewedEmptyDatasets": [],
+  "reviewedRemovedDatasets": []
+}

@@ -9,6 +9,8 @@ Each guide identifies the source, the reporting period, the coverage and the ste
 | [UNINFO](uninfo.md) | Cooperation Framework resources, country activities and results |
 | [Multi-Partner Trust Fund Office Gateway](mptf.md) | Deposits, transfers, expenditure and source coverage |
 | [OCHA Pooled Funds Data Hub](ocha.md) | Contributions and allocations for CERF and country-based funds |
+| [IATI activities](iati.md) | Projects and programme activities of six organizations |
+| [Earmarked official development assistance](oda.md) | Donor governments’ earmarked funding through the UN, by country and sector |
 | [Secretariat annual report](secretariat-overview.md) | Financial compilation by entity, priority and mission |
 | [Programme budget](programme-budget.md) | Budget stages, assessment circulars, honour rolls and financial situation reports |
 | [Peacekeeping budget](peacekeeping.md) | Mission budgets, performance reports, fiscal years and assessments |

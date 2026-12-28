@@ -45,6 +45,10 @@ export const PAGES = {
     path: "/system/pooled-funds",
     faq: [],
   },
+  "system-activities": {
+    path: "/system/activities",
+    faq: [],
+  },
   "secretariat-overview": {
     path: "/secretariat",
     faq: ["secretariat-three-totals"],

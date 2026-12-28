@@ -66,6 +66,7 @@ test("every data page with a footer has a download page or is out of scope", asy
   const outOfScope = new Set([
     "/",
     "/system/pooled-funds",
+    "/system/activities",
     "/secretariat/peacekeeping-budget/peace-operations",
   ]);
   for (const { path: route } of Object.values(PAGES))

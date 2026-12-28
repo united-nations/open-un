@@ -64,6 +64,10 @@ const PAGE_YEARS: Record<string, PageYears> = {
     manifest.pooledFunds.years,
     manifest.ochaFunds.years,
   ),
+  "/system/activities": calendar(
+    // Absent where the activities flag is off: dropped at build.
+    (manifest as Partial<typeof manifest>).iatiActivities?.years ?? [],
+  ),
   "/secretariat": calendar(manifest.secretariatOverview.years),
   "/secretariat/programme-budget": budget("calendar", {
     expenditure: manifest.budgetPpb.years,

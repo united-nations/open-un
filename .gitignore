@@ -283,3 +283,7 @@ public/data/system-flow-spending/
 
 # Data downloads, made by scripts/build-downloads.mjs
 /public/downloads/data/
+
+# IATI source files are large; hashes are in data/iati/source-manifest.json.
+/data/iati/raw/
+/data/iati/raw.new/

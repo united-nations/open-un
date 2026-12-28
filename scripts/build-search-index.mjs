@@ -87,6 +87,12 @@ const PAGE_ALIASES = {
     "CBPF",
     "CERF",
   ],
+  "/system/activities": [
+    "activities",
+    "projects",
+    "IATI",
+    "International Aid Transparency Initiative",
+  ],
   "/secretariat/programme-budget": ["regular budget", "PPB"],
   "/secretariat/programme-budget/contributors": [
     "regular budget assessments",

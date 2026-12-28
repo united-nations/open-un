@@ -35,6 +35,14 @@ export const PAGE_SOURCES = {
     label:
       "CEB Financial Statistics on assessments voted and assessments received",
   },
+  iati: {
+    href: "https://iatistandard.org/",
+    label: "International Aid Transparency Initiative (IATI)",
+  },
+  oecdMultilateral: {
+    href: "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalCloud&df[id]=DSD_MULTI%40DF_MULTI&df[ag]=OECD.DCD.FSD",
+    label: "OECD data on the use of the multilateral system",
+  },
   uninfo: { href: "https://uninfo.org/", label: "UNINFO" },
   annualReport: {
     href: "https://www.un.org/en/annualreport",

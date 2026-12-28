@@ -160,6 +160,8 @@ function resolvers() {
     ochaFund: (v, y) =>
       Object.hasOwn(ochaFunds, v) &&
       Object.hasOwn(file("ocha-funds", y).funds, v),
+    activity: (v, y) =>
+      file("iati-activities", y).activities.some(([id]) => id === v),
     secretariatEntity: (v, y) =>
       file("secretariat-overview", y).entities.some((e) => e.code === v),
     budget: (v, y) =>

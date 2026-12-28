@@ -1,6 +1,7 @@
 import {
   isRouteEnabled,
   SECRETARIAT_NAV,
+  SYSTEM_ACTIVITIES_PATH,
   SYSTEM_ASSESSMENTS_PATH,
   SYSTEM_CONTRIBUTORS_PATH,
   SYSTEM_CONTRIBUTOR_NAV,
@@ -54,6 +55,13 @@ const relatedPages: Record<string, readonly RelatedGroup[]> = {
   [pooledFunds]: [
     { heading: "The wider UN System", links: [organizations, contributors] },
     { heading: "UN Secretariat trust funds", links: [extrabudgetary] },
+  ],
+  [SYSTEM_ACTIVITIES_PATH]: [
+    {
+      heading: "Expenditure of all organizations",
+      links: ["/system/locations", organizations],
+    },
+    { heading: "Joint funding", links: [pooledFunds] },
   ],
   [overview]: [
     {

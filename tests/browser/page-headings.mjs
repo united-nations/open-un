@@ -11,6 +11,7 @@ const routes = [
   "/system/locations/",
   "/system/functions/",
   "/system/goals/",
+  ...(profile.activities ? ["/system/activities/"] : []),
   ...(profile.pooledFunds ? ["/system/pooled-funds/"] : []),
   "/secretariat/",
   ...(profile.programmeBudget

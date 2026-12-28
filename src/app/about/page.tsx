@@ -8,7 +8,9 @@ import { PageSourceLink } from "@/components/PageSources";
 import { CebNotes } from "@/components/CebNotes";
 import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
 import {
+  SHOW_ACTIVITIES,
   SHOW_ADDITIONAL_TRUST_FUNDS,
+  SHOW_ODA,
   SHOW_PEACE_OPERATIONS,
   SHOW_POOLED_FUNDS,
   SHOW_REGULAR_BUDGET_OUTSTANDING,
@@ -17,6 +19,7 @@ import {
 } from "@/lib/featureFlags";
 import cebMethodology from "../../../data/ceb-methodology.json";
 import cebSource from "../../../public/data/ceb-source.json";
+import { IATI_RETRIEVED, ODA_RETRIEVED } from "@/lib/iatiSource";
 import { UNINFO_RETRIEVED } from "@/lib/uninfoSource";
 function longDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
@@ -92,6 +95,23 @@ export default function AboutPage() {
                 overlap.
               </p>
             </>
+          )}
+          {SHOW_ACTIVITIES && (
+            <p id="iati-methodology" className="scroll-mt-20">
+              Organizations publish their activities through the{" "}
+              <PageSourceLink source="iati" />. The site shows six organizations
+              whose files give expenditure by country for 2024 and 2025. The
+              data was retrieved on {IATI_RETRIEVED.label}.
+            </p>
+          )}
+          {SHOW_ODA && (
+            <p id="oda-methodology" className="scroll-mt-20">
+              Donor governments report official development assistance (ODA) to
+              the OECD. The contributor panels show the part that they earmark
+              through UN organizations, by country and sector, from the{" "}
+              <PageSourceLink source="oecdMultilateral" />. The data was
+              retrieved on {ODA_RETRIEVED.label}.
+            </p>
           )}
         </section>
         <section

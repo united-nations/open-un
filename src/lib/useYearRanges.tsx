@@ -16,6 +16,9 @@ interface YearRanges {
   pooledFunds: YearRange;
   /** Absent where the staff flag is off: next.config.ts drops it at build. */
   personnel?: YearRange;
+  /** Absent where the activities or oda flag is off: dropped at build. */
+  iatiActivities?: YearRange;
+  odaEarmarked?: YearRange;
   donors: YearRange;
   cebAssessments: YearRange;
   cebAssessmentOutstanding: YearRange;

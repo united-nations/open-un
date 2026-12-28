@@ -89,7 +89,13 @@ interface EntitySidebarProps {
   onClose: () => void;
 }
 
-import { SHOW_ENTITY_IMPACTS, SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
+import {
+  SHOW_ACTIVITIES,
+  SHOW_ENTITY_IMPACTS,
+  SHOW_POOLED_FUNDS,
+} from "@/lib/featureFlags";
+import { IATI_ORGANIZATIONS } from "@/lib/iatiActivities";
+import { ActivitiesLink } from "@/components/ActivitiesLink";
 import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSection";
 import { Src, SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -901,6 +907,13 @@ export function EntitySidebar({
           {SHOW_POOLED_FUNDS && (
             <PooledFundsProfileSection
               kind="organization"
+              name={entity.entity}
+              year={selectedYear}
+            />
+          )}
+          {SHOW_ACTIVITIES && IATI_ORGANIZATIONS.includes(entity.entity) && (
+            <ActivitiesLink
+              filter={{ organization: entity.entity }}
               name={entity.entity}
               year={selectedYear}
             />

@@ -1,0 +1,142 @@
+{
+ "retrievedAt": "2026-12-28T04:11:53+00:00",
+ "countryChecks": [
+  {
+   "year": 2024,
+   "organization": "WFP",
+   "countryDifference": 0.008,
+   "otherCountries": 0.0,
+   "iatiCountries": 8412365721,
+   "cebCountries": 8481831030,
+   "leftOut": []
+  },
+  {
+   "year": 2024,
+   "organization": "UNHCR",
+   "countryDifference": 0.044,
+   "otherCountries": 0.0,
+   "iatiCountries": 4058060831,
+   "cebCountries": 4112407194,
+   "leftOut": []
+  },
+  {
+   "year": 2024,
+   "organization": "UNICEF",
+   "countryDifference": 0.069,
+   "otherCountries": 0.0,
+   "iatiCountries": 7120821944,
+   "cebCountries": 7627983551,
+   "leftOut": []
+  },
+  {
+   "year": 2024,
+   "organization": "UNDP",
+   "countryDifference": 0.132,
+   "otherCountries": 0.001,
+   "iatiCountries": 4095834165,
+   "cebCountries": 4632060067,
+   "leftOut": []
+  },
+  {
+   "year": 2024,
+   "organization": "WHO",
+   "countryDifference": 0.081,
+   "otherCountries": 0.0,
+   "iatiCountries": 1695936494,
+   "cebCountries": 1714621031,
+   "leftOut": [
+    "HUN",
+    "IND",
+    "IRN"
+   ]
+  },
+  {
+   "year": 2024,
+   "organization": "FAO",
+   "countryDifference": 0.166,
+   "otherCountries": 0.008,
+   "iatiCountries": 1230123880,
+   "cebCountries": 1240173621,
+   "leftOut": []
+  },
+  {
+   "year": 2025,
+   "organization": "WFP",
+   "countryDifference": 0.008,
+   "otherCountries": 0.0,
+   "iatiCountries": 7834364844,
+   "cebCountries": 7894488085,
+   "leftOut": []
+  },
+  {
+   "year": 2025,
+   "organization": "UNHCR",
+   "countryDifference": 0.031,
+   "otherCountries": 0.0,
+   "iatiCountries": 3005486407,
+   "cebCountries": 3023572569,
+   "leftOut": []
+  },
+  {
+   "year": 2025,
+   "organization": "UNICEF",
+   "countryDifference": 0.079,
+   "otherCountries": 0.0,
+   "iatiCountries": 6956245685,
+   "cebCountries": 7550228965,
+   "leftOut": []
+  },
+  {
+   "year": 2025,
+   "organization": "UNDP",
+   "countryDifference": 0.113,
+   "otherCountries": 0.0,
+   "iatiCountries": 4443059202,
+   "cebCountries": 4902036032,
+   "leftOut": []
+  },
+  {
+   "year": 2025,
+   "organization": "WHO",
+   "countryDifference": 0.163,
+   "otherCountries": 0.045,
+   "iatiCountries": 1958871415,
+   "cebCountries": 1692431038,
+   "leftOut": []
+  },
+  {
+   "year": 2025,
+   "organization": "FAO",
+   "countryDifference": 0.188,
+   "otherCountries": 0.018,
+   "iatiCountries": 1016181756,
+   "cebCountries": 1160307036,
+   "leftOut": []
+  }
+ ],
+ "gaps": {
+  "2024": {
+   "MOZ": [
+    "UNICEF"
+   ],
+   "HTI": [
+    "WHO"
+   ]
+  },
+  "2025": {
+   "CIV": [
+    "UNHCR"
+   ],
+   "MOZ": [
+    "UNICEF"
+   ]
+  }
+ },
+ "withheldForPersonalData": {
+  "FAO": 18
+ },
+ "activities": {
+  "2024": 21086,
+  "2025": 20641
+ }
+}

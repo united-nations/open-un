@@ -70,6 +70,11 @@ export const DRAWERS = {
     hash: "ocha-fund",
     label: "Humanitarian pooled fund (OCHA)",
   },
+  activity: {
+    route: "/system/activities",
+    hash: "activity",
+    label: "Activity",
+  },
   secretariatEntity: {
     route: "/secretariat",
     hash: "secretariat-entity",
