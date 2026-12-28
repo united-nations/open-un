@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Button } from "@un-eosg/ui/components/button";
 import { X } from "lucide-react";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
@@ -26,6 +26,7 @@ import {
 import {
   useActivitiesYear,
   useActivityFilters,
+  useRouterFilterChanges,
 } from "@/hooks/useIatiActivities";
 import { rowLink, usePanelLink } from "@/hooks/usePanelLink";
 import { DRAWERS } from "@/lib/deepLinks";
@@ -76,6 +77,9 @@ export function ActivitiesView({
   return (
     // The wrapper is there before the data: an open panel looks for it.
     <div id="activities" className="scroll-mt-24">
+      <Suspense fallback={null}>
+        <FollowRouter />
+      </Suspense>
       {!available ? (
         <YearNotice year={year} years={years} what="Activity data" />
       ) : data ? (
@@ -167,6 +171,12 @@ function Activities({
 }
 
 /** Typing shows at once and reaches the URL, and with it the list, after a pause. */
+/** In its own boundary: the static export cannot render the URL query. */
+function FollowRouter() {
+  useRouterFilterChanges();
+  return null;
+}
+
 function useSearchDraft(value: string, commit: (value: string) => void) {
   const [draft, setDraft] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);

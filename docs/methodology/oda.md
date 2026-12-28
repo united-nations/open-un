@@ -1,6 +1,6 @@
 # Earmarked official development assistance
 
-The contributor panel shows the official development assistance (ODA) that a donor government earmarks through UN organizations, by country and by sector. No other source on the site links a contributor to a country. The `oda` flag enables the section and its data files (extended profile only).
+The contributor panel shows the official development assistance (ODA) that a donor government earmarks through UN organizations, by country and by sector. It is the only source on the site that shows a government's bilateral earmarked assistance by country and sector (OCHA data names the contributors of each country-based pooled fund). The `oda` flag enables the section and its data files (extended profile only).
 
 The source is the OECD dataset [Providers' total use of the multilateral system](https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/), read through the public OECD API without a key.
 

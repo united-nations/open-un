@@ -171,7 +171,7 @@ function ActivityContent({
           </div>
         ))}
       </dl>
-      {activity.sectors.length > 0 && (
+      {activity.sectors && (
         <section className="space-y-2">
           <FinancialPanelHeading>Sectors</FinancialPanelHeading>
           {activity.sectors.map(([name, share]) => (

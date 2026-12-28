@@ -296,6 +296,6 @@ export const ACTIVITIES_PAGE_FOOTER: PageFooter = {
     "Each organization decides what one activity is, so activities cannot be compared between organizations.",
     "Amounts are expenditure in nominal US dollars, as the organizations publish it. Later releases can change them.",
     "An activity can have several sectors. The list names the one with the largest share.",
-    "These amounts are already part of the expenditure on other pages. Do not add them.",
+    "These amounts overlap with the expenditure on other pages. Do not add them.",
   ],
 };

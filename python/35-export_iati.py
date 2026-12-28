@@ -15,6 +15,7 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import datetime, timezone
 import gzip
 import hashlib
+import html
 import io
 import json
 from pathlib import Path
@@ -184,7 +185,10 @@ SUPPORT = re.compile(
     re.I,
 )
 # A post or a named person in a title. The activity is counted, never shown.
-PERSONAL = re.compile(r"(?i:\bsecond(?:ment|ed|ee)\b)|\b(?:Mr|Mrs|Ms|Mme|Dr|Prof)\.? [A-Z]|\b[PD]-?[1-5]\b.*\bOfficer\b|\bOfficer\b.*\b[PD]-?[1-5]\b")
+PERSONAL = re.compile(
+    r"(?i:\bsecond(?:ment|ed|ee)\b|\bstaff member\b|\bjunior professional officer\b)|\bJPO\s*[-–:]|"
+    r"\b(?:Mr|Mrs|Ms|Mme|Dr|Prof|Sr|Sra|MR|MRS|MS|MME|DR|PROF|SR|SRA)\b\.?\s*(?!Congo|CONGO)[A-Z]|\b[PD]-?[1-5]\b.*\bOfficer\b|\bOfficer\b.*\b[PD]-?[1-5]\b"
+)
 
 
 def repaired(text: str) -> str:
@@ -250,20 +254,27 @@ INSTITUTION = re.compile(
     r"\b(?:fund|foundation|ministry|government|agency|bank|union|commission|committee|council|office|department|"
     r"organi[sz]ation|association|programme|program|institute|university|trust|company|corporation|centre|center|"
     r"group|limited|ltd|inc|gmbh|partnership|alliance|facility|cooperation|donors?|resources|society|secretariat|"
-    r"international|global|national|united|nations|republic|kingdom|unicef|undp|unhcr|who|wfp|fao|un|usa|uk|gef|gavi|for)\b",
+    r"international|global|national|united|nations|republic|kingdom|unicef|undp|unhcr|who|wfp|fao|un|usa|uk|gef|gavi|mptfo?|"
+    r"go[vb]\w*|min\w*|dep\w*|inst\w*|univ\w*|fed\w*|sec\w*|serv\w*|agen\w*|assoc\w*|asoc\w*|admin\w*|autor\w*|authority|"
+    r"banco|banque|bbva|empres\w*|fund[aão]\w*|fond\w*|consejo|conselho|consorcio|camara|cámara|alcald[ií]a|alc|municip\w*|"
+    r"prefeitura|tribunal|superintend\w*|corp\w*|coop\w*|compan\w*|gesellschaft|school|college|academy|embassy|"
+    r"presidencia|defensor[ií]a|colegio|centro|bureau|directorate|direction|dirección|state|province|city|project|"
+    r"community|market|initiative|coalition|network|platform|window|country|mdtfo?|abc|holding|srl|sas|spa|gmbh|"
+    r"energy|electric\w*|biotech\w*|technolog\w*|humanitarian|development|desarrollo|health|education)\b|"
+    r"\bS\.? ?A\.?(?: ?[A-Z]\.)*(?:$|\W)|\bMDTFO|_",
     re.I,
 )
 _COUNTRIES_FOLDED = {name.lower() for name in UN_COUNTRY_NAMES_BY_ISO3.values()}
-# Names of two or three words that a reviewer found to be institutions. A name
-# that is not here and could be a person is shown as "Other donors", so a new
-# name can never publish a private person by itself.
+# Names that a reviewer found to be institutions. A name of several words that
+# is not here and has no institution word is shown as "Other donors". A person's
+# name inside such a name ("Jane Example Trust") is still shown.
 REVIEWED_INSTITUTIONS = set(json.loads((DATA / "reviewed-institutions.json").read_text()))
 
 
 def could_be_person(name: str) -> bool:
     words = re.findall(r"[^\W\d_]+", name)
     return (
-        2 <= len(words) <= 3
+        len(words) >= 2
         and not INSTITUTION.search(name)
         and name.lower() not in _COUNTRIES_FOLDED
         and name not in REVIEWED_INSTITUTIONS
@@ -284,7 +295,8 @@ def readable_funders(names: list[str], publisher: str) -> list[str]:
     """Institutions only: a name that could be a person becomes "Other donors"."""
     result: list[str] = []
     for name in names:
-        name = name.replace("&amp;", "&").strip()
+        # Some publishers escape names twice.
+        name = repaired(html.unescape(html.unescape(name))).strip()
         if name.lower() in OWN_NAMES[publisher]:
             label = "The organization itself"
         else:
@@ -390,7 +402,9 @@ def fetch() -> None:
         if (now - datetime.fromisoformat(row["downloadedByIati"])).days > 30:
             print(f"Warning: {row['dataset']} is a copy from {row['downloadedByIati'][:10]}")
     names = {row["code"]: row["name"] for row in json.loads(download(SECTOR_URL))["data"]}
-    check_countries(load(staging))
+    staged = load(staging)
+    check_sectors(staged, names)
+    check_countries(staged)
     if RAW.exists():
         shutil.rmtree(RAW)
     staging.rename(RAW)
@@ -411,6 +425,14 @@ def load(folder: Path) -> list[dict]:
         # Headquarters money that the publisher books under its host country.
         activity["country"] = None if activity["id"] in CONFIG["headquarters"] else country_iso3(activity["country"])
     return activities
+
+
+def check_sectors(activities: list[dict], names: dict[str, str]) -> None:
+    """Every purpose code has a published name and a reader-facing group."""
+    for code in {code for activity in activities for code in activity["sectors"]}:
+        sector_group(code)
+        if code not in names:
+            raise ValueError(f"DAC sector code without a name: {code}")
 
 
 def check_countries(activities: list[dict]) -> tuple[list[dict], dict[int, dict[str, list[str]]]]:
@@ -477,6 +499,8 @@ def export(activities: list[dict], retrieved_at: str, gaps: dict[int, dict[str, 
             groups[sector_group(code)] += share
         # Shares of the sector groups in percent, largest first; whole for one group.
         total = sum(groups.values())
+        # A few publishers' shares add up to more or less than 100.
+        sectors = [[sector_names[code], round(100 * share / total, 1)] for code, share in sorted(activity["sectors"].items(), key=lambda i: -i[1])[:6]]
         split = [[key, round(100 * share / total, 1)] for key, share in groups.most_common()] or [["other", 100]]
         end = activity["dates"].get("4") or activity["dates"].get("3") or ""
         support = int(bool(SUPPORT.search(title) or SUPPORT.search(activity["title"])))
@@ -491,7 +515,7 @@ def export(activities: list[dict], retrieved_at: str, gaps: dict[int, dict[str, 
             "start": activity["dates"].get("2") or activity["dates"].get("1") or None,
             "end": end or None,
             "description": readable_description(activity["description"], publisher),
-            "sectors": [[sector_names[code], round(share, 1)] for code, share in sorted(activity["sectors"].items(), key=lambda i: -i[1])[:6]],
+            "sectors": sectors,
             "sdgs": activity["sdgs"],
             "funders": funders[:FUNDER_LIMIT],
             "moreFunders": max(0, len(funders) - FUNDER_LIMIT) or None,
@@ -538,6 +562,7 @@ def main() -> None:
     if len(manifest["files"]) != len(list(RAW.glob("*/*.xml.gz"))):
         raise ValueError(f"{RAW} has files that source-manifest.json does not list")
     activities = load(RAW)
+    check_sectors(activities, json.loads((DATA / "sector-names.json").read_text()))
     checks, gaps = check_countries(activities)
     validation = {"retrievedAt": manifest["retrievedAt"], "countryChecks": checks, "gaps": gaps}
     validation |= export(activities, manifest["retrievedAt"], gaps)

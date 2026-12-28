@@ -37,7 +37,7 @@ export default async function ActivitiesPage() {
       <PageHeading
         id="un-activities"
         title="What do six UN organizations do in each country?"
-        description="Search the projects and programme activities that WFP, UNHCR, UNICEF, UNDP, WHO and FAO publish, with expenditure, description and a link to the organization’s own page. Other organizations are not included yet."
+        description="Search the projects and programme activities that WFP, UNHCR, UNICEF, UNDP, WHO and FAO publish, with expenditure, description and, where available, a link to the organization’s own page. Other organizations are not included yet."
         sources={
           <>
             The organizations publish the data through the{" "}

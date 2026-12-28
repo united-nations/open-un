@@ -59,8 +59,8 @@ export interface ActivityDetail {
   start?: string;
   end?: string;
   description?: string;
-  /** Name and percentage of each sector. */
-  sectors: [name: string, share: number][];
+  /** Name and percentage of the largest sectors, where published. */
+  sectors?: [name: string, share: number][];
   sdgs?: number[];
   funders?: string[];
   /** Funders that the source names beyond this list. */
@@ -177,9 +177,14 @@ export function countriesInSearch(
   data: ActivitiesYear,
   query: string,
 ): string[] {
-  const text = foldText(query);
+  const words = (value: string) =>
+    ` ${foldText(value)
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean)
+      .join(" ")} `;
+  const text = words(query);
   return data.countries
-    .filter(([, name]) => text.includes(foldText(name)))
+    .filter(([, name]) => text.includes(words(name)))
     .map(([iso3]) => iso3);
 }
 

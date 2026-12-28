@@ -24,6 +24,11 @@ test("the detail file of an activity is the one the export wrote", () => {
       assert.equal(shardOf(id), shard, id);
 });
 
+test("a country is named in a search only as whole words", () => {
+  assert.deepEqual(countriesInSearch(data, "water nigeria"), ["NGA"]);
+  assert.deepEqual(countriesInSearch(data, "Somalia, health"), ["SOM"]);
+});
+
 test("the reviewed organizations are those in the data", () => {
   assert.deepEqual(
     data.organizations.map(({ name }) => name).sort(),

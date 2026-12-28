@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { replaceUrlKeepingPanel } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import { loadStaticData, loadYearData } from "@/lib/data";
@@ -79,6 +80,14 @@ function subscribe(callback: () => void) {
     window.removeEventListener("popstate", callback);
     window.removeEventListener(CHANGE_EVENT, callback);
   };
+}
+
+/** Follows links of the router to this page, which fire no window event. */
+export function useRouterFilterChanges() {
+  const params = useSearchParams();
+  useEffect(() => {
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  }, [params]);
 }
 
 /**

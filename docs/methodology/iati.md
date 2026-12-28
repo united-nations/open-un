@@ -50,7 +50,7 @@ Notes from the review of 28 December 2026:
 - The list names the sector group with the largest share; the panel lists up to six sectors. The breakdown by sector splits each amount by the published shares. `python/dac_sectors.py` maps the DAC purpose codes to 14 groups. An activity without purpose codes is in "Other or not specified".
 - Programme support and administration is recognized from the title. The list leaves it out at first; a switch adds it. The rule is approximate.
 - Activities whose title names a person or describes one seconded post are withheld (18 of FAO). A description that names a person or a post is left out.
-- Funder names come from the source without amounts. A name of two or three words that could be a person is shown as "Other donors" unless it is in `reviewed-institutions.json`. The names of implementing partners are not shown.
+- Funder names come from the source without amounts. A name of several words without an institution word is shown as "Other donors" unless it is in `reviewed-institutions.json`. These rules find patterns; they are no proof that no person is named. The names of implementing partners are not shown.
 
 ## Not included
 

@@ -61,7 +61,13 @@ class TextTests(unittest.TestCase):
         self.assertTrue(iati.PERSONAL.search("P4 Secondment from the Ministry"))
         self.assertTrue(iati.PERSONAL.search("Support by Dr. Example"))
         self.assertEqual(iati.readable_description("Example Person - JPO 2023", "unicef"), "")
-        self.assertEqual(iati.readable_funders(["Example Person"], "undp"), ["Other donors"])
+        for name in ("Example Person", "Ana Maria de la Example", "Jane For Example"):
+            self.assertEqual(iati.readable_funders([name], "undp"), ["Other donors"], name)
+        self.assertEqual(iati.readable_funders(["Children&amp;apos;s Fund"], "undp"), ["Children's Fund"])
+        for text in ("MR JOHN EXAMPLE", "Ms.Example", "Sr. Example", "JPO - Example", "Junior Professional Officer Example", "Salary of staff member Example"):
+            self.assertTrue(iati.PERSONAL.search(text), text)
+        self.assertFalse(iati.PERSONAL.search("Crisis in eastern DR Congo"))
+        self.assertFalse(iati.PERSONAL.search("UNHCR Junior Professional Officers Scheme (2024)"))
         self.assertEqual(iati.readable_funders(["SIDA - Sweden", "SAUDI ARABIA"], "undp"), ["SIDA - Sweden", "Saudi Arabia"])
 
     def test_support_costs(self):
@@ -95,6 +101,21 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(listed, set(details))
 
     def test_country_checks_hold(self):
+        # Recomputed from the exported rows, so that a new CEB release is noticed.
+        exceptions = iati.CONFIG["reviewedCountryExceptions"]
+        for year in iati.YEARS:
+            data = json.loads((iati.OUT / f"iati-activities-{year}.json").read_text())
+            ceb = json.loads((iati.OUT / f"country-expenses-{year}.json").read_text())
+            for rule in iati.PUBLISHERS.values():
+                name = rule["organization"]
+                left_out = exceptions.get(name, {}).get(str(year), {}).get("countries", [])
+                control = {c["iso3"]: c["entities"][name] for c in ceb if c["entities"].get(name) and c["iso3"] not in left_out}
+                shown = iati.Counter()
+                for _, _, index, country, _, amount, _, _ in data["activities"]:
+                    if data["organizations"][index]["name"] == name:
+                        shown[country] += amount
+                error = sum(abs(shown[c] - amount) for c, amount in control.items()) / sum(control.values())
+                self.assertLessEqual(error, rule["countryTolerance"], f"{name} {year}")
         tolerance = {rule["organization"]: rule["countryTolerance"] for rule in iati.PUBLISHERS.values()}
         for row in json.loads((iati.DATA / "validation.json").read_text())["countryChecks"]:
             self.assertLessEqual(row["countryDifference"], tolerance[row["organization"]])

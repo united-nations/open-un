@@ -78,6 +78,22 @@ try {
       await detailPanel(page).getByText("Expenditure by year").waitFor();
     }
 
+    // An activity without sectors.
+    await page.goto("about:blank");
+    await page.goto(`${route}#activity=XM-DAC-41301-640362`, {
+      waitUntil: "networkidle",
+    });
+    await detailPanel(page).getByText("Expenditure by year").waitFor();
+
+    // The tab leads to the start view, also from a filtered list.
+    await page.goto(`${route}?country=KEN`, { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Remove filter: Kenya" }).waitFor();
+    await page
+      .getByRole("link", { name: "Activities", exact: true })
+      .last()
+      .click();
+    await page.getByRole("heading", { name: "Countries and areas" }).waitFor();
+
     // From a country panel on this page to the list of that country.
     await page.goto(`${route}?q=election&organization=UNDP#country=TCD`, {
       waitUntil: "networkidle",

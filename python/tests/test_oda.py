@@ -1,4 +1,5 @@
 """Earmarked ODA through the UN: controls against the OECD's own totals."""
+import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -39,6 +40,8 @@ class OdaTests(unittest.TestCase):
     def test_every_exported_donor_has_a_contributor_panel(self):
         for year in oda.YEARS:
             data = json.loads((oda.OUT / f"oda-earmarked-{year}.json").read_text())
+            source = oda.build_year(year, gzip.decompress((ROOT / f"data/oda/earmarked-un-{year}.csv.gz").read_bytes()).decode())
+            self.assertEqual({n: d["total"] for n, d in data["donors"].items()}, {n: d["total"] for n, d in source.items()})
             contributors = json.loads((oda.OUT / f"donors-{year}.json").read_text())
             self.assertLessEqual(set(data["donors"]), set(contributors))
             for name, donor in data["donors"].items():
