@@ -1,0 +1,4515 @@
+{
+ "index": "https://bulk-data.iatistandard.org/datasets-full",
+ "retrievedAt": "2026-12-28T04:11:53+00:00",
+ "files": [
+  {
+   "publisher": "fao",
+   "dataset": "fao-activity-africa",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-activity-africa.zip",
+   "sha256": "cfdcc2aa049707a3f0a5f5eb44e5c19cafdae79e42c487fe7f5c82664e44035e",
+   "sourceHash": "80080cf1471c0b4f37c8fbaa9947d1d45e6ed659",
+   "downloadedByIati": "2026-12-27 20:15:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "fao",
+   "dataset": "fao-activity-asia",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-activity-asia.zip",
+   "sha256": "8b35e43043f047325fdd153b4f4fb03176feea966fc9020a93a37e78e3e0756b",
+   "sourceHash": "a27f2ea4e2c3dfa148fc0e987116d45529dc5f4d",
+   "downloadedByIati": "2026-12-27 09:25:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "fao",
+   "dataset": "fao-activity-europe",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-activity-europe.zip",
+   "sha256": "7d0dae5adee94e15e89f4a16c73ba7c9843c34556c54288caa80c231dee431d1",
+   "sourceHash": "81b480e491a2067d41b18ae5f7af8ef84fe2970b",
+   "downloadedByIati": "2026-12-27 22:19:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "fao",
+   "dataset": "fao-activity-global",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-activity-global.zip",
+   "sha256": "75252d520e0f7db3b0106240fef22a2414861efada8ed19da374608c1245e552",
+   "sourceHash": "9167ba5fc96e43049d55fd4decb962e1eb451a04",
+   "downloadedByIati": "2026-12-27 07:16:21+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "fao",
+   "dataset": "fao-activity-latin-america",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-activity-latin-america.zip",
+   "sha256": "9a9772be080dde4808a71ac3cafa303666fb9371569215a516927618a8461f5d",
+   "sourceHash": "351aae313d97692bf9dc15d09b19aabe11301448",
+   "downloadedByIati": "2026-12-27 05:07:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "fao",
+   "dataset": "fao-activity-near-east",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-activity-near-east.zip",
+   "sha256": "bdb12994d88b3c260fc588896f9b60e44576fedff8737e11d3492fbdd9126a53",
+   "sourceHash": "24d7e41b70fdf84c61e62f6925ce8820da481257",
+   "downloadedByIati": "2026-12-27 18:44:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "fao",
+   "dataset": "fao-org",
+   "url": "https://bulk-data.iatistandard.org/fao/fao-org.zip",
+   "sha256": "b0130e136cf5450574ea52b4abbe26b90c70a92510cd2a92a22a01b7bcb4e61a",
+   "sourceHash": "d220787c0d0b41f64dcd4bfc0128f940be5e147d",
+   "downloadedByIati": "2026-12-27 14:12:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-abw",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-abw.zip",
+   "sha256": "08dbf57d2adb3545907f9c8d587ebf6fb327652086be6ab83e1da839a93a8bce",
+   "sourceHash": "dfc3f2b49563ed88c92982185cefe628a85e9559",
+   "downloadedByIati": "2026-12-27 04:58:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-afg",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-afg.zip",
+   "sha256": "63fb11668dde3cbd73ac1343b318c64c00452d6cff51931b4ed97cf33352ffda",
+   "sourceHash": "66f08dc94c513105da463525e243a4d62f5ce0fb",
+   "downloadedByIati": "2026-12-27 12:04:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ago",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ago.zip",
+   "sha256": "89ad618c7d78cb3d49c843b67db147b2c6ced597beee990aaf0893fef7a1521c",
+   "sourceHash": "4026ea3b6a9b153f95e24c6546708052c7e3fc0e",
+   "downloadedByIati": "2026-12-27 09:20:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-alb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-alb.zip",
+   "sha256": "a29b047ba379e3dcce18973dfa6f2f40d152259a74febac53e166cebae272e6b",
+   "sourceHash": "3309e33f75b83a0f6180386181d829dbfe8126ae",
+   "downloadedByIati": "2026-12-27 19:22:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-arg",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-arg.zip",
+   "sha256": "51d1f5a94d4d10b904ca4dec4c8bc66c4977729b4a07a7cde8a5b3ef76b533d5",
+   "sourceHash": "5b3e811eeb54fd682f92489fabc0a1b0184ccfe7",
+   "downloadedByIati": "2026-12-27 07:32:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-arm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-arm.zip",
+   "sha256": "34e61ec2a94d024643db506876d5f8f51be3e6c62273cf02b2d9d35506a249f3",
+   "sourceHash": "e6cab7a40630f749e49ab455dd8c45c0d45a5e0c",
+   "downloadedByIati": "2026-12-27 18:49:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-atg",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-atg.zip",
+   "sha256": "555ce3fce1d9045561529155b79843403eb69d18c5ec6c3b6380d1ceb634a252",
+   "sourceHash": "3a6c8abda91155f28ad77ac1b180d6c2e426ea81",
+   "downloadedByIati": "2026-12-28 01:38:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-aze",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-aze.zip",
+   "sha256": "836330556b2f97a92b42a4883efeeb4a403c2f121b0cc669a7d738b7ebd27c7e",
+   "sourceHash": "441fea2cd5e0074a9bed56127f2440654e8e3dea",
+   "downloadedByIati": "2026-12-27 20:24:32+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bdi",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bdi.zip",
+   "sha256": "5d81cdd886fcf56f4638f92ba1614d2f25c523cf68945c9e4c06cfa0a985dcaf",
+   "sourceHash": "eafff0fcd324206f008672402186e48aa8ae6543",
+   "downloadedByIati": "2026-12-27 11:29:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ben",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ben.zip",
+   "sha256": "61fc65e4b76a08908996acf725dcea8fe2b18728f7cc010df25dd9f37d4b3c0b",
+   "sourceHash": "0d942ac19182656bde43813862da70e86e79bcef",
+   "downloadedByIati": "2026-12-27 13:56:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bfa",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bfa.zip",
+   "sha256": "d82b80af8c400bedc7a96c1bfd50b1e7a59df623ba43b022647be8ebc1751fb3",
+   "sourceHash": "6860c91cb25fe4556fcf4b8f56cefd622c620bc7",
+   "downloadedByIati": "2026-12-28 01:43:14+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bgd",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bgd.zip",
+   "sha256": "cc171d3023774fb2d180b6cd5305f057867e1fea680cdc6c33e89bf4a09b8268",
+   "sourceHash": "df84284f41274ebe3ed893a7834610e1b4bbf07c",
+   "downloadedByIati": "2026-12-28 00:44:25+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bhr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bhr.zip",
+   "sha256": "ce1962355e069cd6404df8f9fc1ac7fac3d4023d01160d18fe137f4e457647ba",
+   "sourceHash": "adfd857cfdb638e9b274c0b9359a2cdc741e5323",
+   "downloadedByIati": "2026-12-27 05:17:59+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bih",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bih.zip",
+   "sha256": "45c536d0094a3b5c75384ad3c6c7baa2cf13e7782bdff1fd93bedf28ddc59b12",
+   "sourceHash": "9aa8814ac16c15bc0725ddec7d8477ca1ff291f9",
+   "downloadedByIati": "2026-12-27 13:35:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-blr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-blr.zip",
+   "sha256": "33bb9394a09f2d32bf791ce2c66fa5726c355b0b9df7b9369b6a959fdef16f72",
+   "sourceHash": "19fcdb559e41ea18e54b24ab815da4fdc8fa8bd8",
+   "downloadedByIati": "2026-12-28 01:28:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-blz",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-blz.zip",
+   "sha256": "e38151e5588011552fe4d3e52a9df9ccca803f6a1b5d541980f6a5181d976f04",
+   "sourceHash": "34b93d9322c1dd2c9c787dec4817a920abdaad9e",
+   "downloadedByIati": "2026-12-27 07:01:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bol",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bol.zip",
+   "sha256": "cda7fc0d014165556050ee221ccecc4f7c1987072e4e7253b4b7a27c37b1bb1f",
+   "sourceHash": "4aaf2c45f6955927278756c051e8e91be46959d7",
+   "downloadedByIati": "2026-12-27 20:44:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bra",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bra.zip",
+   "sha256": "f69b23ef8045f5950e8ea433b04e1497fabba8e136b8cb50ae8dd638f7ce9dbb",
+   "sourceHash": "05d510688eeef7e38b699b8bdae4d327bc98237f",
+   "downloadedByIati": "2026-12-28 00:39:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-brb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-brb.zip",
+   "sha256": "a8fea1fc6bcae1554721dc542bc13594bea44cb7670a15f68642c509b86ad86f",
+   "sourceHash": "d0f067441b0e25eb9319348d1c18d0e0032dcef3",
+   "downloadedByIati": "2026-12-27 07:07:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-btn",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-btn.zip",
+   "sha256": "034b36325737f455c7d598a1f380f66e1db7a839adb570a16cd979208c936fd6",
+   "sourceHash": "04dcaaabfbf4a76e4b911cb9127ab8042383d088",
+   "downloadedByIati": "2026-12-27 23:02:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-bwa",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-bwa.zip",
+   "sha256": "685125f147edea3e8ace4b55b4a1766f5cdd72b90932076a8a5591ae5ba4e474",
+   "sourceHash": "ccf025b21b95ddca5035fb2f015c3da396c50dc5",
+   "downloadedByIati": "2026-12-27 23:25:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-caf",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-caf.zip",
+   "sha256": "41474d53dc47721f13d2611cf0b5566273673e6b151769944b52416acfb89b07",
+   "sourceHash": "f09969a43c4b2df86e50631cb159308f1cd4b1e9",
+   "downloadedByIati": "2026-12-27 11:36:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-chl",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-chl.zip",
+   "sha256": "482b02ad39bc3b1a5e957bcd3c8aa069b0df21c50ab1d5eb68a57fa03d18b7b3",
+   "sourceHash": "ba153ab7b508a9509d7027bf218dfb0c8b0d5da9",
+   "downloadedByIati": "2026-12-27 10:08:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-chn",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-chn.zip",
+   "sha256": "dc8eddd0e7fc34fc3f337d921487a947df3f7bede8e53920e0a4ee224c731abb",
+   "sourceHash": "70c242684d8338e8149401b5c488fc1fe6652b7c",
+   "downloadedByIati": "2026-12-27 20:16:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-civ",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-civ.zip",
+   "sha256": "b85d60c3333d5255d904dc1253611b7d3e4b39e02af9a4768739d6167bc0b40e",
+   "sourceHash": "9ab5ff5ceba4db2e960c4b879b66d58a45cf9cfa",
+   "downloadedByIati": "2026-12-27 12:06:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cmr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cmr.zip",
+   "sha256": "543d97380c5bbb3e310f00b96d4690e79f72645c30b204069851aa17797c439e",
+   "sourceHash": "3397cb9db80361250cbc37b3c0d5fc9262ce89ab",
+   "downloadedByIati": "2026-12-27 18:58:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cod",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cod.zip",
+   "sha256": "c690201ff0176a8b7fd101a125fec345a8f98205b5994ccb5e966eb042333864",
+   "sourceHash": "771c6cb52f86409f1224b654e460295f3f076f59",
+   "downloadedByIati": "2026-12-27 08:38:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cog",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cog.zip",
+   "sha256": "19f5654a42c502227734f36f3857d5f028b0aed35f708e07de61f80762b1ce1f",
+   "sourceHash": "e007bcf445cb8de14923c03e1bb6997e6493e550",
+   "downloadedByIati": "2026-12-27 06:15:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cok",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cok.zip",
+   "sha256": "9f10b60d19e7f34fabd4fc1e049bd56825bdbb56648868744c40b47b3be33153",
+   "sourceHash": "a7b8a0da5077acf27b0b2c39d9d450100cfc9b63",
+   "downloadedByIati": "2026-12-27 10:04:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-col",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-col.zip",
+   "sha256": "a470aefea335b2a1811268175607a6abb6b1f7584b22be4df7c9adfba8626423",
+   "sourceHash": "8381ce908c43f0e25d460d907dadb74762918029",
+   "downloadedByIati": "2026-12-27 20:19:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-com",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-com.zip",
+   "sha256": "ac4f641246ea9e8d25ffd898fb07050971bd320912020f1e2ec582d2e86523f2",
+   "sourceHash": "4aa1a4e0bd3140188c0097a29aa70f25249601e9",
+   "downloadedByIati": "2026-12-27 11:41:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cpv",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cpv.zip",
+   "sha256": "0785b6775d093c6cb94d639bcf304c3f5973fe426fb5101dc16f781352c1aa08",
+   "sourceHash": "55690d59438ce7e8d23922dd91e3b2a09ae23ae4",
+   "downloadedByIati": "2026-12-28 00:54:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cri",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cri.zip",
+   "sha256": "f6f9c7740a33000d96efbd59534d0c4c48b0fce0d195132a226f92a99fba342e",
+   "sourceHash": "4d928b87f6c935e2c662213dccb3ab85e560fd65",
+   "downloadedByIati": "2026-12-27 15:26:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cub",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cub.zip",
+   "sha256": "7853d9176b70b4b064c200eb0bb5520f368189ac4f789b004eea98eeb7888a1a",
+   "sourceHash": "8e86e86047fe0510eabbb4c735f575564f4a010b",
+   "downloadedByIati": "2026-12-27 06:46:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cuv",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cuv.zip",
+   "sha256": "463c1380e9b8b1b3b7a2d992d49673b99ab1f4834b18dc8f45032578efdfd202",
+   "sourceHash": "f0d8ca571e1ec92d82e9bb96a99fd4d2af4c3f00",
+   "downloadedByIati": "2026-12-27 13:32:29+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-cyp",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-cyp.zip",
+   "sha256": "1145b0fe89b77dd71f7f7b3f55e0b3c104fbade12c70a5112b512315b0c54426",
+   "sourceHash": "2e0d23e4012eb8a3b31658374dbdec18a97aa27e",
+   "downloadedByIati": "2026-12-27 07:06:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-dji",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-dji.zip",
+   "sha256": "a5dfae31b8fb302aca1ecc447b8967ec66e46c502595787225f20ceea5ba939b",
+   "sourceHash": "cae3438b465c345e58efb1a210380aff46ac6153",
+   "downloadedByIati": "2026-12-27 07:02:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-dma",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-dma.zip",
+   "sha256": "669879d5acccf4427d4c748bff746497dfe2948ecb054d2abf4325b515e6ea03",
+   "sourceHash": "32e1c5bf7e0d8cb6fa166640d48f3df023d8671b",
+   "downloadedByIati": "2026-12-28 00:39:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-dom",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-dom.zip",
+   "sha256": "83aefc55525e6f343065a737674e18813b7aa8aba3c74d609a5ab8f90baba7ed",
+   "sourceHash": "1204b7c98d1d0c1822be49964d3c37e1e5125b9d",
+   "downloadedByIati": "2026-12-27 08:55:29+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-dza",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-dza.zip",
+   "sha256": "29fdbeec0ebb4d5805345c5a8d7098d603476770508e231fe1926bb6a2821aa5",
+   "sourceHash": "4e597cfd2f3ce49d20088606fa93d9fb47e9b057",
+   "downloadedByIati": "2026-12-27 22:33:26+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ecu",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ecu.zip",
+   "sha256": "459011a39ecf00807fddf7908684a7a98484832c26d976c15c10ab3290b6f15c",
+   "sourceHash": "2102c07d13312dca5a0f0a337d54ca77da46ec97",
+   "downloadedByIati": "2026-12-28 01:09:24+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-egy",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-egy.zip",
+   "sha256": "adb4d8b44c7929ac089cc9e9c1812096ec060a06454ebc13b3c2c9f884e22733",
+   "sourceHash": "537e552b63e75ccc428c52bc4b3a8ca6b74a78b8",
+   "downloadedByIati": "2026-12-27 07:16:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-eri",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-eri.zip",
+   "sha256": "e9f73fb286f063a61c1932366737a27abbd0ad315e5340963e0a90d06a687e06",
+   "sourceHash": "ce831c2411c88e002fc26b88a65a66f2b8ef6423",
+   "downloadedByIati": "2026-12-27 09:42:32+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-eth",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-eth.zip",
+   "sha256": "2bc14fa4d6aee4ff463a33c3905105cb3b0406fc9a9408cfb718f2332b65fbab",
+   "sourceHash": "18a02f0bedf08e85b3fc5d1710464bf07371a543",
+   "downloadedByIati": "2026-12-27 09:17:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-fji",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-fji.zip",
+   "sha256": "980df81d5ac4d2c8dcfb31ccc1a24ce0c230c0cbe89c38150f8d18df8ac086ae",
+   "sourceHash": "fc776faa3e6b781020bd2bd16054212a417d67b4",
+   "downloadedByIati": "2026-12-27 22:22:52+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-fsm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-fsm.zip",
+   "sha256": "4e121bf32bd65fc6eac4e6dcf53520fda2d9f95b88266f231f3735bdd2928db4",
+   "sourceHash": "c6ebbb47a315b4e972d6f52fa9c96b22a2a9e627",
+   "downloadedByIati": "2026-12-27 11:25:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gab",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gab.zip",
+   "sha256": "39be33374801fc29566c8e627f9fdd53b4fff20d4b44f42629c19871a6c78317",
+   "sourceHash": "bd167cf3b6cfe133d77fc91f164525b71fc6cb6f",
+   "downloadedByIati": "2026-12-27 06:57:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-geo",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-geo.zip",
+   "sha256": "aea5b765851968e14ce27f6acf0fff42d805420d1fc359ee3400c7f1d2890b11",
+   "sourceHash": "8413d4eb924e55bfde9a57ce9701a199c72a106e",
+   "downloadedByIati": "2026-12-27 09:34:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gha",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gha.zip",
+   "sha256": "2c416582c979c1ac136b1cfed814df13226116d341020c9b5c5c8c9669cea24c",
+   "sourceHash": "085b0bbcc29413034cd725abeddc91f9177953b1",
+   "downloadedByIati": "2026-12-27 07:15:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gin",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gin.zip",
+   "sha256": "f24e6c7d4679fbadb815353bd542317f3392173c483ce1489b4922aa8976adff",
+   "sourceHash": "3a66fb625be76029e7494fad9ab6c4dd4a95fd5e",
+   "downloadedByIati": "2026-12-27 10:07:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-global",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-global.zip",
+   "sha256": "55e6f5218126acfcbea0e113003d127c8b8d70ecec061b3fd34ffb50354bc456",
+   "sourceHash": "bb32c9035f35e4444196b2c3980bd7b9b5a7ac53",
+   "downloadedByIati": "2026-12-27 19:18:29+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gmb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gmb.zip",
+   "sha256": "382a16ef3bcdb54c6b70efd080d0fcb02bb76c5a68a9bdb73a112d7e7c1939c7",
+   "sourceHash": "de5aa642c96cd3cbced40676b95eab32b7438e33",
+   "downloadedByIati": "2026-12-27 09:02:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gnb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gnb.zip",
+   "sha256": "0c7270c6392b1de016ed5419fa487decd4a38a613407d1d015be27bb2caac012",
+   "sourceHash": "4ff1d917b1040630c09e2ed00b5734554be8ae1d",
+   "downloadedByIati": "2026-12-27 09:48:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gnq",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gnq.zip",
+   "sha256": "36dc165022ae9b3108c5f83eb4f656ddfd3e150d4faed27467fddd981e42f209",
+   "sourceHash": "76fc9b5cae3cb7640ca32a1c4803e26a64ecb829",
+   "downloadedByIati": "2026-12-28 01:36:22+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-grd",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-grd.zip",
+   "sha256": "cb4c6ecc6f543607c50e61775464f41b3c62b61023322b4cc00ec4beb1083252",
+   "sourceHash": "005d7c699715639b47cdcf69e388ae6f4053f3b6",
+   "downloadedByIati": "2026-12-27 22:24:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-gtm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-gtm.zip",
+   "sha256": "7e5207a96bb56fc66d0fd95259584e0853e5da4737451b5e8921c92c3c367039",
+   "sourceHash": "d03958d6376ffcbcc2bb9a61213c8f02c51b1deb",
+   "downloadedByIati": "2026-12-27 09:54:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-guy",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-guy.zip",
+   "sha256": "14d2dc6b98f51a89d3155dba5f44ab68fa15bcbc4916e56bd93048df21669b80",
+   "sourceHash": "c489d9c2a80fb382d417e34b34402ba8a94e0d6b",
+   "downloadedByIati": "2026-12-28 01:42:44+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-hnd",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-hnd.zip",
+   "sha256": "d12e36adae14b970f3f99ff47dac9a6631a8d2e4418c51a2d045e95295402880",
+   "sourceHash": "e3edde8e631bb2b2830f07fe040147d0ab9b6809",
+   "downloadedByIati": "2026-12-27 14:12:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-hti",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-hti.zip",
+   "sha256": "5b142b7d42dd806a4804764daf2b08d55da6b5f642992cf7316c4f602972c224",
+   "sourceHash": "f55abe3b6a30ecd21a3e579a3995392a97eb5a48",
+   "downloadedByIati": "2026-12-27 09:00:28+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-idn",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-idn.zip",
+   "sha256": "934fe3abfcf0d7b9c0a5fd726dc85fb0450ea076de0443eaa5259d83c5152030",
+   "sourceHash": "72be31fe80e1ae2feef5202916bdf3cbcda72723",
+   "downloadedByIati": "2026-12-27 06:59:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ind",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ind.zip",
+   "sha256": "774a4a3f746fbe3982c9ef5fc16b0824a4fd84a49ac1a067fe200b1c04277132",
+   "sourceHash": "0f97662b1c07f74037838c4ae191773f8c74f1c7",
+   "downloadedByIati": "2026-12-27 07:10:25+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-irn",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-irn.zip",
+   "sha256": "79cdd3c55a15604179b40274e28cfb49d25b1652e09887d33200494bff325411",
+   "sourceHash": "34de98faf92ae442410a5561df52e7c91b4020ef",
+   "downloadedByIati": "2026-12-28 01:46:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-irq",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-irq.zip",
+   "sha256": "3f23fc385ea7c537286837a4f3ec692b79d4c9727e33a732f8dbc51d14c1357d",
+   "sourceHash": "60880670caf9a404159996a88dfc25c6ac1b92fb",
+   "downloadedByIati": "2026-12-27 23:19:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-jam",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-jam.zip",
+   "sha256": "021a906d40073fba856fc54e342e61a4c96efed74c347b7eb9e25ae5dbc43f5f",
+   "sourceHash": "cd44c9383d6235e47177eda6980d58f3f35842fa",
+   "downloadedByIati": "2026-12-27 09:17:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-jor",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-jor.zip",
+   "sha256": "d73e61a9f10b8853b15dfb0df9e45a0ebb6e13e95e9a2c9c010cf1f01b0a7ec9",
+   "sourceHash": "4f180518e800dae24ad407685bf10606e4b87665",
+   "downloadedByIati": "2026-12-27 07:05:14+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-kaz",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-kaz.zip",
+   "sha256": "162cf1f32d469b1378317b2edd712accf717ae319fb629a8f02886155937c34e",
+   "sourceHash": "dc5a9be162379af86a52e2255e463abb08c95276",
+   "downloadedByIati": "2026-12-27 09:37:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ken",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ken.zip",
+   "sha256": "8a8d43763862b0b11f8a2590d18287f38be5b38e7dc02f5f7e16bfdd30d07d33",
+   "sourceHash": "84a421a600e485580a0a652fe0ca080c4cc2a826",
+   "downloadedByIati": "2026-12-27 23:07:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-kgz",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-kgz.zip",
+   "sha256": "5d80fc5dcb17e659c340ff9483ee945e7409480c14d5a208a97cc3749c14b92e",
+   "sourceHash": "3e25e265caeda2cdec122304c8703497c014e361",
+   "downloadedByIati": "2026-12-27 20:36:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-khm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-khm.zip",
+   "sha256": "26e7ed41f26a4168c0eecfa363418edc38dcbaf894f465fda63d9b0a40706b55",
+   "sourceHash": "d4e0be7418e4921f9815d87d588c114a84715fb3",
+   "downloadedByIati": "2026-12-27 06:35:24+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-kir",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-kir.zip",
+   "sha256": "73ce7dccff22ee908cf493b747bc82ee765a781e052752dc8c50ca5c46721d6a",
+   "sourceHash": "88b0d4f2a1783fd085e94e0bb412a1145fe24caa",
+   "downloadedByIati": "2026-12-27 23:00:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-kos",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-kos.zip",
+   "sha256": "c03e3499cec1e37bf6cb69029c421687c98e659735f88777e1bd412a8670c652",
+   "sourceHash": "247a81a733554af292442aec83ccadbba05764c9",
+   "downloadedByIati": "2026-12-27 04:45:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-kwt",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-kwt.zip",
+   "sha256": "d2dd0429a60d781630cdae96d37fa0d1450acf1032c0d12f08567ba7dde103f6",
+   "sourceHash": "cdbb50586933fa73cd773cd9b5c2e3cc62a6d1db",
+   "downloadedByIati": "2026-12-27 11:50:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-lao",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-lao.zip",
+   "sha256": "0c52fadb91e02e52d7029298dbe38a638d177b8f4b30f69d8da00691853ff74c",
+   "sourceHash": "91bf88c6a45bb4d16ca74da63ff615df4afe8c87",
+   "downloadedByIati": "2026-12-27 13:40:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-lbn",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-lbn.zip",
+   "sha256": "085b72be5eb7b568a3e7997637c0a724613fbf5745466e5c3a2e95625c4dc690",
+   "sourceHash": "4edaff18d1278dc95ae63fd9cb2f30c95570227d",
+   "downloadedByIati": "2026-12-27 09:30:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-lbr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-lbr.zip",
+   "sha256": "ffec10479082605d50514340e77047c80c1ee220523e63bea7cffd732e6ecf65",
+   "sourceHash": "ade70f99d3259cd4e0422d02226116ce9232e947",
+   "downloadedByIati": "2026-12-27 22:32:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-lby",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-lby.zip",
+   "sha256": "5bb725d835949e5379fed730ead5fbf916b0d5b0af0d4e7a653554a2cbd99fa3",
+   "sourceHash": "832f782c67ae54ac856678b8e6b16c9dfb9eed13",
+   "downloadedByIati": "2026-12-27 21:15:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-lka",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-lka.zip",
+   "sha256": "d38587328ab0ef8fdcd65ff9fb6cf2775f7ea484fd428728f906e47c452ce6d7",
+   "sourceHash": "03a0c057b0ec9daf7ba5d6de3ec67e819447e2ad",
+   "downloadedByIati": "2026-12-27 17:31:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-lso",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-lso.zip",
+   "sha256": "0b89c3e0f2469ad5c7bc1cf3cf86a884bfd1b0d86996be80994a20d47281c77d",
+   "sourceHash": "069dc08117f49a9d160693209a1645713c254847",
+   "downloadedByIati": "2026-12-28 01:00:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mar",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mar.zip",
+   "sha256": "60a924163b836f4b84e6069630aa1d3f5f530d82d6c5f6d6897c4aa381aca655",
+   "sourceHash": "22d7a0d13f293e70408c1acedffa9134184e0532",
+   "downloadedByIati": "2026-12-27 13:42:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mda",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mda.zip",
+   "sha256": "6362491b4035a38e05bd2e2692661be69649d276cc16edbc754f879a9841d6ff",
+   "sourceHash": "0a4a75303b60b976662a0063800bb4ecd567a295",
+   "downloadedByIati": "2026-12-28 00:22:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mdg",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mdg.zip",
+   "sha256": "4b90bbdf15bb7dd2053acfcee98bb804cdfd23f65e0ce36c7940107a6654035a",
+   "sourceHash": "c4476d91451aad19cbf66d2f575d5d141cb92d3a",
+   "downloadedByIati": "2026-12-28 01:23:44+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mdv",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mdv.zip",
+   "sha256": "85d238ae53d77b11d1b00f369e4b9a7daa4c023907914058ecae992692540560",
+   "sourceHash": "a52872c60771c239ae04a5505d5afe1462e9b72f",
+   "downloadedByIati": "2026-12-27 07:19:08+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mex",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mex.zip",
+   "sha256": "30128a522479fac2c3f7528b1627374318c36d913ed26633e16a3596e3993f0a",
+   "sourceHash": "8e8a140bf4e804b6f2e0338c955800d7e355a14e",
+   "downloadedByIati": "2026-12-27 07:15:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mhl",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mhl.zip",
+   "sha256": "99c04f343ff5414f6366858f8113d7ce62d6ae91300c66f626b295e087bd9436",
+   "sourceHash": "df6b54cae10fb9ce6c724a360ef4914857bb24f4",
+   "downloadedByIati": "2026-12-27 17:20:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mkd",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mkd.zip",
+   "sha256": "cc994864c07996930b0a6dd560666059975ef2bf7e856dc0c20358e4b15d4053",
+   "sourceHash": "43b86b4542e9ec0f23f400aa3e93fcac2bb97bed",
+   "downloadedByIati": "2026-12-27 09:01:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mli",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mli.zip",
+   "sha256": "41c0144eda0533b057d60c86a7a07f2f4d83c70e3a86279ddcc1e6fd7a04d493",
+   "sourceHash": "2443ce016a07ce7c0a10f0d773853eff741d5135",
+   "downloadedByIati": "2026-12-27 21:04:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mmr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mmr.zip",
+   "sha256": "d9a04102e385573563704d2c1f6666a582d3ecb596d5e23714ab40285f8e9f43",
+   "sourceHash": "1ac6ed10778d8d6025206c6f63c9d40b89197041",
+   "downloadedByIati": "2026-12-28 01:34:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mne",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mne.zip",
+   "sha256": "fb07dbc1f46ebc2e20e542d6df9bebffd2776cc7bc42835340b901840ba2f5b1",
+   "sourceHash": "9a9ea683a7718b41253e79407c063ceb81d51991",
+   "downloadedByIati": "2026-12-27 05:01:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mng",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mng.zip",
+   "sha256": "5417950dd637e0a349c6de2a6bb57a807e2b1a2f2aa5505ac61fd521984b7cfc",
+   "sourceHash": "b6a476c0e0cb29701bf9217e81a3ff68a511351e",
+   "downloadedByIati": "2026-12-27 22:33:57+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-moz",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-moz.zip",
+   "sha256": "c94c40f72e5e4c277e78ff569f30343ce380c8b83697d09233855097b620c83b",
+   "sourceHash": "b9d455d514ac9e3207eb9fbf12374cdd891d0176",
+   "downloadedByIati": "2026-12-27 22:22:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mrt",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mrt.zip",
+   "sha256": "01b488bd8fbaff276d66bd9e6294980370616ef2a04948ac756c1d58eb08dde4",
+   "sourceHash": "42e232c4fd80353b17ee288c6b9eed19d87f9bb8",
+   "downloadedByIati": "2026-12-28 01:33:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mus",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mus.zip",
+   "sha256": "082d78e207ae83bfd5dad94c599215bddf43ceaf9146076f7e2cfa8725066bc8",
+   "sourceHash": "30b0d56580aa7dbafd0dc6cfced36c8c031b92fe",
+   "downloadedByIati": "2026-12-27 23:09:59+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mwi",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mwi.zip",
+   "sha256": "083de7de09146efe94b5ae012cf6072ba135d05cf69c11915668d773448841d5",
+   "sourceHash": "2336b04218589d370b64cbdf1519d0de43ab6f1b",
+   "downloadedByIati": "2026-12-27 08:54:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-mys",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-mys.zip",
+   "sha256": "75dd7d73e7b68a805bff94b39d4908f46f1e3e8748eb6e20aee8e859c3fa6b9c",
+   "sourceHash": "6f78cb8ae120ad59e4b850dc5dc3629ee48e9b22",
+   "downloadedByIati": "2026-12-27 15:28:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-nam",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-nam.zip",
+   "sha256": "791229568539a2ea9cf08a42236a81051f3939e27f1d7ae7de3bc273118d1a6e",
+   "sourceHash": "5c5b4c6c9fc64c3372eb6bfe0f45df1325f9db8f",
+   "downloadedByIati": "2026-12-27 12:16:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ner",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ner.zip",
+   "sha256": "588947499295c9e6c8d2e17226c1a1fa6ec17e7a0c6afba3edd81fb0cf496de4",
+   "sourceHash": "aab0644dbe13eeebfccaa29ca4333621509300b6",
+   "downloadedByIati": "2026-12-27 15:58:59+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-nga",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-nga.zip",
+   "sha256": "21268085a8ca903d29a8bfe3ff42110a704131fe6c2fbfd87f205ac8891a3fb9",
+   "sourceHash": "561393aff1605bd2e360b0d7900f4f7f8bfc1d9f",
+   "downloadedByIati": "2026-12-28 01:11:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-niu",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-niu.zip",
+   "sha256": "fb36efcd1149c1e38e440d8ae10fc1af12110e4cb1df19dcd448e43c90e32d21",
+   "sourceHash": "c8a562d9a8318117e91e5e4eb831099da0511277",
+   "downloadedByIati": "2026-12-27 23:20:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-npl",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-npl.zip",
+   "sha256": "9034c5ed4a56a304acb8e8608513532fc3c1dc43f63c61046ea2f97c3c8d02d2",
+   "sourceHash": "b9e2ee458ea456a8650e13996d46412c220952fd",
+   "downloadedByIati": "2026-12-27 22:49:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-nru",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-nru.zip",
+   "sha256": "4086e3bb8695ea33fee18ebcac7ecbaef00c2f5e23a6172adcf22ad99c0e3eac",
+   "sourceHash": "ae5564c1b6a8e582aa954d1853758650bd9332f5",
+   "downloadedByIati": "2026-12-27 09:59:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-org",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-org.zip",
+   "sha256": "23b4ffff2f4e3b9dd4a9819f278e7aa6c9bc85a92855ea7123e403c34cd3bba3",
+   "sourceHash": "9887c2b1b083c0e687640025ee24ef8c8ef056c9",
+   "downloadedByIati": "2026-12-27 04:56:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-pak",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-pak.zip",
+   "sha256": "41e9d17585ea0f63532172b0861e99f35eba625dde6d377c715bb68a68ea42ec",
+   "sourceHash": "a15183be995ab4a814c7ba87be2dd28e52aca620",
+   "downloadedByIati": "2026-12-28 01:29:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-pal",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-pal.zip",
+   "sha256": "d4a6d74dff0105dc231ae1dba92a5b5276b858a873b38b60d9ea08ea7f03e120",
+   "sourceHash": "14497477669cac115ed8976df761c416713e41c6",
+   "downloadedByIati": "2026-12-27 19:00:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-pan",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-pan.zip",
+   "sha256": "0747dfe31cb51a7dc563d9aa3da3227b90831a3fc8eb66411fdc9c36778d7f97",
+   "sourceHash": "32716c8db8d2ba3a28ac155b0247ba7e60c8ed4e",
+   "downloadedByIati": "2026-12-27 06:31:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-per",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-per.zip",
+   "sha256": "7ce0e2e68e23722f8409ed6f3541fc94502ae4fbdb0672cc276bcfed2d41fb5d",
+   "sourceHash": "35763ae0051e1c42cc0b4b27520f7ae543f70dd0",
+   "downloadedByIati": "2026-12-27 08:38:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-phl",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-phl.zip",
+   "sha256": "84b0ee8d4b82f78fca2621ddbc0027cbbaf57668185b4f893ae5e96c47681a3c",
+   "sourceHash": "e93d01f8ece3440231485b1c81e7304ac8bc220f",
+   "downloadedByIati": "2026-12-27 09:22:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-plw",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-plw.zip",
+   "sha256": "51eab3b4f0d36a46d45d9ac8004465a0c29bab113e6ac75f2863b487452b1237",
+   "sourceHash": "947985704c3c643b728bc2dc54cf4bb3428ea35a",
+   "downloadedByIati": "2026-12-27 06:31:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-png",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-png.zip",
+   "sha256": "b3a8db5616e4c0fe2623ec553acfe5ff0b57672cfdae597e1d5b0171f212e2fa",
+   "sourceHash": "5b04a49635cc85199b77f70f5db2f6e6fe67374f",
+   "downloadedByIati": "2026-12-27 09:36:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-pry",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-pry.zip",
+   "sha256": "ebdfb9e1d0fcf2649062e458762999227c7887ce40354996879138152d8c5d82",
+   "sourceHash": "b24a6f920a413c9ceb5ddc8edab07b4069ec013d",
+   "downloadedByIati": "2026-12-27 13:30:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-rwa",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-rwa.zip",
+   "sha256": "756e6de252926ff697b9a09437df5de53f151e7771756830ff3ac523c1e57fbf",
+   "sourceHash": "068457836d1409ca5e95f11902d68659c0e88e2b",
+   "downloadedByIati": "2026-12-27 09:43:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-sau",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-sau.zip",
+   "sha256": "5a05a4810b90f1e6a0ab7d091b449f28043a6e10af42032addef1f484e54f045",
+   "sourceHash": "7b0966d0b70c9a6ae0241738ad319155efa00082",
+   "downloadedByIati": "2026-12-27 07:32:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-sdn",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-sdn.zip",
+   "sha256": "c43057bbde69180d15ffdd1e873ac3bfc7c1c078dee39b7fde15459369eedb63",
+   "sourceHash": "4d333010281f4c0f756b95f71507d984f8bd3177",
+   "downloadedByIati": "2026-12-27 06:53:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-sen",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-sen.zip",
+   "sha256": "da64f831035cb7b8fd125937e0030901dccdabfb719f47fe77bde485711c847e",
+   "sourceHash": "46eb1815e0c2d1b7c547cbea050c6b6219626741",
+   "downloadedByIati": "2026-12-27 17:13:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-slb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-slb.zip",
+   "sha256": "ce1535904296ff6d3e34c7602702b9ac1fed1fcea866351f00817e74097feeea",
+   "sourceHash": "967532a32dae64c9bb9062b473791cc4fa8ccbde",
+   "downloadedByIati": "2026-12-27 17:07:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-sle",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-sle.zip",
+   "sha256": "cd1e63c68755c316699157d206d7db762c74a1505edcbab5b4750ecdbd4e87d4",
+   "sourceHash": "5641273852c3fe34e341df0c49d55912f5fe2abe",
+   "downloadedByIati": "2026-12-27 04:27:25+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-slv",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-slv.zip",
+   "sha256": "fa263fb6cf0593b6acfd8b38d2d9cb2c30b1d9eefceead0d63061ab8f5426c4d",
+   "sourceHash": "efb2a506f5652d5d4f2169b355ecf0787a3610e5",
+   "downloadedByIati": "2026-12-27 17:33:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-som",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-som.zip",
+   "sha256": "ef3d0d861fba94542bda3ca9f708ebbf95ce59aae3c079bfa30d017e98affe8c",
+   "sourceHash": "abf0100955fb563ffa583ea6ad1f561770263f55",
+   "downloadedByIati": "2026-12-27 21:19:28+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-srb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-srb.zip",
+   "sha256": "9f6ec5a8d3aa759fdd5c84d769714de44ac6307413a8e21f483de1a64e80ef76",
+   "sourceHash": "d87edd653d8a76d2398e5826d2fc8603291a93a9",
+   "downloadedByIati": "2026-12-27 15:23:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ssd",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ssd.zip",
+   "sha256": "a2ae21850c74b4192ffba397065295183156e455008ac3607d51811b1a539d92",
+   "sourceHash": "babe86bd4f8adc9f4fb2bfff20fccc245909135d",
+   "downloadedByIati": "2026-12-27 16:58:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-stp",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-stp.zip",
+   "sha256": "936cbbca102554cdab68b6df1874ce9f32f108f3eda53894bc5d82fe64176207",
+   "sourceHash": "745d3da7a56711960981df97ac43cf9934e70889",
+   "downloadedByIati": "2026-12-27 14:19:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-sur",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-sur.zip",
+   "sha256": "3a9c82f2941ff8d4feb0ebbfa64b5582d837b7759b87548c64a5849778121701",
+   "sourceHash": "ee34936d44b2ecfa8a2abf1fdf599ecad8c5baaf",
+   "downloadedByIati": "2026-12-27 06:22:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-swz",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-swz.zip",
+   "sha256": "c8847f9ef86fdd84de5631b33093f1b932e68b7c89af774f704f3b4254184b19",
+   "sourceHash": "c2dc7cdbcfc9309195e162ed5243f66e04d742c5",
+   "downloadedByIati": "2026-12-27 09:09:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-syc",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-syc.zip",
+   "sha256": "a53b8bc1232eb54a6f9fa65156fceee95717d57a12c2826fe5bbfe1f5b0ea96f",
+   "sourceHash": "9a2b9ffe0c0b09f9f95dca1e1f2bfb34cef18a37",
+   "downloadedByIati": "2026-12-27 09:57:40+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-syr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-syr.zip",
+   "sha256": "65d1de13d42d8dc77c1313baf79b7348cf90f56a484676e546cc9371d5593ad2",
+   "sourceHash": "53c76218dfe786aad3653fa677f1367b3af43150",
+   "downloadedByIati": "2026-12-27 05:01:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tcd",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tcd.zip",
+   "sha256": "4f0cd078fae413ac6203a1bca84555a6765f199c64691161cb77597b0f86348a",
+   "sourceHash": "baad7b70bfe0d6f1000747a619addfc3946821d2",
+   "downloadedByIati": "2026-12-27 02:41:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tgo",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tgo.zip",
+   "sha256": "16b09df5fc87e22b7da9b94d196137aede108c715182848fd44b8b27eae298b6",
+   "sourceHash": "6c3cda05ff108e6da8e7fa5aeccd5abceb9a491a",
+   "downloadedByIati": "2026-12-27 22:59:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tha",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tha.zip",
+   "sha256": "b40bc74c7a407e8f256a609b2593dba6d397d1873bab052412026530b4b52f7e",
+   "sourceHash": "81a5a3b9897a191027f51fa34a41a4c86d46818d",
+   "downloadedByIati": "2026-12-27 09:06:24+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tjk",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tjk.zip",
+   "sha256": "94bfb87af85fee005e057188329b1229fe123b4a11984c2d9fa0f6a73e594f49",
+   "sourceHash": "04e2fc80ec46625d1198ba8c830af1ba5dd349ba",
+   "downloadedByIati": "2026-12-28 01:30:08+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tkm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tkm.zip",
+   "sha256": "00892579d7e7e3c51f986b5913b7be5aac645d92d45f3b95a4d445538b30e278",
+   "sourceHash": "cb9873d1e8761da7af02a1d77a4dd715c2b0e061",
+   "downloadedByIati": "2026-12-27 12:00:25+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tls",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tls.zip",
+   "sha256": "bc939b699d6d2d3e6a6ce8485a13fe401c2d1e446404afb79a21ce088d32fa56",
+   "sourceHash": "21b00040e8755b45fba1fa6c7608154b5881769c",
+   "downloadedByIati": "2026-12-27 04:54:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ton",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ton.zip",
+   "sha256": "1ce5cc6ef8f83164f949bdf9bb23875252d4b27c15b39e3524ad8bc007cd6b31",
+   "sourceHash": "4b8859afac9f8a48e2bcae1d71368e5e60c91bc6",
+   "downloadedByIati": "2026-12-27 20:37:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tto",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tto.zip",
+   "sha256": "f08e065ffb6db22ff41aa2ccd87463f6e8a28b3c258cb16d4f2f790ded0263fd",
+   "sourceHash": "bf8b115385bfbe407db20d6944cd6cb19775ee15",
+   "downloadedByIati": "2026-12-27 11:41:40+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tun",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tun.zip",
+   "sha256": "98ae049179807da307fd06acac58e6a4956198ee4d8e5f3f5df766b47a71e0fe",
+   "sourceHash": "32ced6f1cad944f0fb8b69b6f73585562561f1d1",
+   "downloadedByIati": "2026-12-28 00:56:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tur",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tur.zip",
+   "sha256": "dc0503bd371f70236a9af8088e3d853878594118aabb43983b423c94a72cd37c",
+   "sourceHash": "c55c612822abd48c5cbbe65b51accf2facd28725",
+   "downloadedByIati": "2026-12-27 20:42:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tuv",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tuv.zip",
+   "sha256": "e9dad874a4855373ba2d24f43265edc040a7c74706341ff1850c8fef0cbb7f3f",
+   "sourceHash": "663d83e0026b51c8bbdcaff6097342017cd7a578",
+   "downloadedByIati": "2026-12-27 11:19:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-tza",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-tza.zip",
+   "sha256": "8ba7ea6bb3aa6318d24259873ec15c82fa165d0aabf822a5b79a6617ff6242b3",
+   "sourceHash": "a7b713ec7b2656ab5adf8a459c740946262e989d",
+   "downloadedByIati": "2026-12-27 06:40:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-uga",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-uga.zip",
+   "sha256": "74a07894b1bb4c0e90acac16d7d1ffa3747c7346b05d32d7a5080715bf1f487a",
+   "sourceHash": "046840d0427015b2c82f630fb39544020c7c6368",
+   "downloadedByIati": "2026-12-27 12:03:08+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ukr",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ukr.zip",
+   "sha256": "25d909dbd04f8b18c09198f04271e366376d8efa5f412ac60212473c6fb54f32",
+   "sourceHash": "48b2a3c34589dcd2e73b1a9832cb15b95b8c3b19",
+   "downloadedByIati": "2026-12-28 00:26:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ury",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ury.zip",
+   "sha256": "ae4c43c7196dd2056f3357227e32b5a711e0e85754297fbb375e488d6e2db899",
+   "sourceHash": "910b760c359cb92ef16fd3d61679f2ad39f8f647",
+   "downloadedByIati": "2026-12-27 11:20:28+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-uzb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-uzb.zip",
+   "sha256": "66e4254f01eb048536128082ba2f33a74fb82a09914dbd80f8285680c08c9c06",
+   "sourceHash": "2e367da5f78586706695b5b7b69ace00ea0e3878",
+   "downloadedByIati": "2026-12-27 14:13:22+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-vct",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-vct.zip",
+   "sha256": "c5c5d1dd2206dd996f89348d9c3c8973c7eea0aa8f545734c947b77445d46576",
+   "sourceHash": "5e1840d2b4a809b1c6ea4940ec7611d75b5c5668",
+   "downloadedByIati": "2026-12-27 07:32:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-ven",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-ven.zip",
+   "sha256": "64edae25499fefb93b7219690192a5d62fdbdd5640102926d2d4f20671d21842",
+   "sourceHash": "9f8eee7886b8f4524cff47f9a7327c12dd9176bc",
+   "downloadedByIati": "2026-12-27 06:58:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-vnm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-vnm.zip",
+   "sha256": "ff2a6b4d004e090dd6e50d7ff111566e101c061c0b1fa237985a1befd3b982d6",
+   "sourceHash": "6ade927596efe74d122e14fa35e8f9084711422f",
+   "downloadedByIati": "2026-12-27 18:37:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-vut",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-vut.zip",
+   "sha256": "f7b936923237ecf11e66849f10c35893d9f25e53dd5db3b0bb7bae402f281973",
+   "sourceHash": "cc2fd781b7d44e3e42beaf83e7d5dce9b8f47525",
+   "downloadedByIati": "2026-12-28 01:40:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-wsm",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-wsm.zip",
+   "sha256": "dec87e991cdb49d40398a70248d74129dffafc512450309c3e23150b5f335d4a",
+   "sourceHash": "032f81812c8a996eb38e1423956a9a4f41b77c00",
+   "downloadedByIati": "2026-12-27 06:33:40+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-yem",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-yem.zip",
+   "sha256": "f8366dc9cbd9a0afa547f626523d572b73beb585b5c1ad06b3409d4d2a43e93b",
+   "sourceHash": "9a0cd44dd2a6e79ca1c29994a6e9ee8a749d7f27",
+   "downloadedByIati": "2026-12-28 01:04:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-zaf",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-zaf.zip",
+   "sha256": "25b0b281816ea4d6df24275ed608257e5092cdff2a0da9ee37c492de3fff6443",
+   "sourceHash": "dfa476db46310a54f7c815b733f9c2cdbb82eb76",
+   "downloadedByIati": "2026-12-27 22:49:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-zmb",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-zmb.zip",
+   "sha256": "9df4287b6d151440e89e497aadab648e7f62869ef2da469d02d01f8f54948130",
+   "sourceHash": "4997688bbc384bdcbec5ff6ff29f3edf267db1bd",
+   "downloadedByIati": "2026-12-28 01:34:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "undp",
+   "dataset": "undp-zwe",
+   "url": "https://bulk-data.iatistandard.org/undp/undp-zwe.zip",
+   "sha256": "6203ee375263f5ccaade7a3c375fa99ed3f06e30d9cf093c044859f08d9f7683",
+   "sourceHash": "ed91300b73db0095dac23af32e14ed569eee5a19",
+   "downloadedByIati": "2026-12-27 14:03:22+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2016",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2016.zip",
+   "sha256": "e15b60ac3627bca04f9de8a31d9c6f7722ad09189facdf461fe79aa8b5f9a164",
+   "sourceHash": "fc22e2f67c7cacb233d1c4cf103ab9bdeb68d936",
+   "downloadedByIati": "2026-12-28 01:07:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2017",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2017.zip",
+   "sha256": "8c9a28893af06deb3791dc131a2b7d53e37b6bc40e73008f3921e560242db36e",
+   "sourceHash": "4272dd7dce6e533a6c01f0f9539771cee7add18d",
+   "downloadedByIati": "2026-12-28 01:39:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2018",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2018.zip",
+   "sha256": "7a4761aa15dadd8b29981d7d83dbe5fd394ed5de6e77e81ffecd1ef0d9dd4a74",
+   "sourceHash": "ab007e1d93a7cf83d4a294dc8b9d861ad69fc266",
+   "downloadedByIati": "2026-12-27 09:44:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2019",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2019.zip",
+   "sha256": "898663a261f551e212f15c9a74049f55d9c13267ce1c8d10ae6cf1aa6d9c1539",
+   "sourceHash": "25e9492749f27259e8f797410195799fe33a4ed0",
+   "downloadedByIati": "2026-12-27 06:22:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2020",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2020.zip",
+   "sha256": "74816b86226a76da6b41caf5eba87d4f7416bea1b59b5987c154702fee2bb5ec",
+   "sourceHash": "f8743ce03c6450ab31fcd6c80f4237d2d71ddabe",
+   "downloadedByIati": "2026-12-27 19:05:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2021",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2021.zip",
+   "sha256": "8000b6d8653ec40b4b1e2883ae394faa788c5b209172ebef7e7f24ed1fd30853",
+   "sourceHash": "990abc6a6a521379543035fb6a989f855736d053",
+   "downloadedByIati": "2026-12-27 09:30:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2022",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2022.zip",
+   "sha256": "92072801ebe4870ad74f037d2ee7a2f890d1e7b28de9d2a0abe711e0d517fa91",
+   "sourceHash": "d46ae02c2ea746ef9ab188339a498c5ea17cbb44",
+   "downloadedByIati": "2026-12-27 17:03:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2023",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2023.zip",
+   "sha256": "9ba57b095797a85b23e52c52119e1820aca159d118a35cf81a35b3ef9e831d0f",
+   "sourceHash": "34c16feeb31ec4f8a1b843f6630be5c0c41dfd54",
+   "downloadedByIati": "2026-12-27 20:26:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2024",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2024.zip",
+   "sha256": "f0388bcb76e3e675016f6396f1a7ebd5873212be3ed5074d91bb021614d9383c",
+   "sourceHash": "1d5d5230a17942ecc0d89549878cd4d16cec34e4",
+   "downloadedByIati": "2026-12-27 13:53:14+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2025",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2025.zip",
+   "sha256": "7de56729e349641447a348b06fd1b26b9420c86b4464eea82d6f3c02eb6a83aa",
+   "sourceHash": "c015885a087c99b76e43e81e0e7dc216014d540a",
+   "downloadedByIati": "2026-12-27 22:23:48+00:00",
+   "licence": "odc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2026",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2026.zip",
+   "sha256": "2affee13ceddb4823ef4bba02f02f070073e2c00d3adddc9eac7989464cec6f3",
+   "sourceHash": "adac545d174e39bbaedc7d86accc351bd81a2044",
+   "downloadedByIati": "2026-12-27 06:52:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-2027",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-2027.zip",
+   "sha256": "b86fd6f0ab4b8e0806cf043b430020481790e984ccdebed3534a283b8f97b2b4",
+   "sourceHash": "93e30eaf1bdfcb4570e50c3191a4ddaa2edb8222",
+   "downloadedByIati": "2026-12-27 05:10:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unhcr",
+   "dataset": "unhcr-org",
+   "url": "https://bulk-data.iatistandard.org/unhcr/unhcr-org.zip",
+   "sha256": "5baa8f5d54ddc60358a33268cc1e26a4971b1c8d506be188a9b9138a0e7a5e8e",
+   "sourceHash": "1764c8e4d4bdd09398a517ccc3577fbeeece54bc",
+   "downloadedByIati": "2026-12-27 18:55:02+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-afghanistan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-afghanistan.zip",
+   "sha256": "2eb459f5d45561f316969b497d70b9f425a8b1d1465817902bc5090f376d8d03",
+   "sourceHash": "7dfd7972a1b19b5d437a37e20a3644ce802f73f7",
+   "downloadedByIati": "2026-12-27 23:03:59+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-albania",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-albania.zip",
+   "sha256": "7a0aca53750e5edc7a1bac2d10d1d9482fc000738678e9dec52e60f01b12e21d",
+   "sourceHash": "222cabcc6575676052b6c9a4954dc0c4ccde4c56",
+   "downloadedByIati": "2026-12-27 17:42:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-algeria",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-algeria.zip",
+   "sha256": "026d6fa71ea532d06ee211ea75059d06236b63ee78bc2c85cdb6ef34a9936a0a",
+   "sourceHash": "c88ff1db72aa8ae0856bf7abd7dd56ac2d6d794b",
+   "downloadedByIati": "2026-12-27 09:36:21+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-angola",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-angola.zip",
+   "sha256": "2078910720c17959b25af65ea007656b919b80880a959c37b957dcee3536eed0",
+   "sourceHash": "6c4c83c7a18226d6f5697a113a9ad809e6631adf",
+   "downloadedByIati": "2026-12-27 23:02:14+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-apr",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-apr.zip",
+   "sha256": "c596d822729bb89befbecb469432610e4a055ac022842e1faa24f1eb7afb1ee3",
+   "sourceHash": "d5d468e547ce7c1cbf6d40e702cc0780339d68a3",
+   "downloadedByIati": "2026-12-27 09:54:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-argentina",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-argentina.zip",
+   "sha256": "97299d3a806315cfe0fd3f320fe351a79bce9d9255a948890d55cc330a60474b",
+   "sourceHash": "3f214e5dd9e723e8070958a4292a9902dded81d7",
+   "downloadedByIati": "2026-12-28 00:48:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-armenia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-armenia.zip",
+   "sha256": "e05de2255645a0e37a1fa687f8bdb5a9f8726af97dc5c4accc076b14e2dee4fa",
+   "sourceHash": "e70d1bf7c2ffcdc0e7c9c9954372725858abf489",
+   "downloadedByIati": "2026-12-27 18:59:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-azerbaijan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-azerbaijan.zip",
+   "sha256": "09ded087e6db54efc07e2205ca517e88adab872e48118288bfd8a40496ac4ceb",
+   "sourceHash": "a66da694be47aff58c15dad910b1523eceac8e1e",
+   "downloadedByIati": "2026-12-27 07:12:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-bangladesh",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-bangladesh.zip",
+   "sha256": "d8a52087c5b6739778b9068c0735b97a8685542d736d70bca95fe5799ab0c119",
+   "sourceHash": "5ba6aadc5ca10fa6a8084f18606242144d712bf5",
+   "downloadedByIati": "2026-12-27 20:41:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-barbados",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-barbados.zip",
+   "sha256": "b9c4a6a27c78cf522e978cebe6292bf1545cb0179549153393aeee5bd1215de8",
+   "sourceHash": "f32d269d255b1cc293d22c88f81507b44063600a",
+   "downloadedByIati": "2026-12-27 04:29:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-belarus",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-belarus.zip",
+   "sha256": "65593bec5748cc38f46e2446fdba2694b617bfc87dc96fad85714bf02718cffc",
+   "sourceHash": "c87c608117d261c31fb9921741cc21c49c247da0",
+   "downloadedByIati": "2026-12-27 07:27:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-belize",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-belize.zip",
+   "sha256": "c893b32133ecbcce6166d38b952ead308fe401019a52dfc21fb9d0f792ec82bd",
+   "sourceHash": "3738c59156d6481d29eb4eee09efc89fd4aa3a27",
+   "downloadedByIati": "2026-12-27 09:20:26+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-benin",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-benin.zip",
+   "sha256": "581a53bc5ccbba5c17714a45bc76ef2c777996939668c00ed259169d4431cb7c",
+   "sourceHash": "658d9aa22dc5f79d2e33edb3a7af55e9525f310e",
+   "downloadedByIati": "2026-12-28 00:30:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-bhutan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-bhutan.zip",
+   "sha256": "42c889b5be71b9dc7e432bda59edc28f3c7ec19d6e8cb19d1dcecdac6d4f74b8",
+   "sourceHash": "bf3b0b07766df36309ab0c4070fbe989f8a765fd",
+   "downloadedByIati": "2026-12-27 08:57:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-bolivia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-bolivia.zip",
+   "sha256": "b2fea61fd40939a77aa923872b1e1293d2129386ae3db84803212ed1dd7278c5",
+   "sourceHash": "a468d37aa02de2db11289575fb882862a0bfd499",
+   "downloadedByIati": "2026-12-28 01:36:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-bosniaherzegovina",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-bosniaherzegovina.zip",
+   "sha256": "fcf2f96f61768e3b44cad51e14f41fb6f86c9a56f37602a9bf58a1af262bc2e4",
+   "sourceHash": "8204bce7841ca5c157ba4c95b05361035a6fb3fb",
+   "downloadedByIati": "2026-12-27 17:33:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-botswana",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-botswana.zip",
+   "sha256": "722d7ed543251d373a506415042a0ec8ebd496d378fe62a26eec97e18d64bafe",
+   "sourceHash": "1d0f3553940e50c78b870e9e3359e1da2177f6b8",
+   "downloadedByIati": "2026-12-27 22:17:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-brazil",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-brazil.zip",
+   "sha256": "dfa99b16ab3c0ed97b1a7fdc39a1767c17c69c1b5fa8382f8f7d1cbdc051b572",
+   "sourceHash": "227352ae1201961558787c06696a2685cd6621e6",
+   "downloadedByIati": "2026-12-28 00:35:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-bulgaria",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-bulgaria.zip",
+   "sha256": "026eab3d4ee426ce17db3a691d19d87c92cafc3e112d0b4e91c5728d5186cc70",
+   "sourceHash": "187c361cb23292a6b2c93455c97957ba02b37dd6",
+   "downloadedByIati": "2026-12-27 14:08:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-burkinafaso",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-burkinafaso.zip",
+   "sha256": "ee50ff8a36430dc1ba7a3e4feb616bdc1d99d8b30908e579dba66b0e7faa5b78",
+   "sourceHash": "b1c2f483c48afffde2a3b369a64cd87145e53dd9",
+   "downloadedByIati": "2026-12-27 17:41:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-burundi",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-burundi.zip",
+   "sha256": "4458136a85ccd884a5b5716f6fc880374a669ee277bf88791c93887d23540c73",
+   "sourceHash": "8855b295c55470ad16d7a79e360425d9f56c7755",
+   "downloadedByIati": "2026-12-27 20:30:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-caboverde",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-caboverde.zip",
+   "sha256": "81b10aa9eaeea57c36fe79677f7cfe09ed1788c18b9f0da50cbaedc00dc82c5a",
+   "sourceHash": "0f4cea9adbd9dd98e6ba0530546a6316d411f86b",
+   "downloadedByIati": "2026-12-27 19:10:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-cambodia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-cambodia.zip",
+   "sha256": "de3c97408fd7e0cfcf865bab2efd15fbc9b8fc36f23473ec7b6354725777be8c",
+   "sourceHash": "9ab7f9e5455c7c8251e9f9c1fae6285bc10d8603",
+   "downloadedByIati": "2026-12-28 01:15:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-cameroon",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-cameroon.zip",
+   "sha256": "a9da9c0709f55b99e1570628dd53fed4331b7a5e586829f6a66705cd9d5c94b9",
+   "sourceHash": "72169ad60409d0d4f003cfac7d41df112016cfd5",
+   "downloadedByIati": "2026-12-27 23:09:40+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-centralafricanrepublic",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-centralafricanrepublic.zip",
+   "sha256": "0a04d6dbf519525fa471fe45b33a073c1b312e7780d9b019236c4fc26aed1b7e",
+   "sourceHash": "fe44ea8bbdd95e222d5601bfe4d45204d763a2c6",
+   "downloadedByIati": "2026-12-28 00:53:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-chad",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-chad.zip",
+   "sha256": "cbae648fd0088a05a466dc63d477b68ae1b7bb0929058bbf97bdc2de538f8bcf",
+   "sourceHash": "6c908b4d8cb30da71b3669661cb66573040d5c62",
+   "downloadedByIati": "2026-12-27 23:12:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-chile",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-chile.zip",
+   "sha256": "9ff47ae73d5fd10cc4b80cc7b9147883e2a32cd1bb876d0d60a321f8ed2dc539",
+   "sourceHash": "7feb07506f5b3fce67adaa62084ddec18dfc542b",
+   "downloadedByIati": "2026-12-27 21:04:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-china",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-china.zip",
+   "sha256": "98adbbef5eb3641ab5cad3465a7adf8caface9016fd5ccfdfecc7284bf507957",
+   "sourceHash": "c78feee586c87fb386f6b38731a8bd5cf36e245f",
+   "downloadedByIati": "2026-12-27 06:31:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-colombia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-colombia.zip",
+   "sha256": "31a1224d887d4080b19947dc56a8c247782d002e080025be4f9dd8de2250e776",
+   "sourceHash": "92c896376ec5629eca38c0be20ce8ee0dbce8e5e",
+   "downloadedByIati": "2026-12-28 00:40:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-comoros",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-comoros.zip",
+   "sha256": "215345b150de078120aaee4eae3b203d4a2d2386a47966a05dc7803b532bb3b0",
+   "sourceHash": "0ce6ad7b2be4e0646d5d330fc02d8ee51b7c5e82",
+   "downloadedByIati": "2026-12-27 06:29:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-congo",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-congo.zip",
+   "sha256": "8bdcea932e39be88e2379ed1ae6bdc5b245b24a4f3540351a75fd836c6a4ae4c",
+   "sourceHash": "e5233f8f393b0de0c841c955cc17f6a040d54b0a",
+   "downloadedByIati": "2026-12-27 20:21:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-costarica",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-costarica.zip",
+   "sha256": "70642911d69c5d8dd00604852cbb2d80fd47635eabf7b9d0ad4aefbe2a1a503c",
+   "sourceHash": "34c3ad6392b79daabbe9e1642e2af16cdca65df5",
+   "downloadedByIati": "2026-12-27 13:34:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-cotedivoire2",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-cotedivoire2.zip",
+   "sha256": "43221bda81a6122658417dba22b649051a4b63fb44b0253db2efac2bd7963569",
+   "sourceHash": "62479edf5f3023ea9dc57d7cee6dc590a8a5d87d",
+   "downloadedByIati": "2026-12-28 01:28:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-croatia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-croatia.zip",
+   "sha256": "65d27b8321415c2d78771b045f9be255ae5fab8821e9d02f8a9d32faf4573dd0",
+   "sourceHash": "cb9117003b11e9e34832c4a2780bb2798870af3b",
+   "downloadedByIati": "2026-12-27 16:02:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-cuba",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-cuba.zip",
+   "sha256": "65904bb4096f52503b928f4f9aad868418c8f941638bb5296aa9ddfa9de63e98",
+   "sourceHash": "7e3ded385be695086695c9388e4867a411f39b5e",
+   "downloadedByIati": "2026-12-27 09:34:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-djibouti",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-djibouti.zip",
+   "sha256": "8253d7e459a79387f5e9f04b07aa36f96b5af18897095f5afc31b5b42f5494fd",
+   "sourceHash": "80cbca458554739352e2c865c965a996bc797cb6",
+   "downloadedByIati": "2026-12-27 09:50:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-dominicanrepublic",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-dominicanrepublic.zip",
+   "sha256": "49a2b09610120170f83a63f6efc5f8ef94bca01d5a0e0e69bc9ef3139a863f65",
+   "sourceHash": "4673b9eadbad883556d59995e04662b4b28cc216",
+   "downloadedByIati": "2026-12-27 17:29:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-dprk",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-dprk.zip",
+   "sha256": "ea23eda45fd998f20746f658fef8eac381f71c294c1706a91398bd12f91e56ce",
+   "sourceHash": "c18ee76f5e13cbe1d335d178a30c98db24424f57",
+   "downloadedByIati": "2026-12-28 00:49:33+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-drc",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-drc.zip",
+   "sha256": "956ab66ebbed66f86127ebfbcbd25327771bc5a6f45d121a7af7867fc14b759e",
+   "sourceHash": "e966941a9812c83e74a6c1c801eff6956593b4cf",
+   "downloadedByIati": "2026-12-27 22:53:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-ecaro",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-ecaro.zip",
+   "sha256": "4a93467cb7d90b00817b007d809964a02c204748c6c75d5eb3954d1772853d5f",
+   "sourceHash": "312367e2c5fc460811f5d5aac42cd08879d6b3ed",
+   "downloadedByIati": "2026-12-27 20:37:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-ecuador",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-ecuador.zip",
+   "sha256": "bc525228c951f0111fac19d1919744c86bc496143690fd86014503930cb7b85f",
+   "sourceHash": "c1acc7ff4170dc4546c4b34180353586835e5bf1",
+   "downloadedByIati": "2026-12-27 22:36:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-egypt",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-egypt.zip",
+   "sha256": "72503ad39760c5e76e20eeaf4b37e40ce73185101e868ca4d723c37463ed9f0e",
+   "sourceHash": "6975a78e38a36a893d717cf10e7d4bda949f1756",
+   "downloadedByIati": "2026-12-27 22:24:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-elsalvador",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-elsalvador.zip",
+   "sha256": "62d1cf3dd50f395851742f7249a29ece8ef799c28600041d8b9ae768de7f1cda",
+   "sourceHash": "43eef949a527342c3b4e775cd9c2591bc4f024cf",
+   "downloadedByIati": "2026-12-27 20:38:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-equatorialguinea",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-equatorialguinea.zip",
+   "sha256": "b506535fad3574af001399d13dbff9f14e4f6c3b1d6f496da39982be98904864",
+   "sourceHash": "c4d940fbec921d5a0298844d3f11b9e19330c323",
+   "downloadedByIati": "2026-12-28 00:37:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-eritrea",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-eritrea.zip",
+   "sha256": "faf3ce43d0bee6379f80967c504bd598ac65100fe13d7e9797ae600752dade44",
+   "sourceHash": "0fcfc68c4ec2f191cbc6fdfda72e7874b6ca7191",
+   "downloadedByIati": "2026-12-28 01:03:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-esaro",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-esaro.zip",
+   "sha256": "1438d78b76f138fd4d0e2897330f64d7adb391c6875b6591bd3252d8474f4eec",
+   "sourceHash": "fa54f0542b71f5a9771c61b3ac02358d334cc349",
+   "downloadedByIati": "2026-12-27 23:27:28+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-eswatini",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-eswatini.zip",
+   "sha256": "0d16347a892eb2b3fed21a769fca7d767881fffc167b796925c6f81daa9a6040",
+   "sourceHash": "b03c639b31ca98af6dd6b228e1a43ce9c07dd00c",
+   "downloadedByIati": "2026-12-27 07:26:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-ethiopia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-ethiopia.zip",
+   "sha256": "e8269d4c2a3f9d58cc6740834d0b2d2bc6576a2db0199e50fc38dea2703fa69c",
+   "sourceHash": "8a3fbaa1f8a1e6edae62ec6b65f1dadc2f561d4f",
+   "downloadedByIati": "2026-12-27 02:21:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-gabon",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-gabon.zip",
+   "sha256": "3b8bc64beb53edefa72560e13348ed88a0d3389756908f08ed17b3e1173fd875",
+   "sourceHash": "f8426150f3b2d48852c63da35734e6dcdcec8455",
+   "downloadedByIati": "2026-12-27 12:15:59+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-gambia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-gambia.zip",
+   "sha256": "3fc11b2f2a026f0906d96640e5f704f53b97da8a3402a1a3cbadc0aa5dc45119",
+   "sourceHash": "48ea4b4caab879a2164325b596166000bc78e283",
+   "downloadedByIati": "2026-12-27 15:36:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-georgia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-georgia.zip",
+   "sha256": "a9d08ba14ca6de4001b59755929d2275538318591ddbef984033de1aa0a3f1e1",
+   "sourceHash": "11ed12b07ec948e5b3a1ae07c3299990d3efc562",
+   "downloadedByIati": "2026-12-27 05:10:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-ghana",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-ghana.zip",
+   "sha256": "591418c6e02633e00020b2634c1cb6180c5ed08d83fd2e6e1a4c91de0a6426a5",
+   "sourceHash": "d89eb35b3154172105ce5eba59130540183a010d",
+   "downloadedByIati": "2026-12-27 18:45:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-greece",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-greece.zip",
+   "sha256": "b0fbd58d3dc34f70473b7f6623b30f0ce47c814c1459c627bc738abce95c0f3c",
+   "sourceHash": "0d806273cf72c578d0cfaeb3489021fb9ffeba93",
+   "downloadedByIati": "2026-12-27 21:10:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-guatemala",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-guatemala.zip",
+   "sha256": "6472053e43e301de5251d2969e04a243ab77b59b091b60b90e449ca861627b1f",
+   "sourceHash": "1503655db17feb2e2b2c596c8824e4d22861703f",
+   "downloadedByIati": "2026-12-28 01:37:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-guinea",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-guinea.zip",
+   "sha256": "fcce8b3770d8490ae47d1b0bf20c25a628fc3e0f51209c9be81622eb063a3897",
+   "sourceHash": "8e2e8e7e7716ae44f5e575e7556809215d869daf",
+   "downloadedByIati": "2026-12-27 22:28:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-guineabissau",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-guineabissau.zip",
+   "sha256": "9ab20472f1876a91f5b7d6357215b956eb5a870928389b13f9fd2a8ac5923e6e",
+   "sourceHash": "ebb27f033432e165b444821cffa6accd54f2caa9",
+   "downloadedByIati": "2026-12-27 04:42:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-guyana",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-guyana.zip",
+   "sha256": "71dc436c7e7dac96b0792baaad1222eafbb9e92527d52d9e3cb9419963758c0d",
+   "sourceHash": "431e303500b77fa9fea11422ddce6803e00bd486",
+   "downloadedByIati": "2026-12-27 09:19:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-haiti",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-haiti.zip",
+   "sha256": "af58b3e4fc116b0841477f6ac5b5623f02586b866a6c84db5b755a552cbd6ff5",
+   "sourceHash": "8f432f5cb55c63bde40128ead3f9bd4f2281e346",
+   "downloadedByIati": "2026-12-27 02:02:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-honduras",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-honduras.zip",
+   "sha256": "58e8207b81cc9b3a8c577562f9168b197ced672553793d4fb859907ddad7b7b7",
+   "sourceHash": "e133c434feb68d0befc555a0651251f8d2f13219",
+   "downloadedByIati": "2026-12-27 04:53:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-hq1",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-hq1.zip",
+   "sha256": "5c0d401fce8ef423f424ea9f85ef64bf3d99bce9d6148b313924b1cf95f5aaea",
+   "sourceHash": "4534eac32910771ac8e1060e917e9cf1df1bd44e",
+   "downloadedByIati": "2026-12-27 21:21:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-hqs",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-hqs.zip",
+   "sha256": "d9b178c5117f363f976c6006a7c76cab4d0ccea53cc467957907c2232cb54100",
+   "sourceHash": "4f9e9ff904676f3b55182507f07ab6afdf17c292",
+   "downloadedByIati": "2026-12-27 20:21:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-india",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-india.zip",
+   "sha256": "7ac0566f3473cf2967a321a42dde0a7b1f2ab1f700d90d8826b3536757d12af0",
+   "sourceHash": "87dde54b27e91d2dea759206a913fc0b9fa86006",
+   "downloadedByIati": "2026-12-27 22:53:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-indonesia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-indonesia.zip",
+   "sha256": "c2a29eb7f6fe148b162551eaccec84b7745eb24d465af62aee2c48e7d2a9bd17",
+   "sourceHash": "a1bf6229e2a11da80d367fb17204375e821c5f26",
+   "downloadedByIati": "2026-12-27 22:41:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-iran",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-iran.zip",
+   "sha256": "8de0803b18ae0fba5b4bdf8edfa3d82ec9fba1e3cdbf86926829c9263d19289c",
+   "sourceHash": "df2a3f1c4087f0a1475690f58dedd3f6143aaf8a",
+   "downloadedByIati": "2026-12-27 23:28:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-iraq",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-iraq.zip",
+   "sha256": "7530200367d4ca83cc73ebb488a405710a5e67fad7408355a37467b04d59840e",
+   "sourceHash": "1e2b12749adfa0577ce64541d36ef4cd91d4d020",
+   "downloadedByIati": "2026-12-28 00:56:57+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-jamaica",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-jamaica.zip",
+   "sha256": "3bb267fd0bf0cbb3f053504ee073ace6526e862e4c70fec7d7c32283d9d5a2fd",
+   "sourceHash": "8b6dd573f61478067bf52eb86aeeb0723b563927",
+   "downloadedByIati": "2026-12-27 06:20:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-jordan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-jordan.zip",
+   "sha256": "36246ea63b495007d6fb2b73fc03efebe0ca825d2d8e6aebbca03f0296d0d26b",
+   "sourceHash": "970b25884d9ae126c6304aa068a22f5774b84491",
+   "downloadedByIati": "2026-12-28 00:48:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-kazakhstan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-kazakhstan.zip",
+   "sha256": "81967606bfc92ec9d28d3824fcfc7f2807d8a919ca20ac269a7ba8b4a414e0b6",
+   "sourceHash": "c5d18443935db87c3cbcf5c907ac3a9e740064bb",
+   "downloadedByIati": "2026-12-28 01:35:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-kenya",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-kenya.zip",
+   "sha256": "dba401eb9d24f8bc5dafeb3750b92ba786d4c9bdb4bf1366dbcf3cefc282b7bc",
+   "sourceHash": "8f038bc1b67bde09be9da5d82e8f2f4e8500f509",
+   "downloadedByIati": "2026-12-27 20:19:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-kosovo",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-kosovo.zip",
+   "sha256": "bbfd16657e886ca63942c9070304376809d0472db224fcd14c88525519f7e5ba",
+   "sourceHash": "dc33a0f5ea13c87e86ea87919d9b19df1d049a5c",
+   "downloadedByIati": "2026-12-27 07:06:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-kyrgyzstan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-kyrgyzstan.zip",
+   "sha256": "29609bf9173d5088017e17e225b6fe9c8e0183b3b59dbb67d676d202bdb2f791",
+   "sourceHash": "d6f52ae6addc482b51963fe6954b1160459090ec",
+   "downloadedByIati": "2026-12-27 09:17:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-lacro",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-lacro.zip",
+   "sha256": "88114df62ccf2e068f706ef37ca04b51571b69e6c89b1b9aaddd41f8e4c3f300",
+   "sourceHash": "d0b9ddf9e2bc08b44330b44eec12549d096da4e7",
+   "downloadedByIati": "2026-12-27 22:42:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-lao",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-lao.zip",
+   "sha256": "b0fcad3e84f39cb887ed8e3957b33d5a7eb8592b52a7171447b2411afafd1c0a",
+   "sourceHash": "0dd4d131f0bad6dfec0c81cc4fbc2529bf6ed69a",
+   "downloadedByIati": "2026-12-27 04:22:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-lebanon",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-lebanon.zip",
+   "sha256": "3b5882892ce07f418038cabdf19eeb7dd8943e452af365460c6ee819b6c2c09c",
+   "sourceHash": "4243e8255e28051ad8414b25584db007041e08da",
+   "downloadedByIati": "2026-12-27 21:07:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-lesotho",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-lesotho.zip",
+   "sha256": "eae1b19aad3d94fed1a11a5f111b298ed582f57fa72616dea60e0237eb62da02",
+   "sourceHash": "74ec07539a55e9a9eda279712353fc735188f1b3",
+   "downloadedByIati": "2026-12-27 23:14:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-liberia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-liberia.zip",
+   "sha256": "b07053da437b1495f4218e2a04230171cc201b7afbe90c9225dcd630a59f3994",
+   "sourceHash": "b51d19009785cf8873a3286d012cc0fb43115793",
+   "downloadedByIati": "2026-12-27 22:32:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-libya",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-libya.zip",
+   "sha256": "6dc4749a064c1e7821cd5e0cbd7fa253016749211b897cdb5d9f4cb8af6c35f9",
+   "sourceHash": "ceca5b23c268c6b2800edb41835454c65cac2e20",
+   "downloadedByIati": "2026-12-27 16:59:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-macedonia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-macedonia.zip",
+   "sha256": "8a5de4823fb8281478bf30a812b3b1e798a91bfdd71f0509a7aa996712271329",
+   "sourceHash": "af55a768faa7cf45f414366a40cc482a1acc44de",
+   "downloadedByIati": "2026-12-27 22:16:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-madagascar",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-madagascar.zip",
+   "sha256": "31d602cb99ad4f219f80d610290cfa415366d084fb7cae43d9c04e2304450c81",
+   "sourceHash": "5f9dffb578eb9877e069798fb39bc93cff1e54fb",
+   "downloadedByIati": "2026-12-27 20:41:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-malawi",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-malawi.zip",
+   "sha256": "8756067c384fba58ba8e4ab560a42c458316fa2edfdb9dde91f8adfc81f7f8ac",
+   "sourceHash": "d5f6187f3fa06cda38a7b554f1c5da2fa9caacfe",
+   "downloadedByIati": "2026-12-27 22:56:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-malaysia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-malaysia.zip",
+   "sha256": "2e6c35a229a6fe0bc0d7a3def6e15ee298a38cc8d373f43171104a9a62e8a663",
+   "sourceHash": "e9120a4e79462cbdffd1cde516f2a16df38ff813",
+   "downloadedByIati": "2026-12-27 07:30:02+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-maldives",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-maldives.zip",
+   "sha256": "8f38accd91443710927b469890dea1f422815bad595be35f1e0c39a9103de6f7",
+   "sourceHash": "5319a0923a8df15c7ba2b39048dfcdd13626875b",
+   "downloadedByIati": "2026-12-27 22:51:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-mali",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-mali.zip",
+   "sha256": "4c0d8e00ed2392083d172e24d162bf6467df2723a1890804db0c82016959d5b0",
+   "sourceHash": "107aec9d292908d2e735b5cfbd0928f464aa94fd",
+   "downloadedByIati": "2026-12-27 21:27:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-mauritania",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-mauritania.zip",
+   "sha256": "cf73bdfd474561728424f65ae026e1c71bcd6591b4542298f16c943aefa8f237",
+   "sourceHash": "3780ed79bec168e0d595844f3acfeb4e8b407128",
+   "downloadedByIati": "2026-12-28 00:27:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-mena",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-mena.zip",
+   "sha256": "789f512b530628ff60e08c594d8b7464cc91e82ca45122d7570f03578bff5bb7",
+   "sourceHash": "6897392c039355c1f4e2cdfdffc7c4194fc23f97",
+   "downloadedByIati": "2026-12-27 20:44:13+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-mexico",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-mexico.zip",
+   "sha256": "41ac5dc6df72081ed35f8c54edbe1de5259ec04c429697f1f7726e624aaf1a17",
+   "sourceHash": "2cca2c2cd1028d04e8eea17bf184e8f1ef3980ad",
+   "downloadedByIati": "2026-12-27 04:13:24+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-moldova",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-moldova.zip",
+   "sha256": "59a1e00fa34872bc54d23ba2f9684cdd8377ddf2dc04298df28b91ce3a8acea4",
+   "sourceHash": "f86ed57ab8800f592e0cbd178664ab725c24661b",
+   "downloadedByIati": "2026-12-27 09:41:26+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-mongolia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-mongolia.zip",
+   "sha256": "6da64e13d9b34e40d3e967ecf7adf84f3b27f6aa72989e638cd5ec613fd57e92",
+   "sourceHash": "9ebeacd008d75fac7234114a3e4ab1a18d7499d0",
+   "downloadedByIati": "2026-12-27 04:43:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-montenegro",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-montenegro.zip",
+   "sha256": "03b71f8632cc5908aef332c1e07bf9cb2b86b6a4ff38da9216268593fd2174fe",
+   "sourceHash": "4484faaaacf0de5291f9f7b146e05e397213e643",
+   "downloadedByIati": "2026-12-27 10:00:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-morocco",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-morocco.zip",
+   "sha256": "513d24b839a83a07c6339868f710097a561efbe05a4d2f239d8d71aaad00bc43",
+   "sourceHash": "ac8c03bd91879cbd8243afb88961281824f6ec25",
+   "downloadedByIati": "2026-12-27 05:17:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-mozambique",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-mozambique.zip",
+   "sha256": "c010fe685910bbd30df85242a16994fac2ad80c3401462d1be45b01afa3101b8",
+   "sourceHash": "a31f50048f11af7c07f78e2f07807e7aff53f4f5",
+   "downloadedByIati": "2026-12-28 01:00:24+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-myanmar",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-myanmar.zip",
+   "sha256": "03ba2656f66a1806c96a97983169278b06bde6283828d60a11feed8a58d89e86",
+   "sourceHash": "3437b38d4184754c3b5862d2d83ca55492c672f4",
+   "downloadedByIati": "2026-12-28 00:51:33+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-namibia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-namibia.zip",
+   "sha256": "6c0a2ad5b8d84a20cd60b6aec8414300116c9b623ed9d9e8a887496e551e9c2c",
+   "sourceHash": "aca759881239c4f8f86bb12758136e4501907724",
+   "downloadedByIati": "2026-12-28 00:55:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-nepal",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-nepal.zip",
+   "sha256": "271fc9b5d2967f7a694598d7c767b718a8069d22f0e388ce4b3cb6d3c07dc7b3",
+   "sourceHash": "2d190cfad5b5aca5a5c643d4a7d49590461b012a",
+   "downloadedByIati": "2026-12-27 22:54:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-nicaragua",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-nicaragua.zip",
+   "sha256": "90037417f03cc9312475d658844b4c42375e2f064537e226aeb483bdd10bce8a",
+   "sourceHash": "27f4836e24e766e797e016d5873e4d0ec04549d8",
+   "downloadedByIati": "2026-12-27 07:07:48+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-niger",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-niger.zip",
+   "sha256": "9cb0532646df618d40026a4d02b0615e2035c6296e41e005d79e37676a2a0cf0",
+   "sourceHash": "7f094285459547ee7782e2a8d25140be54b75a19",
+   "downloadedByIati": "2026-12-28 01:24:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-nigeria",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-nigeria.zip",
+   "sha256": "aaefea552adf584bff83b96ba6a2beed05467290c45e34f811f85c692c75f62f",
+   "sourceHash": "564a166f18cf47bb17182469cfb0d7e0e79d0263",
+   "downloadedByIati": "2026-12-27 23:05:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-oman",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-oman.zip",
+   "sha256": "2a5cd314a5d81295d40948cd62cd77ad8d72f9e5218a159979f4da722b15fb8e",
+   "sourceHash": "e663a4ecbb351b78045e98ac1c728449c85cda96",
+   "downloadedByIati": "2026-12-27 09:24:14+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-organisation",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-organisation.zip",
+   "sha256": "66b9a5354891bd52055656c20dc04ddf3ba92df3f6e516e26024499a12084434",
+   "sourceHash": "6b8667ea59209100142be1e60612bd267b39508e",
+   "downloadedByIati": "2026-12-27 06:51:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-pacificislands",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-pacificislands.zip",
+   "sha256": "f8ec7b57746ae38657ebe40bc0d39379f65e5900677c2fc7c0f8e69ef420a551",
+   "sourceHash": "d08610b1a81287e3e815c2c15a1e16a878e8bc95",
+   "downloadedByIati": "2026-12-27 19:09:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-pakistan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-pakistan.zip",
+   "sha256": "4a562f2f03c30fc21aa14e5d01dec73a1bf12dd01747523bdb320016c71486fd",
+   "sourceHash": "cd043bf52e028c45b60145d843d72359b7765246",
+   "downloadedByIati": "2026-12-28 00:37:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-palestine",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-palestine.zip",
+   "sha256": "6be3f5a0e31c181ea5726933bb1d929216e3d15166b53738a5b9d0a356bdbde2",
+   "sourceHash": "0a9f1330ff46ebf9f3add29b0d0d49a00ef267b6",
+   "downloadedByIati": "2026-12-27 22:25:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-panama",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-panama.zip",
+   "sha256": "02278e234b4f0908e3ec6a1eff38c105a321857bbf1edff7cd87ab76f74f192b",
+   "sourceHash": "b3582d27c59620c51c87f0eb57d301287c92edea",
+   "downloadedByIati": "2026-12-28 01:26:32+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-papuanewguinea",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-papuanewguinea.zip",
+   "sha256": "85a94c615c907d3dd7b91d4b56c7f61a8a25cda8d95327232096965436da43a8",
+   "sourceHash": "625ddd79debe173d490dafad75e5bd30983d5b50",
+   "downloadedByIati": "2026-12-27 02:12:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-paraguay",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-paraguay.zip",
+   "sha256": "aec215fe00b0c65bf9af7f4ce85770d60599d099729832813cf67d42319d716b",
+   "sourceHash": "031909e3f66091a7c62dadf120838783a59d9af6",
+   "downloadedByIati": "2026-12-28 01:48:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-peru",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-peru.zip",
+   "sha256": "1883d5289bc9bc43da516672f7743e989cab3273cd9c5f3c357203d6bda8fefe",
+   "sourceHash": "79c69bd6e9aa0343093650f9885c723044fe0122",
+   "downloadedByIati": "2026-12-27 09:04:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-philippines",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-philippines.zip",
+   "sha256": "7cbfa9f05af1d02c903330ae8b31f1fbad6ec5d2dbd4f5a960cfa1ae577c981a",
+   "sourceHash": "21e6e246a7895e00940436403478326737626883",
+   "downloadedByIati": "2026-12-28 00:41:57+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-poland",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-poland.zip",
+   "sha256": "fd2ab017e3665e2d812633c9ec763451bbae0c8f7b72d863b6e400a9495ea10d",
+   "sourceHash": "71224db715f1ce25db61ba63b52e49aa1eba7076",
+   "downloadedByIati": "2026-12-27 08:41:28+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-romania",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-romania.zip",
+   "sha256": "ba660d3456bb873eff31852fe637f9b1e191560f75378e9aacc16863d6cdf58c",
+   "sourceHash": "f2df0fb7335199be87583b07bbdb478f2ef7639c",
+   "downloadedByIati": "2026-12-27 12:23:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-rosa1",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-rosa1.zip",
+   "sha256": "f8b4289b39a8faceaa3b1e78270c35e6dc300f950ccf308113684d28f0e875d6",
+   "sourceHash": "6084c1ba64897af8e8856de21c3c34ca5bada52e",
+   "downloadedByIati": "2026-12-27 09:06:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-rwanda",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-rwanda.zip",
+   "sha256": "3270f4b9ebfb23adb3dd18b09d7570a16f183099e38d016959610f43ec809995",
+   "sourceHash": "72185679ed538f96ef6ea4a49b2b5ae32fa6ac80",
+   "downloadedByIati": "2026-12-27 20:58:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-saotomeprincipe",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-saotomeprincipe.zip",
+   "sha256": "9de200e32ff5db09149d4fbdc90ec7bfafb24b80c88949540d871681603e265a",
+   "sourceHash": "b721cfb0f7f2c7cd258e516c706bce3af2b69cac",
+   "downloadedByIati": "2026-12-27 11:45:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-saudiarabia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-saudiarabia.zip",
+   "sha256": "bbc3c0ba0d902821a42c2939e110352b5f192b4a09c79d102bd8a72b8296232d",
+   "sourceHash": "77bbdcb56c7975e8fab776c628e921e1ba2fc41f",
+   "downloadedByIati": "2026-12-27 08:50:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-senegal",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-senegal.zip",
+   "sha256": "a8f4f6479deaa73675c78b99bec308dc95c8a9454b7a8161c53c8e90486b9648",
+   "sourceHash": "88d71c106a236bd71449f7173b65188fb0bd21e6",
+   "downloadedByIati": "2026-12-27 11:54:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-serbia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-serbia.zip",
+   "sha256": "251e4d3277e8125b931edb76c5bd5c79b18edb418bf4f2fa99c92375e8df0c82",
+   "sourceHash": "dbd571ac79d9a96338f89e3ea7a06a2b3b57b9a0",
+   "downloadedByIati": "2026-12-27 23:24:25+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-sierraleone",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-sierraleone.zip",
+   "sha256": "eb590cc7358191d41cd790a9b8e13c707102f35cac8d7b666249ff99ae8a6b33",
+   "sourceHash": "31db4fe95451b65659f2848023dfee8abad2e0c6",
+   "downloadedByIati": "2026-12-27 20:58:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-somalia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-somalia.zip",
+   "sha256": "f8c00ca913d1b44a9ecb24020958d00ab46d309c58561e6248b8f0d088e63de0",
+   "sourceHash": "5606ab5addea76c1ee4a6c543b4f7d10986dc610",
+   "downloadedByIati": "2026-12-28 01:55:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-southafrica",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-southafrica.zip",
+   "sha256": "29848acf62cf691d1d624fbcdcb5226ede0cdca5acc8693cb15c1e7ee59f37cd",
+   "sourceHash": "c90814417774f7b2a1cf08e1185cff901a043090",
+   "downloadedByIati": "2026-12-28 01:22:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-southsudan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-southsudan.zip",
+   "sha256": "8f062624ad48225ff9676599387cc35326c1b524c1722b15dc39b08c4415807f",
+   "sourceHash": "8db22c2ce717c0afef492d99a7ab4804854a429f",
+   "downloadedByIati": "2026-12-28 01:22:40+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-srilanka",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-srilanka.zip",
+   "sha256": "deff3bf68bd983dc576f6dfae08b455829146c81e9c866ed6c91ecaac3938503",
+   "sourceHash": "f19c55dbfa4bac6786193bffd0560dffc5325f63",
+   "downloadedByIati": "2026-12-27 23:15:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-sudan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-sudan.zip",
+   "sha256": "d24d348be1053de23f7a9afb3c6bdef64dc7dc934a9d51548fe588301afd509e",
+   "sourceHash": "1e5b438c0f8e79a79abd863c7b3e68c9540b2314",
+   "downloadedByIati": "2026-12-28 00:32:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-syria",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-syria.zip",
+   "sha256": "19b11fb84810aa98646f79469e821d091e7c8c7ad1c98a5d65a51355571b8c54",
+   "sourceHash": "a79eca035c55ec4e23de88d270eabef945261675",
+   "downloadedByIati": "2026-12-27 20:38:25+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-tajikistan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-tajikistan.zip",
+   "sha256": "7b63ba3f0922f8e50e8a0e8ba0dbfe43319bc9c6c820d678dac97fb21fa2332a",
+   "sourceHash": "ac019a526b79fed911d348bd2d69524ad694efdd",
+   "downloadedByIati": "2026-12-27 12:20:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-tanzania",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-tanzania.zip",
+   "sha256": "767750fbe2cd9f6d7c78e555bc717ca70f46aade3bb9d2c74a78ba657f99bd50",
+   "sourceHash": "2d35f3909c79fd7167bbd3085aac52b4f47bfcc4",
+   "downloadedByIati": "2026-12-27 22:50:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-thailand",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-thailand.zip",
+   "sha256": "c93a817cc4f7c3c8885ff9a4886da87d43b95ff2e1827afc969d2e344d31c0d5",
+   "sourceHash": "4a3089aaeca536b1298b0bb37f16a12966d548e4",
+   "downloadedByIati": "2026-12-27 23:13:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-timorleste",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-timorleste.zip",
+   "sha256": "1034c25348743045733c77c1a37070f7e293c188d6b3abe23941496df3872873",
+   "sourceHash": "7cd6d5b5577825e7d02d1881ea0553fefc4a4a07",
+   "downloadedByIati": "2026-12-28 01:05:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-togo",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-togo.zip",
+   "sha256": "d1130ee0921c98dc95b98f09878bb2cc8e7428f42fee0d8e6c060590c72c4e75",
+   "sourceHash": "2487418ad2b96cc01e7befbb72628394955e3e42",
+   "downloadedByIati": "2026-12-28 01:39:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-tunisia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-tunisia.zip",
+   "sha256": "a9f828a1e605f29e2b8ca5772e336d17b0c3c349fa02cd5aea69bdc9cc7c2c4d",
+   "sourceHash": "01cb9eb85409d4dd05af647ced3a97aba10ec412",
+   "downloadedByIati": "2026-12-27 06:43:52+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-turkey",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-turkey.zip",
+   "sha256": "a6abe782c5be8300c7e9526ad56f8f57e5801049c2a0394f5b3b31345b3a992a",
+   "sourceHash": "3a2692e8f8364b68aa3380597cf3e3329a584efb",
+   "downloadedByIati": "2026-12-27 22:28:29+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-turkmenistan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-turkmenistan.zip",
+   "sha256": "68e2de9554473b49254029bbde2501554825087b38af5a918e68354203779ecf",
+   "sourceHash": "854fd29d8b86bc875c7fd05c0520f0bc755505f5",
+   "downloadedByIati": "2026-12-27 08:56:44+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-uganda",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-uganda.zip",
+   "sha256": "b8fe1b0d9c0118d70b299354276071c6db0dc58791610d7ae83e9be96cd10621",
+   "sourceHash": "29346e4450ad17d88b5ebe806a161c97f431187b",
+   "downloadedByIati": "2026-12-27 22:55:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-ukraine",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-ukraine.zip",
+   "sha256": "c1ce7368d809511889a654a01a3f359c37b32e1d08efa0ec9dc9c8d44212ae45",
+   "sourceHash": "ee23f1d8036672d606a78dddef282c6b9db08763",
+   "downloadedByIati": "2026-12-27 11:51:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-uruguay",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-uruguay.zip",
+   "sha256": "b62d184432ed84f79b282592a6683a3234efb048d25aae41471f4568530e9343",
+   "sourceHash": "e4cbe5fb8f5dd3db18f349cede383e4a4c99d875",
+   "downloadedByIati": "2026-12-27 12:04:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-uzbekistan",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-uzbekistan.zip",
+   "sha256": "0601595ae82fc77e686618b745fbd41beeeb989c6eecba2cbbe06cc91ee16cb9",
+   "sourceHash": "d02440d90cd7dece057cf0c6eefb77330c9bc496",
+   "downloadedByIati": "2026-12-27 22:21:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-venezuela",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-venezuela.zip",
+   "sha256": "40c7c2c9f8c8870a10d612a7a03866a3ac4cde17387ad5c93df55f83b3f44b2f",
+   "sourceHash": "cb211f9844521cd9f56ffbffcb73fd30ee68ec83",
+   "downloadedByIati": "2026-12-28 01:12:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-vietnam",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-vietnam.zip",
+   "sha256": "c644f4ed63f30053c5e635e2b929bfc981c1b3322e458114eea61845e0d24517",
+   "sourceHash": "27384ba02f4ddb61ac942dbdb713ac1dfe309340",
+   "downloadedByIati": "2026-12-27 21:02:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-wcaro",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-wcaro.zip",
+   "sha256": "803e2514a8a257461f7ed84b8b6c47cf73b3f4f0f828c5b91680a48176cca6d8",
+   "sourceHash": "91869e5425c04ba8f4e732b927c5c65e3fe6ce1c",
+   "downloadedByIati": "2026-12-28 00:46:40+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-yemen",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-yemen.zip",
+   "sha256": "c1696da93811d91b76f560f2afae777abd32ed65b3db640a3af49e966cd3f276",
+   "sourceHash": "847cf48ad515ca19c4041b05f6e12f7506a12234",
+   "downloadedByIati": "2026-12-27 20:22:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-zambia",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-zambia.zip",
+   "sha256": "bd27243b12b54bac28a757655d5aeea7589b48443c440508a5882f2ecda96ef0",
+   "sourceHash": "6e99abdace006e5d63a47f53b8db9d3ed8e82c3b",
+   "downloadedByIati": "2026-12-27 20:47:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "unicef",
+   "dataset": "unicef-zimbabwe",
+   "url": "https://bulk-data.iatistandard.org/unicef/unicef-zimbabwe.zip",
+   "sha256": "d982c6a29c8a68d6786c478f7c7bbcd253b5ff6b0fd8fa64f33486dcd1fad4e2",
+   "sourceHash": "a6e58cbdcf22fb2c31cb39a0e385f3652001dc4a",
+   "downloadedByIati": "2026-12-27 21:15:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-act",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-act.zip",
+   "sha256": "e00796282df8868cdf044195aba820c2ef60b6f947167388b62a70218c5682dd",
+   "sourceHash": "0e84f532b51d0ced4615618005ec37f0c11471bc",
+   "downloadedByIati": "2026-12-27 08:55:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-asia",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-asia.zip",
+   "sha256": "f6d77d22c3ffd85ae6632c6b1bbec3dd2c756baec75dcb87b92d2c1121b738b0",
+   "sourceHash": "d4c340758e5dc78ebe127c487a46f40acbf4d480",
+   "downloadedByIati": "2026-12-27 13:55:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-eca",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-eca.zip",
+   "sha256": "76410553a69e3f0a8f52b10a58c5668c972b049ba20041ca09534ca1b521becf",
+   "sourceHash": "2de85e0110c5bdef256e4b1e3a5e2e8404b96818",
+   "downloadedByIati": "2026-12-28 01:12:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-lac",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-lac.zip",
+   "sha256": "27c809c48ffff4659d4a44b2edfd9f4ece38cffea43fc7ee88a7e1e8fa3e6fb3",
+   "sourceHash": "11697ea55c68fae2d6427a7aebd811cb6592fcca",
+   "downloadedByIati": "2026-12-27 12:24:26+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-menaeeca",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-menaeeca.zip",
+   "sha256": "a0acee5bfbb23a5be7fb4fd2ad833465a456762668fa4b45803d1307336d99b6",
+   "sourceHash": "e78baab147f4d64d41a673b71757f9ec6c41a2ed",
+   "downloadedByIati": "2026-12-27 04:45:26+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-org",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-org.zip",
+   "sha256": "b42cff803a9656250f05ab679837df35308622c54272adb7efc6e5aed32501e1",
+   "sourceHash": "b88e29b761645e521373bd27400ad03260a92da2",
+   "downloadedByIati": "2026-12-27 17:25:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-southafrica",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-southafrica.zip",
+   "sha256": "7c97b8f69466c5f40c8d232b467a38e8ccbbcb983369a309960ed8bca6a45625",
+   "sourceHash": "854d06800abdb9e82ec6cb9a1326a1761a50aa7a",
+   "downloadedByIati": "2026-12-28 01:03:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "wfp",
+   "dataset": "wfp-wa",
+   "url": "https://bulk-data.iatistandard.org/wfp/wfp-wa.zip",
+   "sha256": "10f110750edc6631013ad5fbafa4d636bb94edffbce79400dab81d0f3140db0e",
+   "sourceHash": "2302a512e0439c791f241b7d18d685ccbb32183c",
+   "downloadedByIati": "2026-12-27 02:18:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-afg",
+   "url": "https://bulk-data.iatistandard.org/who/who-afg.zip",
+   "sha256": "7aa93ee93b6003a16b8797ae2c0f0661016acd801e58b7b77fd1cbaa3cfde30e",
+   "sourceHash": "c0e868d7e788cf3446c426b17537282ba79998ca",
+   "downloadedByIati": "2026-12-27 04:53:57+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ago",
+   "url": "https://bulk-data.iatistandard.org/who/who-ago.zip",
+   "sha256": "ab2fe852a597249575709f9dcc0b46ad02781d903b7014385d781bb4094aabcd",
+   "sourceHash": "7f85427aab9cbddc65fb01af4de87295c3f1de8b",
+   "downloadedByIati": "2026-12-27 07:20:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-aia",
+   "url": "https://bulk-data.iatistandard.org/who/who-aia.zip",
+   "sha256": "4dcf1bb0cfaf0b3a5222e63166b2051efe9d6231d647704ec6a4feb6ce767c0a",
+   "sourceHash": "454264ba61100f594d9b502bb02e5fbc6f9c3d78",
+   "downloadedByIati": "2026-12-27 22:19:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-alb",
+   "url": "https://bulk-data.iatistandard.org/who/who-alb.zip",
+   "sha256": "8bf79571609f5d92bbc5e317e18bd3cff0ef9597a27032615a6ac2623cc88b8f",
+   "sourceHash": "5ae43ffc1a596b38f02cda37c1c6e10b03c043c3",
+   "downloadedByIati": "2026-12-27 16:54:57+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-and",
+   "url": "https://bulk-data.iatistandard.org/who/who-and.zip",
+   "sha256": "9bac12754864712b5482459e81de9c94ffbe78ddaf5f8dbb0dbebae92a253b74",
+   "sourceHash": "8e69e7e0e570568b6a9360e8982e6836a56c7879",
+   "downloadedByIati": "2026-12-27 12:04:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-are",
+   "url": "https://bulk-data.iatistandard.org/who/who-are.zip",
+   "sha256": "d42091eb695dda0f3c32355a8467d29a3198f986d8fd30d264f44046e8ced88d",
+   "sourceHash": "cf6b429bb214a39945ebed14778a872127378811",
+   "downloadedByIati": "2026-12-27 07:00:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-arg",
+   "url": "https://bulk-data.iatistandard.org/who/who-arg.zip",
+   "sha256": "85d26823920bc31602aa27e0ecf6464fac1a503e2b476d99df287681cfd2effd",
+   "sourceHash": "443290dc8a1930129321648e1349e295d538ca31",
+   "downloadedByIati": "2026-12-27 07:25:51+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-arm",
+   "url": "https://bulk-data.iatistandard.org/who/who-arm.zip",
+   "sha256": "b7ea36fd601c8df757d24a0797aa049088577d905bef874457a8b06234eaf6bf",
+   "sourceHash": "f87f7754f87a9b37644f07d8ffbd12e20888bb3e",
+   "downloadedByIati": "2026-12-27 07:09:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-asm",
+   "url": "https://bulk-data.iatistandard.org/who/who-asm.zip",
+   "sha256": "9d8c039b97d0e9539b19a4d95808124d7c5b655d6a35fe70ba9e4dbb29c8f512",
+   "sourceHash": "58384193f5c52e8ebcd63f0ccecd5d6107aa6134",
+   "downloadedByIati": "2026-12-27 12:17:02+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-atg",
+   "url": "https://bulk-data.iatistandard.org/who/who-atg.zip",
+   "sha256": "28c105d106097d283cceb2f2caa74849c72c2926f3421d56f044732bb45d1f02",
+   "sourceHash": "d4e0b21ba0839d4afa421f267d1778d587a55e9e",
+   "downloadedByIati": "2026-12-27 09:17:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-aze",
+   "url": "https://bulk-data.iatistandard.org/who/who-aze.zip",
+   "sha256": "1749c94526b49a31880be1d35b87cbf46783185f1e76d1e65ed01684059dacb7",
+   "sourceHash": "325fdf014d690049bbdd3cf15c085b29da206a25",
+   "downloadedByIati": "2026-12-27 15:25:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bdi",
+   "url": "https://bulk-data.iatistandard.org/who/who-bdi.zip",
+   "sha256": "66f225338708a6099a97b67784839a16a13820e62abc8990dd686d465b858400",
+   "sourceHash": "5797622638d06a093ef28da4151b3079057a087f",
+   "downloadedByIati": "2026-12-27 17:09:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ben",
+   "url": "https://bulk-data.iatistandard.org/who/who-ben.zip",
+   "sha256": "9b133620e3668ca137b39915258834ad4a4c464c08e5ebe73e372a79739bdd78",
+   "sourceHash": "9ad250078f13cdaec8991b1fa79323702587e13b",
+   "downloadedByIati": "2026-12-28 00:29:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bfa",
+   "url": "https://bulk-data.iatistandard.org/who/who-bfa.zip",
+   "sha256": "9e84ce3e85597f3f0e59e463be421e5578139982c0398c17be51765e917c34e6",
+   "sourceHash": "dbd7ca451053206b9efebc7bb32f3a5aee4d5498",
+   "downloadedByIati": "2026-12-27 17:33:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bgd",
+   "url": "https://bulk-data.iatistandard.org/who/who-bgd.zip",
+   "sha256": "6f551885e0a4e42196afa7f0925f6c9e17f30a09eb00db457d93b5e35604cfb2",
+   "sourceHash": "24ce909f26313321bde68db45fd23f6365d8b8c3",
+   "downloadedByIati": "2026-12-28 01:24:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bgr",
+   "url": "https://bulk-data.iatistandard.org/who/who-bgr.zip",
+   "sha256": "01921bd0a2f9e9156b49e223e6d44841f4d62af7aeaae4a929d8c23e57625ba2",
+   "sourceHash": "424f9a79296497f32d410ce0db5e39c1384a47dc",
+   "downloadedByIati": "2026-12-28 01:24:52+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bhr",
+   "url": "https://bulk-data.iatistandard.org/who/who-bhr.zip",
+   "sha256": "5d59e4b14b067f9302cc7951436b68ca9c6f35cf331a673fc147a4e314977019",
+   "sourceHash": "e3a1fedc7a27a8f0290c3a835317d75875f8701e",
+   "downloadedByIati": "2026-12-27 11:26:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bhs",
+   "url": "https://bulk-data.iatistandard.org/who/who-bhs.zip",
+   "sha256": "f178dd27279c15bfa7a1ae58d4a1db4bbacb6be6283af1526705b0d432d9bdd8",
+   "sourceHash": "5a32015c56cecc43db0ce049980bb84d9b6b9c3d",
+   "downloadedByIati": "2026-12-27 05:05:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bih",
+   "url": "https://bulk-data.iatistandard.org/who/who-bih.zip",
+   "sha256": "36d2d025cc9f3591006a3dcf007f3eb8c5e42b2f7faaf7beb157b4a58f7be34e",
+   "sourceHash": "9960a24a5f422a8327e3504d8deac74d59e22255",
+   "downloadedByIati": "2026-12-27 12:25:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-blr",
+   "url": "https://bulk-data.iatistandard.org/who/who-blr.zip",
+   "sha256": "d60467b8c48f12dd15e41873a5ec7bae7d76017579b9611966ec1afc2902bd68",
+   "sourceHash": "4cd30a0cf433b1df3936a58bf8071b190332ca6e",
+   "downloadedByIati": "2026-12-27 04:18:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-blz",
+   "url": "https://bulk-data.iatistandard.org/who/who-blz.zip",
+   "sha256": "d08b36db4c0026de90a1ad4a6094cf4d55812c7f40029f43d7edbf1b9962678a",
+   "sourceHash": "44c81b22928366c1cff52d41866268c9a5060b78",
+   "downloadedByIati": "2026-12-27 22:58:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bmu",
+   "url": "https://bulk-data.iatistandard.org/who/who-bmu.zip",
+   "sha256": "03d52564804d1f29ab7166a3ddaf3b2ee210b2af5af18d1f4cd6c766ea84ed41",
+   "sourceHash": "a23167c1b4a77ae14311c76744f179501d5b15b6",
+   "downloadedByIati": "2026-12-27 07:32:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bol",
+   "url": "https://bulk-data.iatistandard.org/who/who-bol.zip",
+   "sha256": "dcb9da5ddf498ec72a8cac1137eea3d0545000d4d7d0e0ddf5af654b70f7f4ea",
+   "sourceHash": "906c58a6e091b091cb45781a6e60ecf3fa59f168",
+   "downloadedByIati": "2026-12-27 09:29:38+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bra",
+   "url": "https://bulk-data.iatistandard.org/who/who-bra.zip",
+   "sha256": "5db5bb4831cc2b296eba33ea1d0ba50059f7fee93a48452ac9962d962eb7f388",
+   "sourceHash": "900d3652328cb3fe5acfe6056a1af347430d621b",
+   "downloadedByIati": "2026-12-27 15:29:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-brb",
+   "url": "https://bulk-data.iatistandard.org/who/who-brb.zip",
+   "sha256": "a6f77e9ac0b642e4fdf450df335484ffe54ccc6586a8a741321ce73e9fcb2748",
+   "sourceHash": "419569a7e9d9fcebcb21d3c491365905c980d0f6",
+   "downloadedByIati": "2026-12-27 09:47:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-brn",
+   "url": "https://bulk-data.iatistandard.org/who/who-brn.zip",
+   "sha256": "08f6a2ca93d262d9513b84ea4b4dd01e36c97daca58ab235c7af9d40ee22c37a",
+   "sourceHash": "23c6d72c7a835c104c91c976bdee372e4db0f5d4",
+   "downloadedByIati": "2026-12-27 22:46:57+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-btn",
+   "url": "https://bulk-data.iatistandard.org/who/who-btn.zip",
+   "sha256": "ad9ef7f0919d0e5fa8cf33d618d5a45f0074f1710d5fcddd54f3ac4469fd0bb6",
+   "sourceHash": "1c00355d2c4294d4463928398c9dbf0d265c05df",
+   "downloadedByIati": "2026-12-27 09:36:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-bwa",
+   "url": "https://bulk-data.iatistandard.org/who/who-bwa.zip",
+   "sha256": "99a9ee5dafcefdcbca2a168e013fca6cb48263f6de31a3ad31ca4d87a0d33b7f",
+   "sourceHash": "7dd1e44caed6bf5c754f2f66557e227c569fcdc5",
+   "downloadedByIati": "2026-12-27 09:08:14+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-caf",
+   "url": "https://bulk-data.iatistandard.org/who/who-caf.zip",
+   "sha256": "05014b383eb53e75fd682e3937e82a188ecd4ec8372da52c8f1c69b56d42563f",
+   "sourceHash": "c720d260fc14a46e57fb0dc6ac16b86117d6dddb",
+   "downloadedByIati": "2026-12-27 11:51:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-can",
+   "url": "https://bulk-data.iatistandard.org/who/who-can.zip",
+   "sha256": "55c346208a2ee44070963bdd062d59b2bb86a3a9330691b8069408f3afa9a65a",
+   "sourceHash": "df358c63840a8ad134558440487a05f556ad2374",
+   "downloadedByIati": "2026-12-27 06:59:28+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-chl",
+   "url": "https://bulk-data.iatistandard.org/who/who-chl.zip",
+   "sha256": "fa60e0022391dc4be33a830c11b54556b7dee2372cbe12ed9cb8e08f2f6aa54a",
+   "sourceHash": "5c26d6e0492718b3414b3b1434448e5d5e158f2e",
+   "downloadedByIati": "2026-12-27 09:08:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-chn",
+   "url": "https://bulk-data.iatistandard.org/who/who-chn.zip",
+   "sha256": "87e739c22328f58270e960afac9e42a546d3229fac3d48670b93f18adcab75cc",
+   "sourceHash": "df4ecc084d1bbf61747964533179cab6b69360ce",
+   "downloadedByIati": "2026-12-27 08:59:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-civ",
+   "url": "https://bulk-data.iatistandard.org/who/who-civ.zip",
+   "sha256": "09c353e1ce6b18ef4b6cf6d0c5e86e401b6b4c1d0d35dd618d9f8cf5178c2059",
+   "sourceHash": "6421df30097efdca4408d47c3a8b40aef2ad7562",
+   "downloadedByIati": "2026-12-27 08:41:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cmr",
+   "url": "https://bulk-data.iatistandard.org/who/who-cmr.zip",
+   "sha256": "894ba90574bb1a39a67208801651b4bc76f7a00cc004c99e42e59e2603454de5",
+   "sourceHash": "0c8cf81991e3f3d1d7716fe105968633d701b411",
+   "downloadedByIati": "2026-12-27 06:27:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cod",
+   "url": "https://bulk-data.iatistandard.org/who/who-cod.zip",
+   "sha256": "2485ddc7ee46c2e4dc382b9965a50da175346cae0474ab041fbd180ff18caa0f",
+   "sourceHash": "8ce28c3f8e7857df6569a1369df7b59a327171d4",
+   "downloadedByIati": "2026-12-27 09:41:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cog",
+   "url": "https://bulk-data.iatistandard.org/who/who-cog.zip",
+   "sha256": "0e4be266bcbc10f5eb204fc9421cc1c7dde1679aef2de21216f4257e6d2cdf46",
+   "sourceHash": "03e78352952150de1d8feda205b163705a2d4b9c",
+   "downloadedByIati": "2026-12-27 18:33:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cok",
+   "url": "https://bulk-data.iatistandard.org/who/who-cok.zip",
+   "sha256": "2e6b94a6806c0e1bf408f102e2416670bae385d912c3182faceae88bd69bf83a",
+   "sourceHash": "f75f11d35ba9d0caae02ad81f259181dd5bb57c1",
+   "downloadedByIati": "2026-12-27 15:46:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-col",
+   "url": "https://bulk-data.iatistandard.org/who/who-col.zip",
+   "sha256": "22878fbdf7955e27657b1c2aa68af892b0d73550b2e866737decb6941184b2eb",
+   "sourceHash": "caabbdcfef8ec9c9fbbd2f52b8695f18c55c258a",
+   "downloadedByIati": "2026-12-28 00:47:44+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-com",
+   "url": "https://bulk-data.iatistandard.org/who/who-com.zip",
+   "sha256": "44c6320df69561db948e174bb49acbbf5554cd6e349aaa719ed39286425d654b",
+   "sourceHash": "39afcb72c6cf516224c46cba85f7800092c6f672",
+   "downloadedByIati": "2026-12-27 12:02:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cpv",
+   "url": "https://bulk-data.iatistandard.org/who/who-cpv.zip",
+   "sha256": "5a06e2bab0e18ee44daa6bb0ab11a659d85deb08dffdb95df6fab4bfed6ebfc3",
+   "sourceHash": "254fdacc94f27ed280c3c9e9f28fc1e9a522ccd0",
+   "downloadedByIati": "2026-12-28 01:19:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cri",
+   "url": "https://bulk-data.iatistandard.org/who/who-cri.zip",
+   "sha256": "f694dcd557a838fff4d2bee3207143fdb2e1eb29ab77583454e6881a5224bd4e",
+   "sourceHash": "2005e9eabbda6dc12f06d9973a6581178612ff39",
+   "downloadedByIati": "2026-12-27 12:27:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cub",
+   "url": "https://bulk-data.iatistandard.org/who/who-cub.zip",
+   "sha256": "785f951e4751d31de7f155474bca8b4201c9a305db7dbd87c132507a4abf233d",
+   "sourceHash": "d781760f7f68fbb9b4233fee5e0619c45890bff7",
+   "downloadedByIati": "2026-12-27 06:47:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cym",
+   "url": "https://bulk-data.iatistandard.org/who/who-cym.zip",
+   "sha256": "f0251daef240dd7d3f172a6af6d1d9be49d286afe52025ac0978c357e337d872",
+   "sourceHash": "742d16e0e47b76f54ca8a6737c8c97e305641354",
+   "downloadedByIati": "2026-12-27 21:04:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-cze",
+   "url": "https://bulk-data.iatistandard.org/who/who-cze.zip",
+   "sha256": "a3b51d2fcc0f1939a2ea8ae343b61f30ac560b14d6e3f33e4ec24c3ae1b645cb",
+   "sourceHash": "02f8c43b29d11c5e4614177248f4e4001dea9bc2",
+   "downloadedByIati": "2026-12-27 06:16:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-dji",
+   "url": "https://bulk-data.iatistandard.org/who/who-dji.zip",
+   "sha256": "18fcac762229eeb594aab35b3c7b45320bb47fba6f694b01aa4576efdb238e6f",
+   "sourceHash": "4eb40cd8f1d1987ca187fa1ca76a2cc1e6b6bfcf",
+   "downloadedByIati": "2026-12-27 04:38:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-dma",
+   "url": "https://bulk-data.iatistandard.org/who/who-dma.zip",
+   "sha256": "491a918e8666bddd1931f14c9993dc07ff0e20dde72d1fb918e2bc1db4a19769",
+   "sourceHash": "a202ced2443a6e4268e7c813e782f2490ceaa58c",
+   "downloadedByIati": "2026-12-27 22:49:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-dom",
+   "url": "https://bulk-data.iatistandard.org/who/who-dom.zip",
+   "sha256": "61cbd1e96c1bc03fb91e5f76faec02f58cf7c46693f57c4dc09aad90cece1143",
+   "sourceHash": "078c27e427d14add11b2816225cc3bb8b5c6e6ca",
+   "downloadedByIati": "2026-12-27 20:22:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-dza",
+   "url": "https://bulk-data.iatistandard.org/who/who-dza.zip",
+   "sha256": "af53d7354cd069ad7dcdcdfdd98a6ac17ac10ec7ea4673524d2a899c35ce7783",
+   "sourceHash": "152a5469cc779e5b61ebd099523a8b228c7d996d",
+   "downloadedByIati": "2026-12-28 01:42:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ecu",
+   "url": "https://bulk-data.iatistandard.org/who/who-ecu.zip",
+   "sha256": "2af0dc6b1b7ab913490d1f6bbcc104c292916eb01700d0fff48542acd3957977",
+   "sourceHash": "bf68d105f8bf6eb7ca0f8e23fdac9876afdbc235",
+   "downloadedByIati": "2026-12-27 04:30:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-egy",
+   "url": "https://bulk-data.iatistandard.org/who/who-egy.zip",
+   "sha256": "f44287f5c40e6be86db9ea5a7f5e257c5158c55c4f2ee90e2a99635b4fe5c3c1",
+   "sourceHash": "5004c1bbb9203f4df97d6af58eba09dac3aa6090",
+   "downloadedByIati": "2026-12-27 04:32:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-eri",
+   "url": "https://bulk-data.iatistandard.org/who/who-eri.zip",
+   "sha256": "1aa7d34732d650362e7d6f870c296792de6fbb4dce00730f0eeee0baaf9ec7f4",
+   "sourceHash": "c2a35f415f75a9efeb3b4fc4448cb6cd2f8e0f54",
+   "downloadedByIati": "2026-12-27 13:24:52+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-est",
+   "url": "https://bulk-data.iatistandard.org/who/who-est.zip",
+   "sha256": "8b6337d5e155798b3b65abc7b3183020e2d9f984b97d9631edbd5be80313118d",
+   "sourceHash": "a4a79c816a605505690bc30a77001268f0032262",
+   "downloadedByIati": "2026-12-27 09:46:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-eth",
+   "url": "https://bulk-data.iatistandard.org/who/who-eth.zip",
+   "sha256": "728f582def74e7e0b8a8b329f5c2010c42e648139172d576734d7b372cba1b81",
+   "sourceHash": "8224f3279177ed52bb6fe0a830b69dc03c4bfa7b",
+   "downloadedByIati": "2026-12-27 07:09:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-fji",
+   "url": "https://bulk-data.iatistandard.org/who/who-fji.zip",
+   "sha256": "cad6e4bcfcfe3f30457f4efd10e54d1543a63625490f209ac58f62cdb85bc25d",
+   "sourceHash": "1db4373b618411f315b7e121c255776e94186cb6",
+   "downloadedByIati": "2026-12-27 09:07:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-fsm",
+   "url": "https://bulk-data.iatistandard.org/who/who-fsm.zip",
+   "sha256": "e620a3fd4be21ffa6b879612c719eb7ba3f600a89ddc19f51cbb408a14231d36",
+   "sourceHash": "8e93e3b663d1816becb98ba38abf1d1ab79781d0",
+   "downloadedByIati": "2026-12-28 01:28:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gab",
+   "url": "https://bulk-data.iatistandard.org/who/who-gab.zip",
+   "sha256": "0f10854d56f10eead26d5a8c3a99cec80781cd4780ec1fada794c9d447ddf78d",
+   "sourceHash": "e6ca2b39563dbe8c60ac8247d2669e06fc6c8328",
+   "downloadedByIati": "2026-12-28 00:37:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-geo",
+   "url": "https://bulk-data.iatistandard.org/who/who-geo.zip",
+   "sha256": "18c6a1a9a940f8b0dc72bcc1839bc0f81c167dc04f44266fcd8868bd9e1ed7d1",
+   "sourceHash": "ff2f7bddaa8e275ed4df8b8199f335aaa8e9149f",
+   "downloadedByIati": "2026-12-27 07:04:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gha",
+   "url": "https://bulk-data.iatistandard.org/who/who-gha.zip",
+   "sha256": "173c141f35ab05837d0d8d36e5845ca1db62c626e1fded7a442d5415550b847c",
+   "sourceHash": "6853396147baab35a6e89bd4d8e7166ac43f7a79",
+   "downloadedByIati": "2026-12-27 09:21:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gin",
+   "url": "https://bulk-data.iatistandard.org/who/who-gin.zip",
+   "sha256": "f3b504bcba92c3a4460d54ecf01aa36f0254b3bf2b9f14e1862e426e61b963f0",
+   "sourceHash": "b1aa46869e00cc6bd94f12a6a015eaf9688b3a0e",
+   "downloadedByIati": "2026-12-27 09:42:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gmb",
+   "url": "https://bulk-data.iatistandard.org/who/who-gmb.zip",
+   "sha256": "deece589f1437263f2cd16016def2ca99c142b9deee9097d66601bbd520f27ae",
+   "sourceHash": "d1242ae31c5d430d2a2fa047b7e94ee211ebdd57",
+   "downloadedByIati": "2026-12-27 09:20:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gnb",
+   "url": "https://bulk-data.iatistandard.org/who/who-gnb.zip",
+   "sha256": "a5160090bf2b471af51e7dd1085f02f31a794e309d82508d8432763b3b13d40c",
+   "sourceHash": "6c2f86c1147d15019f81411384d0f0e7edc07ae4",
+   "downloadedByIati": "2026-12-28 01:04:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gnq",
+   "url": "https://bulk-data.iatistandard.org/who/who-gnq.zip",
+   "sha256": "5d797d181a92df4a30b938a6302e3eb4ee661d864ffa67756a58ad8a82aa67ed",
+   "sourceHash": "04164596152d2d58db03da6d69bee0d89dad11e7",
+   "downloadedByIati": "2026-12-27 06:28:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-grc",
+   "url": "https://bulk-data.iatistandard.org/who/who-grc.zip",
+   "sha256": "8438e0748eb2fa310cc3a5301f7f435c1a6ae17f855cd726e4e18ce27dbdd505",
+   "sourceHash": "f93131aa4b51f4dd3b28e7653371b863e8d42e48",
+   "downloadedByIati": "2026-12-27 20:43:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-grd",
+   "url": "https://bulk-data.iatistandard.org/who/who-grd.zip",
+   "sha256": "fc6266b58dbe63c8cba1d6ce50f4facb0102cd295c3ffe5cd585b956ed086e2b",
+   "sourceHash": "0c6bd7b74bcae075e4684d2f3cd419b12b206cfc",
+   "downloadedByIati": "2026-12-27 08:39:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gtm",
+   "url": "https://bulk-data.iatistandard.org/who/who-gtm.zip",
+   "sha256": "dff0bbbfabe06c43f68e64c15185b2f21ff7c51c19fa1c9bd3bdc6ed406171f5",
+   "sourceHash": "74a2a21e1edf3e13a301688bacf8d85b1b128fee",
+   "downloadedByIati": "2026-12-27 06:39:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-gum",
+   "url": "https://bulk-data.iatistandard.org/who/who-gum.zip",
+   "sha256": "2325fd11930d55d51a02cee75d831fba1c1c56b35892707f2391ac9056b55581",
+   "sourceHash": "732c81685d54ecdf41effa50abb0f17861f547d2",
+   "downloadedByIati": "2026-12-27 11:26:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-guy",
+   "url": "https://bulk-data.iatistandard.org/who/who-guy.zip",
+   "sha256": "b5ff6483d817e4e8ccdccb14e927264a2e108c4e9690d2a863c391bebe1d2eaf",
+   "sourceHash": "11607f7b33990ff8936c65f510585e1131c02956",
+   "downloadedByIati": "2026-12-27 14:07:19+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-hnd",
+   "url": "https://bulk-data.iatistandard.org/who/who-hnd.zip",
+   "sha256": "74073244eba71d2a4c05eeaaae53e009177e1785e8e30dd35ac57bccfa5b8133",
+   "sourceHash": "ea9b9195b67fe0a541d22d03cfde87cc444c58bb",
+   "downloadedByIati": "2026-12-28 00:24:08+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-hrv",
+   "url": "https://bulk-data.iatistandard.org/who/who-hrv.zip",
+   "sha256": "46ac542ef91d30a877903bdb3db6f5159031ac331716aeff4fa8f1308c8f8e3e",
+   "sourceHash": "1f1357aebda35d88aa5dba973f7576a8f1cda597",
+   "downloadedByIati": "2026-12-27 19:20:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-hti",
+   "url": "https://bulk-data.iatistandard.org/who/who-hti.zip",
+   "sha256": "c61586055f5a9b38edd81fc8ed3b8c8a4083779d6267cd9a0f76e885b3fca07d",
+   "sourceHash": "d9825f03b99ad0f438aa6c5288159903880e0fff",
+   "downloadedByIati": "2026-12-27 06:47:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-hun",
+   "url": "https://bulk-data.iatistandard.org/who/who-hun.zip",
+   "sha256": "2434042dcc6969a980e4c4746c7d8d11971865cc6fd8d2977942f2d3533363a3",
+   "sourceHash": "08f465f831da49810ab61f4a638a9d1dc7d47986",
+   "downloadedByIati": "2026-12-28 00:38:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-idn",
+   "url": "https://bulk-data.iatistandard.org/who/who-idn.zip",
+   "sha256": "4bb7b5b3b3e8ca1b92836dcfbd7b0a2d2e472a790508bb905fbd9185c3960a05",
+   "sourceHash": "f4c27aca7b9cf1d7c2353b3a9105516489f9470c",
+   "downloadedByIati": "2026-12-27 09:52:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ind",
+   "url": "https://bulk-data.iatistandard.org/who/who-ind.zip",
+   "sha256": "3303dc466bc73b3b7b8bde5cffe531ebd75b861056a9a056e15a6041191a09aa",
+   "sourceHash": "6241485a726f28dbef38d562e1e85ccca75c6627",
+   "downloadedByIati": "2026-12-28 00:44:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-irn",
+   "url": "https://bulk-data.iatistandard.org/who/who-irn.zip",
+   "sha256": "ae6fa707bb5d0062103a11484369a23453a2304271b06ed8ec23ff6784666fb2",
+   "sourceHash": "d89716d9a6502dc8e2e5ab6fac5c64d4d8f62aa3",
+   "downloadedByIati": "2026-12-27 04:20:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-irq",
+   "url": "https://bulk-data.iatistandard.org/who/who-irq.zip",
+   "sha256": "389ef0a130504361933a806ef7ef9eab39bfcb8abf488643ad2bb28fda22132d",
+   "sourceHash": "ce554c189e16a2029eb235a9e423e6e1e0e4da1f",
+   "downloadedByIati": "2026-12-27 20:28:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-isr",
+   "url": "https://bulk-data.iatistandard.org/who/who-isr.zip",
+   "sha256": "21349683634dfd4bc5407cf98ebad66ace0fd20a81ad9652401fe36b2c3fc35b",
+   "sourceHash": "023371de7ceb6d6b4eefae8b691791bab7a17fc1",
+   "downloadedByIati": "2026-12-27 09:08:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ita",
+   "url": "https://bulk-data.iatistandard.org/who/who-ita.zip",
+   "sha256": "141c41d5c6d89673a55404a13ba898e3ae5b00b8cb383231ba7e4790a26919b9",
+   "sourceHash": "cce76f8bd61da2cb4fc8cb8605af845e1296edeb",
+   "downloadedByIati": "2026-12-27 15:58:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-jam",
+   "url": "https://bulk-data.iatistandard.org/who/who-jam.zip",
+   "sha256": "8a2e91496fd05513cfe2f502110ec165d717bd74564aeb22fe47569bf8f25cfc",
+   "sourceHash": "4cab59a9c944b52d05c3351e9b6c15b524c147ca",
+   "downloadedByIati": "2026-12-27 22:51:08+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-jor",
+   "url": "https://bulk-data.iatistandard.org/who/who-jor.zip",
+   "sha256": "a1878cf43790676148d33e6e021c58b392095aaaccad7174f948370263de53ed",
+   "sourceHash": "ddc983d42c41f943e4ac2de5f366acb0140cf2b4",
+   "downloadedByIati": "2026-12-27 09:13:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-jpn",
+   "url": "https://bulk-data.iatistandard.org/who/who-jpn.zip",
+   "sha256": "3ee5e6bb82ec8ebdd7c4a80b33908cc143b7fa604e668c2b3f4ed2824472e468",
+   "sourceHash": "bedd39286e3f834adab34d2a03334d1bc71ef296",
+   "downloadedByIati": "2026-12-27 08:57:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-kaz",
+   "url": "https://bulk-data.iatistandard.org/who/who-kaz.zip",
+   "sha256": "6199d7350dad7deb0eca4cab48f26cdc3f66e03e112a3b2826f4d1bd3dc98915",
+   "sourceHash": "529836a7b5cbae726d8d010a715fd196ab56fa26",
+   "downloadedByIati": "2026-12-27 09:47:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ken",
+   "url": "https://bulk-data.iatistandard.org/who/who-ken.zip",
+   "sha256": "f6842aee54a3dc5480dfec6788e92d708ec5dbe31bd73b33056bf96af9cf26c1",
+   "sourceHash": "3cb22a3806eb8f27da457db4c4d69c171903a353",
+   "downloadedByIati": "2026-12-27 16:53:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-kgz",
+   "url": "https://bulk-data.iatistandard.org/who/who-kgz.zip",
+   "sha256": "1f4a7bc3cb2b62f89c1683df9189548445bbaba9f059aa46fcac7f15070adfc8",
+   "sourceHash": "0830942fcef105ac727e55a8a86c9f009cc1ded4",
+   "downloadedByIati": "2026-12-27 12:02:08+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-khm",
+   "url": "https://bulk-data.iatistandard.org/who/who-khm.zip",
+   "sha256": "2ec206a69c5d493f8b8da4d22dd9e5dfc1b1c439ed06ed7fa3807a86415e1e08",
+   "sourceHash": "616d688005c36f3349c6b51425ec44eb63c18022",
+   "downloadedByIati": "2026-12-27 07:17:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-kir",
+   "url": "https://bulk-data.iatistandard.org/who/who-kir.zip",
+   "sha256": "756460e8f6c0fde8cc8bd7afa70eb8901326065ecd51231ea52ca6563f9dd271",
+   "sourceHash": "252b27ed36f41409494b917365f2f09d1f57a5b9",
+   "downloadedByIati": "2026-12-27 22:18:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-kna",
+   "url": "https://bulk-data.iatistandard.org/who/who-kna.zip",
+   "sha256": "69df8ef3a79b3cc422a5ce98fc5f20f996a5f24941979113764dc9d6d0bce82e",
+   "sourceHash": "a7183dc40f17b19aee4c5feca8ce927bcd049af0",
+   "downloadedByIati": "2026-12-28 01:46:02+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-kwt",
+   "url": "https://bulk-data.iatistandard.org/who/who-kwt.zip",
+   "sha256": "387385adf9fe6e4e9bce05d80c6cbb20d5542bad5093df1254b43c87c7611eeb",
+   "sourceHash": "5fac0dbf9e435d7cf44f7e751c5cece8724fc41e",
+   "downloadedByIati": "2026-12-27 20:36:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lao",
+   "url": "https://bulk-data.iatistandard.org/who/who-lao.zip",
+   "sha256": "0f3c69dd6244e4e229eeb52e323f0ab1eec710a08729f89ac6b4b245bac525f9",
+   "sourceHash": "0414bbffaa3f05b9fdb4a742c235e6d1f0501543",
+   "downloadedByIati": "2026-12-27 09:20:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lbn",
+   "url": "https://bulk-data.iatistandard.org/who/who-lbn.zip",
+   "sha256": "2a9f50bce4cf6bc83e6f836aa24372bb66ef102551941a5bcc1d2565413a5049",
+   "sourceHash": "1caa6010a085241b02f953074766214e657cade8",
+   "downloadedByIati": "2026-12-27 12:04:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lbr",
+   "url": "https://bulk-data.iatistandard.org/who/who-lbr.zip",
+   "sha256": "4eef2b175ec7754b64fcb79fc46126cb77202b208c9bcdae4f9f96a8f80f2d39",
+   "sourceHash": "f357e214d56a23f707ea80fac87483c463900fa2",
+   "downloadedByIati": "2026-12-27 11:49:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lby",
+   "url": "https://bulk-data.iatistandard.org/who/who-lby.zip",
+   "sha256": "75437814e42fadfaf1502bde5b1d3b3e0b82f0de89ba0905fd2c1a68c84f05fa",
+   "sourceHash": "36c8d9714fe6432a3e3fef0c7770e8cee9eb9626",
+   "downloadedByIati": "2026-12-27 06:38:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lca",
+   "url": "https://bulk-data.iatistandard.org/who/who-lca.zip",
+   "sha256": "f753f1d4b461b31c3645716042eaf6403040b56481fe7bb559cedd98714f9ed1",
+   "sourceHash": "716d6f95ec0a66edcf7c925e6d68f0fe7f1f4a03",
+   "downloadedByIati": "2026-12-27 02:33:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lka",
+   "url": "https://bulk-data.iatistandard.org/who/who-lka.zip",
+   "sha256": "9d9eb565a6560714944c68b3ce17e056692030cc2228e27888e23da10aabacc7",
+   "sourceHash": "89d703b7aec2ebf5c2673f755a1f912ab5cdc8db",
+   "downloadedByIati": "2026-12-27 14:10:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lso",
+   "url": "https://bulk-data.iatistandard.org/who/who-lso.zip",
+   "sha256": "e277a06eee7403bd45f6cdf0f96255563253da2f5066fbf675349c5956b19a79",
+   "sourceHash": "5f2d4b38efcfc32fa32ef4d3104fa618bc4b3f18",
+   "downloadedByIati": "2026-12-27 12:16:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ltu",
+   "url": "https://bulk-data.iatistandard.org/who/who-ltu.zip",
+   "sha256": "c4253e69b7ebd135d6002ed74d73a82ba359f31e4825e5d63395ff2a6cbd38e2",
+   "sourceHash": "c8b38b7b49a0f4416f76d1fadb8f32e6f1d46fc9",
+   "downloadedByIati": "2026-12-27 11:28:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-lva",
+   "url": "https://bulk-data.iatistandard.org/who/who-lva.zip",
+   "sha256": "152bcfa398ebef34e95951d9c165bc9308d8f34917eeda093c0101a77501b90b",
+   "sourceHash": "7d85d17fd590670b368656de40fe5f497844bfa8",
+   "downloadedByIati": "2026-12-27 16:00:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mar",
+   "url": "https://bulk-data.iatistandard.org/who/who-mar.zip",
+   "sha256": "47e72f4f1af8f7949bf5570a5b8e03b385734cbee9ddc3bfb3118b12178f01cd",
+   "sourceHash": "352a8302890b487943517b9795a817ffc725ec1e",
+   "downloadedByIati": "2026-12-27 06:25:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mda",
+   "url": "https://bulk-data.iatistandard.org/who/who-mda.zip",
+   "sha256": "c93ca54175a49853282016a19d2406bc21e35d974f2470e034b6b534adb7057b",
+   "sourceHash": "8c9acea4dcd890f1cdf224f388d12be2e0657380",
+   "downloadedByIati": "2026-12-27 23:03:32+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mdg",
+   "url": "https://bulk-data.iatistandard.org/who/who-mdg.zip",
+   "sha256": "07456425178cf503a97dc75871a539c5f6d93a69933a5cdaa845f3e4bf1a8632",
+   "sourceHash": "29e264dbb5cbd8f99449e039a95e01bec2c80962",
+   "downloadedByIati": "2026-12-27 13:53:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mdv",
+   "url": "https://bulk-data.iatistandard.org/who/who-mdv.zip",
+   "sha256": "68b1532404df9c7859cfc1b3b26357c73b129d0887eff3cb8082c051ba41a5e3",
+   "sourceHash": "cd13ad3afab12bfaee5674a85e489c4137191eaa",
+   "downloadedByIati": "2026-12-27 09:26:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mex",
+   "url": "https://bulk-data.iatistandard.org/who/who-mex.zip",
+   "sha256": "8b1fa70729e6d5922a6166d36139a2a12989f9a6ea2c68d084a89e0cfa12268e",
+   "sourceHash": "64e2b54c5e0be0a88883102110bafef3f6f310f6",
+   "downloadedByIati": "2026-12-27 21:11:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mhl",
+   "url": "https://bulk-data.iatistandard.org/who/who-mhl.zip",
+   "sha256": "3359f7b097adb2cca441372cfcc3d30a92133652b962f7134289b20c4be751f0",
+   "sourceHash": "290ee0823986a84929dea7c57dccef78bc7a034f",
+   "downloadedByIati": "2026-12-27 06:50:43+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mkd",
+   "url": "https://bulk-data.iatistandard.org/who/who-mkd.zip",
+   "sha256": "f3fd3ae4000fc465582d23d2814b1ad16c84103e5a6f88d1406bccdc9931af1e",
+   "sourceHash": "cdc579328a2b904598d11bf7939408979257dae1",
+   "downloadedByIati": "2026-12-27 20:48:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mli",
+   "url": "https://bulk-data.iatistandard.org/who/who-mli.zip",
+   "sha256": "69b3afe232ee82e059527a49d6f35c4255c501f93ccd45efed8009c61822f924",
+   "sourceHash": "47150cc7af94dca696f5b8a106addbed068ec4d1",
+   "downloadedByIati": "2026-12-27 06:53:49+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mlt",
+   "url": "https://bulk-data.iatistandard.org/who/who-mlt.zip",
+   "sha256": "5a326d8f4c20ab521a6a0985ab654f745337c3d9bdcb312a2c480c6066fc63dd",
+   "sourceHash": "c7087800782ff6780ec600c78b0652078ed0ea6c",
+   "downloadedByIati": "2026-12-27 11:36:59+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mmr",
+   "url": "https://bulk-data.iatistandard.org/who/who-mmr.zip",
+   "sha256": "8a14b298602e2600e92198b0df85799f343ee6e59713b90943b0e4fbdddab303",
+   "sourceHash": "8770ce77ef6e95d344058f951364d066c2b727b3",
+   "downloadedByIati": "2026-12-27 07:30:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mne",
+   "url": "https://bulk-data.iatistandard.org/who/who-mne.zip",
+   "sha256": "ff6289ad68ca8815a76da0daa1c8b4bf8c397460b64e37971fe335ac4b986fe5",
+   "sourceHash": "83a3a348dfa5e57b5c4617cfe699a0175069ac30",
+   "downloadedByIati": "2026-12-28 01:28:10+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mng",
+   "url": "https://bulk-data.iatistandard.org/who/who-mng.zip",
+   "sha256": "ec179a4a06d96ac05b4d92473ae9648e44ae0704c2dbea28104623e63929266d",
+   "sourceHash": "5fa58e4cf9a643dbd69ae573b14043f882af22a7",
+   "downloadedByIati": "2026-12-27 12:19:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mnp",
+   "url": "https://bulk-data.iatistandard.org/who/who-mnp.zip",
+   "sha256": "02ea0720343c111a1bbe4f169831b7ef520e6901cfdcfd98ce19f1797e8d7925",
+   "sourceHash": "7c9fe9ea16e537ceec50e00a04885061a123bdf8",
+   "downloadedByIati": "2026-12-27 04:42:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-moz",
+   "url": "https://bulk-data.iatistandard.org/who/who-moz.zip",
+   "sha256": "4997b48479eedb610c0cc53575c0f45d5c9908335c7423cbc9e0ae8f66153418",
+   "sourceHash": "8fb4c717a46026c90bc90b56d13c7cdbeba49e29",
+   "downloadedByIati": "2026-12-27 09:48:23+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mrt",
+   "url": "https://bulk-data.iatistandard.org/who/who-mrt.zip",
+   "sha256": "c070840ce4469538a0cae4a406cf64a7787f5c887b986eec0562993caea46a1a",
+   "sourceHash": "ff269bc29ca37ae55f540e10bc5b0d00accad4a6",
+   "downloadedByIati": "2026-12-27 20:29:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mus",
+   "url": "https://bulk-data.iatistandard.org/who/who-mus.zip",
+   "sha256": "45c989df69d17ab28c8ba72b47cea98856397735f658cd5d16edd7dc18c70212",
+   "sourceHash": "9b2491a3e13e6201ff692c7396cfe5e79ebab24a",
+   "downloadedByIati": "2026-12-27 08:57:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mwi",
+   "url": "https://bulk-data.iatistandard.org/who/who-mwi.zip",
+   "sha256": "05ff263eb01012d56ee95cbd17d7655cffc1f97267b555383fbdc386797ac996",
+   "sourceHash": "299a7a2b21e5a14d17dfe8f809b2c9e0bf27dc6f",
+   "downloadedByIati": "2026-12-27 07:29:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-mys",
+   "url": "https://bulk-data.iatistandard.org/who/who-mys.zip",
+   "sha256": "5ec7a2ff5d3759195e38a45cefb6e3b89c8ac0b025a5449c32e90ce5f250637a",
+   "sourceHash": "80f59489377ee2c2d87de697458d3da1bb52af53",
+   "downloadedByIati": "2026-12-27 12:26:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-nam",
+   "url": "https://bulk-data.iatistandard.org/who/who-nam.zip",
+   "sha256": "472f2d1acc28f5306ec3c78a8c8f1bbe006ddb9a80ff2d4d70f9b74dd804caa3",
+   "sourceHash": "16b69da2228318dbda17883564fcb45da73e773f",
+   "downloadedByIati": "2026-12-27 22:17:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ner",
+   "url": "https://bulk-data.iatistandard.org/who/who-ner.zip",
+   "sha256": "4d3fa3b70166a4b3e4aecc761f6f3692c394ee87efeb93b9a4c40f8e7d944e5b",
+   "sourceHash": "6719d8160756b693debc37016092ca7d17f82f01",
+   "downloadedByIati": "2026-12-27 23:00:44+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-nga",
+   "url": "https://bulk-data.iatistandard.org/who/who-nga.zip",
+   "sha256": "fee342f3bdf5bb9b9e80122eeeb4479b94e6688ef1d967938c37ea43f301cd1c",
+   "sourceHash": "26e360342f568bd95ed1a9dd1e6944aca9890db2",
+   "downloadedByIati": "2026-12-27 09:02:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-nic",
+   "url": "https://bulk-data.iatistandard.org/who/who-nic.zip",
+   "sha256": "a87e22992046169ab4ec18591ce302e85e810ed23e88a50dffba5aef6b5fb211",
+   "sourceHash": "b457c3c3c5ea19bb0ad7a9cfeeab88f348cd1279",
+   "downloadedByIati": "2026-12-27 07:25:05+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-niu",
+   "url": "https://bulk-data.iatistandard.org/who/who-niu.zip",
+   "sha256": "4d1aa328ab73fa003af2bf3d0d960ea94e8cc9e5d1393ab63429c181645d73eb",
+   "sourceHash": "bd692df9a5448c6628c49b8996a29052f72b9e68",
+   "downloadedByIati": "2026-12-27 11:52:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-npl",
+   "url": "https://bulk-data.iatistandard.org/who/who-npl.zip",
+   "sha256": "4f3d76b27ad8e1127c521fa296d6891663ad2e2c477050e3b34b135f194bfe7e",
+   "sourceHash": "a93244f4ad6f25f35f0f5f6d7ccd3558d7596500",
+   "downloadedByIati": "2026-12-27 13:39:32+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-nru",
+   "url": "https://bulk-data.iatistandard.org/who/who-nru.zip",
+   "sha256": "c51c25b22bb863f1597e2ef3ab6a1c5eab8f5d9a130e31576d3057c831c73afa",
+   "sourceHash": "08d7f6a91cbf2db5f345474bd91ff32f6df227de",
+   "downloadedByIati": "2026-12-27 21:25:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-omn",
+   "url": "https://bulk-data.iatistandard.org/who/who-omn.zip",
+   "sha256": "461ccbbd851fc88afad06baf8f7314f7534e9c7f4e681fcbe86be490f5e12b3f",
+   "sourceHash": "ba7af3410b9eeccda031ae73e30a814d54927f3b",
+   "downloadedByIati": "2026-12-28 00:30:31+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-org",
+   "url": "https://bulk-data.iatistandard.org/who/who-org.zip",
+   "sha256": "c9a0dc2524c706f86505f01530c8a4edab508309fb9e22cd096024a155b3d53b",
+   "sourceHash": "127bce3b7a05102c14f0cea6928ae3d56e69fd6f",
+   "downloadedByIati": "2026-12-28 00:26:33+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-pak",
+   "url": "https://bulk-data.iatistandard.org/who/who-pak.zip",
+   "sha256": "ba0dff0a218153629de4caa0218b91941e5f316b9a5bc52f68254f12ee26fa8c",
+   "sourceHash": "26a14cd9c8e4bf583adef4a08b1df8163f62c53f",
+   "downloadedByIati": "2026-12-27 11:47:53+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-pan",
+   "url": "https://bulk-data.iatistandard.org/who/who-pan.zip",
+   "sha256": "acfe770bde881c7110f06845750a7c0eff4ced26be46bdebc45e1ce3aba3a42e",
+   "sourceHash": "03a58606272841f393ec1d316b91a22251b9c360",
+   "downloadedByIati": "2026-12-28 01:42:30+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-per",
+   "url": "https://bulk-data.iatistandard.org/who/who-per.zip",
+   "sha256": "ca4ff08f05cff7b38fde36facdd62ddfb045a8cb382a9312a4b8906785275236",
+   "sourceHash": "4fadbb2319a7704530531792c8c9fad531c250b1",
+   "downloadedByIati": "2026-12-27 04:11:45+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-phl",
+   "url": "https://bulk-data.iatistandard.org/who/who-phl.zip",
+   "sha256": "4bbc537c5cdb85266075fb8c95f87a87b13c8bb7c9c908ec489cc6610b4d0655",
+   "sourceHash": "53385bee7f731c55fc3b6b551ccc6d62c79c2197",
+   "downloadedByIati": "2026-12-27 05:15:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-plw",
+   "url": "https://bulk-data.iatistandard.org/who/who-plw.zip",
+   "sha256": "27c4fe2ce972fe70ba885253756b036c6ecdfff537036944d85b57522d84d2c1",
+   "sourceHash": "1f68891b095c2e9ccd1bc62b98c3fda6cb522243",
+   "downloadedByIati": "2026-12-27 12:28:29+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-png",
+   "url": "https://bulk-data.iatistandard.org/who/who-png.zip",
+   "sha256": "1ac0be559909badef5101076696b9adc872c4488263f3b88604787fb4614be5a",
+   "sourceHash": "de48b108087d85819dd90bcad0217ab9ad030647",
+   "downloadedByIati": "2026-12-27 21:08:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-pol",
+   "url": "https://bulk-data.iatistandard.org/who/who-pol.zip",
+   "sha256": "43dbb0440ecaf81b75818117cbbf2ee7f848ac5f48d55d811b042e7ff75e9e30",
+   "sourceHash": "50d824149c9472bd1e649df790cf7d909bc26bde",
+   "downloadedByIati": "2026-12-27 09:11:09+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-prk",
+   "url": "https://bulk-data.iatistandard.org/who/who-prk.zip",
+   "sha256": "e02b4682336f7abbe74a3c0aba2d9740b68419727ebffc4ad82509e7c5203103",
+   "sourceHash": "fd7e7b11e9daff05ba1eef09de9b298d1de1a806",
+   "downloadedByIati": "2026-12-28 00:50:41+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-prt",
+   "url": "https://bulk-data.iatistandard.org/who/who-prt.zip",
+   "sha256": "251a0660c0cd6c4bcdf8823b4938c63757f55cda1aed7231d638c840dfea3144",
+   "sourceHash": "e0bbf90425c34a5586ba79e069af3a1e99b241ce",
+   "downloadedByIati": "2026-12-28 01:38:22+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-pry",
+   "url": "https://bulk-data.iatistandard.org/who/who-pry.zip",
+   "sha256": "7397fc5a9e95badcf391e1c7cbc2499b3494924303a45bd3e4c7e3858fe81f65",
+   "sourceHash": "68e4718a57669210c407a12fc7a94778d5931b11",
+   "downloadedByIati": "2026-12-27 20:48:35+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-pse",
+   "url": "https://bulk-data.iatistandard.org/who/who-pse.zip",
+   "sha256": "549dc9adaedee4f3c84416be71ec5d70c7c7c1d479296daeaf0edfbdc5780463",
+   "sourceHash": "5de3b122257fb764daf9d163889b3a590ecd300e",
+   "downloadedByIati": "2026-12-27 18:50:39+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-pyf",
+   "url": "https://bulk-data.iatistandard.org/who/who-pyf.zip",
+   "sha256": "2dc645b1a3473cef975bd5586b7bb5536cb3a0b106d1c7d26885cf2cdf7096ef",
+   "sourceHash": "1cd68433f94b08cc84d68ddf59753046e9392d3f",
+   "downloadedByIati": "2026-12-27 07:14:56+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-qat",
+   "url": "https://bulk-data.iatistandard.org/who/who-qat.zip",
+   "sha256": "60bfb7be2e1492c04ee672a2670ad3cae4ced55d8e5b404e58241af5241046ba",
+   "sourceHash": "03a6d19c6db35a3d1ed46eac3481ae79d2c580f8",
+   "downloadedByIati": "2026-12-27 06:58:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-rou",
+   "url": "https://bulk-data.iatistandard.org/who/who-rou.zip",
+   "sha256": "a3d4ae006f95211d6594a8aac455312f9b2cc215fff0e260dc2607462818badc",
+   "sourceHash": "f7572d06d4c1c721c5d4e2735aeb8032ad3745d1",
+   "downloadedByIati": "2026-12-27 22:55:21+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-rus",
+   "url": "https://bulk-data.iatistandard.org/who/who-rus.zip",
+   "sha256": "3ab994d51e212f5bc3f1368ba19bde9b4261af8faba0cbe3aa12a76665c6039e",
+   "sourceHash": "f79f0c20622e3d069ac9e5e54556e3013cf577ac",
+   "downloadedByIati": "2026-12-27 09:00:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-rwa",
+   "url": "https://bulk-data.iatistandard.org/who/who-rwa.zip",
+   "sha256": "4678f7a688f284f556cc16d9364e31dd4b28aa347d7d945c98770e429066a8ef",
+   "sourceHash": "a6ec00ff06bcb89e21926bcd520584ca33ca106b",
+   "downloadedByIati": "2026-12-28 01:35:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-sau",
+   "url": "https://bulk-data.iatistandard.org/who/who-sau.zip",
+   "sha256": "e3d76126b4d999a7eb664a58a74e7cad95c76dd1bc53d2d9edff8c9b461973e6",
+   "sourceHash": "6079eb2f2619738609c2ba80b6e8b6595a698ced",
+   "downloadedByIati": "2026-12-27 08:56:11+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-sdn",
+   "url": "https://bulk-data.iatistandard.org/who/who-sdn.zip",
+   "sha256": "1fa1b18042469aa92bdbf2ad074344b959fdae251171e1101e6b5777a0fe14d8",
+   "sourceHash": "6de3cc426afade90f9519103e08d447b5270cba1",
+   "downloadedByIati": "2026-12-27 06:55:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-sen",
+   "url": "https://bulk-data.iatistandard.org/who/who-sen.zip",
+   "sha256": "03cbfedaf3ac088a8bbf45b43646cafe425afd0ec15dd47666f8b87c3ec816c9",
+   "sourceHash": "9225ace89fbdd4a7fdbbc07e0f15e982bf226a39",
+   "downloadedByIati": "2026-12-27 05:02:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-sgp",
+   "url": "https://bulk-data.iatistandard.org/who/who-sgp.zip",
+   "sha256": "be169b386cc1180241f23f78d5ce5710d33f8e1847496a935ac31054cfc7e769",
+   "sourceHash": "579a30f59607c981638d53203cceccf4db4e58e3",
+   "downloadedByIati": "2026-12-27 04:24:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-shn",
+   "url": "https://bulk-data.iatistandard.org/who/who-shn.zip",
+   "sha256": "c34f672e2a1bf57eb15f612354459b9fba8e6a14180b42e82a17a950de20fc14",
+   "sourceHash": "411f86d08259bd2af034bd84a96b1e7fd3de7276",
+   "downloadedByIati": "2026-12-27 08:49:52+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-slb",
+   "url": "https://bulk-data.iatistandard.org/who/who-slb.zip",
+   "sha256": "fe43b29740186808817c4547d31c11ea4c3e126349c5db1f97dba79a55e2c926",
+   "sourceHash": "0db552ec0827ef2b4e0543b1ff295128f8647d24",
+   "downloadedByIati": "2026-12-27 04:40:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-sle",
+   "url": "https://bulk-data.iatistandard.org/who/who-sle.zip",
+   "sha256": "527f28d83ac89cc71bb26e3c5aeebc011fe42224f21500de8936222c785ca3e7",
+   "sourceHash": "80f1f936d564b0376200a0207a374ed2cfe2262f",
+   "downloadedByIati": "2026-12-27 23:01:24+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-slv",
+   "url": "https://bulk-data.iatistandard.org/who/who-slv.zip",
+   "sha256": "0a6d8e5129588baa1323dca72bf55fabc4d2297518d8e8cdfc25a82bb9da1468",
+   "sourceHash": "e522347a1552c1d9fed743ec8a73e84aa7b83f2a",
+   "downloadedByIati": "2026-12-27 07:08:26+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-som",
+   "url": "https://bulk-data.iatistandard.org/who/who-som.zip",
+   "sha256": "c9db7e8cb0e924093698438cc43b6a97c8240f7d72b2a190cfdb10ab7ec49ff3",
+   "sourceHash": "8d1b6a913539636bdf28ea3099e4d4c19f46fcb1",
+   "downloadedByIati": "2026-12-28 00:22:50+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-srb",
+   "url": "https://bulk-data.iatistandard.org/who/who-srb.zip",
+   "sha256": "9a4e5f06fbbbb98030cda0210bb7bc59efa35468a6fe3dae7204d4357f16c600",
+   "sourceHash": "0b0eb902ee956aabcdbbbbf913e62d210df49110",
+   "downloadedByIati": "2026-12-27 11:46:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ssd",
+   "url": "https://bulk-data.iatistandard.org/who/who-ssd.zip",
+   "sha256": "9734465408b9c121b5befc273da6caab011c603a49b26e44a5b5d94b3e9e35f8",
+   "sourceHash": "2dbfbabac5907ef038b352b695f9972bd337b124",
+   "downloadedByIati": "2026-12-27 22:34:06+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-stp",
+   "url": "https://bulk-data.iatistandard.org/who/who-stp.zip",
+   "sha256": "a261e84be6e18fe29232290f1185d2f96cca6e89ec1ed729eb4dee43f1954b86",
+   "sourceHash": "c8a1d5efb4015baa665299ad047b69f6220d4f9a",
+   "downloadedByIati": "2026-12-27 07:19:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-sur",
+   "url": "https://bulk-data.iatistandard.org/who/who-sur.zip",
+   "sha256": "e38be9c6b036302b6527ce4bd1fa406c3af2b01fccf7caf9d0dd40ecb76e6e2f",
+   "sourceHash": "d1f4358f2eff3c0b5bece6bc16f40088640ba2af",
+   "downloadedByIati": "2026-12-27 07:07:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-svk",
+   "url": "https://bulk-data.iatistandard.org/who/who-svk.zip",
+   "sha256": "fc6f1b5da73dedadaadd3d60ea732f29f76efcbfe93ced51b9c38e444fb6785b",
+   "sourceHash": "157bf16cf666a0caefd305497dcfa11313a91b7b",
+   "downloadedByIati": "2026-12-28 00:48:33+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-svn",
+   "url": "https://bulk-data.iatistandard.org/who/who-svn.zip",
+   "sha256": "c5c1a5b0fc930f1fa376305c7419bfd5c7f9ad3145a86761d7f9b09188eed7f6",
+   "sourceHash": "1ff09b9e12ea39d12a7c37deea1439e7315f8cae",
+   "downloadedByIati": "2026-12-27 06:26:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-swz",
+   "url": "https://bulk-data.iatistandard.org/who/who-swz.zip",
+   "sha256": "0a657e562ba84d2caf4a45250c73580366da0f6282d99cae8dee073bd00c4ef9",
+   "sourceHash": "56c61070bfa78ef02a637a361750a50e98b2df94",
+   "downloadedByIati": "2026-12-28 01:11:00+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-syc",
+   "url": "https://bulk-data.iatistandard.org/who/who-syc.zip",
+   "sha256": "973787f5e043c0c4fbc9614a1294a3594c559b67b56d571c2682e6947fb0d695",
+   "sourceHash": "832c8b40479d65a44fc647d933fbdce80997ff62",
+   "downloadedByIati": "2026-12-27 07:25:36+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-syr",
+   "url": "https://bulk-data.iatistandard.org/who/who-syr.zip",
+   "sha256": "37b270914674aeb64810a210ad049df6f2e305befa0dc7c5ad918e03f40185f1",
+   "sourceHash": "a9c52b8ed57c140a611f95571f0f878a0843d20f",
+   "downloadedByIati": "2026-12-27 08:55:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tcd",
+   "url": "https://bulk-data.iatistandard.org/who/who-tcd.zip",
+   "sha256": "86d67912dfd1d02318a250edf78b9fd4de1904aeb18550741c27a98dfba57646",
+   "sourceHash": "a01d11f409c42ce6a65b7c10d68253f0ea86af42",
+   "downloadedByIati": "2026-12-28 00:47:42+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tgo",
+   "url": "https://bulk-data.iatistandard.org/who/who-tgo.zip",
+   "sha256": "acc2eb2b471d5928f9f5e575b6709f24b76407a86c54b0f0bfa6f4ca46ec0acb",
+   "sourceHash": "1f54a73d492667975fd536b0af3fbc1fa3643092",
+   "downloadedByIati": "2026-12-27 23:14:16+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tha",
+   "url": "https://bulk-data.iatistandard.org/who/who-tha.zip",
+   "sha256": "e07b3e1b201bcb1080696fa0ccd9deb5b355c76c74182eedf4a2bfaf9ddc95fd",
+   "sourceHash": "4f644ad26c1e3825ad509465c3491e530fc546af",
+   "downloadedByIati": "2026-12-27 12:21:47+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tjk",
+   "url": "https://bulk-data.iatistandard.org/who/who-tjk.zip",
+   "sha256": "46af5b427b5fbb235e0171a984ff446cba916ff67156863f8dca9f651e869481",
+   "sourceHash": "7031d40a6167baa4ef2cb42fd6c3f4881bbc66e4",
+   "downloadedByIati": "2026-12-27 17:30:54+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tkl",
+   "url": "https://bulk-data.iatistandard.org/who/who-tkl.zip",
+   "sha256": "732b27bd28b054efcadfc2c31e3bef5081739ed6266ae6079eceb4d19e33848d",
+   "sourceHash": "afc5f8dc51834fe77cb7a0e33096a1e7d9e61385",
+   "downloadedByIati": "2026-12-27 11:45:33+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tkm",
+   "url": "https://bulk-data.iatistandard.org/who/who-tkm.zip",
+   "sha256": "8762cbb76d6807d60a99ea6ab752584676666585b36df52f490627c488abe443",
+   "sourceHash": "97c9ad15519ca407c61ad7e67f5afa64ae1042c5",
+   "downloadedByIati": "2026-12-28 01:32:03+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tls",
+   "url": "https://bulk-data.iatistandard.org/who/who-tls.zip",
+   "sha256": "f1ee4372eb9f5ef3e790dfe94354d490906ceeb66f74a8c3eb49a116ced95124",
+   "sourceHash": "19920a45bd033048ddfb7c53ebd72ba5a692b461",
+   "downloadedByIati": "2026-12-27 14:01:12+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ton",
+   "url": "https://bulk-data.iatistandard.org/who/who-ton.zip",
+   "sha256": "ad59e61ace718d24808b7450d449cecfaf92ef3e799fb235a07917ab5f96719e",
+   "sourceHash": "e780450e3dee757f199c1bf4cb443bb9c47de103",
+   "downloadedByIati": "2026-12-27 09:06:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tto",
+   "url": "https://bulk-data.iatistandard.org/who/who-tto.zip",
+   "sha256": "8e4b4e1499df8763d7bd0b1c6885ec470991e598aecae645f01eb43a7db41a30",
+   "sourceHash": "ce34a75b068b024e303d177ec0e0d0d491fc274c",
+   "downloadedByIati": "2026-12-27 05:09:46+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tun",
+   "url": "https://bulk-data.iatistandard.org/who/who-tun.zip",
+   "sha256": "6e823410d1f2bebb9bd328cdc1249049c9de0bde5f45030a5561a4e580633a90",
+   "sourceHash": "0624b855b045a7cf8bb1eb42ecbb405fb62713d2",
+   "downloadedByIati": "2026-12-27 06:53:52+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tur",
+   "url": "https://bulk-data.iatistandard.org/who/who-tur.zip",
+   "sha256": "4bc3f30c84260a9b4a4ace429b83cfcac13d47e99f981c24ab63dd59692573d5",
+   "sourceHash": "a8753474e34a4a80d64ad1ade16295c19eac80ff",
+   "downloadedByIati": "2026-12-27 08:59:17+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tuv",
+   "url": "https://bulk-data.iatistandard.org/who/who-tuv.zip",
+   "sha256": "bb761e42bde41905e293e79073d87c955fe212906a1f6020a9507ed14044700d",
+   "sourceHash": "6ac876fa9f1c24a2bcb15116e33a5533ab99cdee",
+   "downloadedByIati": "2026-12-27 07:09:34+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-tza",
+   "url": "https://bulk-data.iatistandard.org/who/who-tza.zip",
+   "sha256": "e16e51dbd80183f455dcb95b9e1b1275fa452ece4d2cfa2a732ea4d37f1823b4",
+   "sourceHash": "9dd7d268081f2cf321469cb51963d0afa766c037",
+   "downloadedByIati": "2026-12-27 12:19:20+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-uga",
+   "url": "https://bulk-data.iatistandard.org/who/who-uga.zip",
+   "sha256": "1d30615665338062d40e81af405e90403f63d4f946d59da8bf99dba850698d6e",
+   "sourceHash": "ae91fcbf0f39b2f821268e70e005af94050a98ae",
+   "downloadedByIati": "2026-12-27 12:16:58+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ukr",
+   "url": "https://bulk-data.iatistandard.org/who/who-ukr.zip",
+   "sha256": "3363903bd485cb4c4228aa64e19939eda4a844e2b155002a677895cc8872a38b",
+   "sourceHash": "c24bcde173f65b1b2bc89258f25659c82e77926e",
+   "downloadedByIati": "2026-12-28 00:47:37+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ury",
+   "url": "https://bulk-data.iatistandard.org/who/who-ury.zip",
+   "sha256": "65be5e53da8397c616ae36a27e5143e6a507216e4581ce5bd50e09fe83903a2c",
+   "sourceHash": "bf05f3167dc63a9346be767ed431fd7ab8a4240a",
+   "downloadedByIati": "2026-12-27 11:22:27+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-usa",
+   "url": "https://bulk-data.iatistandard.org/who/who-usa.zip",
+   "sha256": "a75cb0a99b6d10e3bcde6e446206ae88c0d1fdeeb203fcd8dbc26f6453a8958c",
+   "sourceHash": "430cf8f66ae6a62d12bbf4a3b55943caa3ba8bc5",
+   "downloadedByIati": "2026-12-28 01:08:21+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-uzb",
+   "url": "https://bulk-data.iatistandard.org/who/who-uzb.zip",
+   "sha256": "1c43ef5c77f7dc3ca89245316dfb90cff6f609ad8db697cf6dd2f0a3a39bde7e",
+   "sourceHash": "da8700cf286f186bee13161a3ffeeb877373be7d",
+   "downloadedByIati": "2026-12-27 04:10:01+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-vct",
+   "url": "https://bulk-data.iatistandard.org/who/who-vct.zip",
+   "sha256": "848b1b0a39f01ba194a404c0a0ec7de583765e3f3a8abf9d05f1d962a7604421",
+   "sourceHash": "f472f493734cedf1397628c006628390e7ef525b",
+   "downloadedByIati": "2026-12-27 07:10:07+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-ven",
+   "url": "https://bulk-data.iatistandard.org/who/who-ven.zip",
+   "sha256": "f5d80e9f232ef6d85276410a70b5e13d7c66690cc8d1fb7f1fab946d316ce631",
+   "sourceHash": "526fc86a6f6d0cbce39ea70a34635852f1907703",
+   "downloadedByIati": "2026-12-27 06:49:04+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-vnm",
+   "url": "https://bulk-data.iatistandard.org/who/who-vnm.zip",
+   "sha256": "b9fa37dcd907b0d3163e605bd75e962569570ff767c3da2c51528cd76e5f4cd3",
+   "sourceHash": "3d82e98fdcc7c726c3d7002679e9834897f16ad5",
+   "downloadedByIati": "2026-12-27 07:29:15+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-vut",
+   "url": "https://bulk-data.iatistandard.org/who/who-vut.zip",
+   "sha256": "c4bd957c32af5f87324ef761af7c2b4db14b5813fa9d8500dd4ffa908cd87c23",
+   "sourceHash": "e6fa1fbd682ef0552625a0a61e42a46d7746775b",
+   "downloadedByIati": "2026-12-27 12:28:48+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-wsm",
+   "url": "https://bulk-data.iatistandard.org/who/who-wsm.zip",
+   "sha256": "f68cfab9a0ea6d4bd4da2af9bd62c8aca78272c524ee430bb31790ab9bc8ccee",
+   "sourceHash": "61199e9a9a86f82bcc59bc7259c286884638af88",
+   "downloadedByIati": "2026-12-28 00:44:55+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-yem",
+   "url": "https://bulk-data.iatistandard.org/who/who-yem.zip",
+   "sha256": "ed56481ec7e3fc427218edbc7124bcb5c23a78ad086db317959eff0734fbc3db",
+   "sourceHash": "1b812d418872801aebf7c5944f68ce36c1f02ec0",
+   "downloadedByIati": "2026-12-27 15:51:22+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-zaf",
+   "url": "https://bulk-data.iatistandard.org/who/who-zaf.zip",
+   "sha256": "c2580e8986428137a31e96c2917be97a282373765e26cee39ede3b3147da0280",
+   "sourceHash": "ab193e53dfa39c482e410fcbf56eb3134a88298b",
+   "downloadedByIati": "2026-12-27 15:38:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-zmb",
+   "url": "https://bulk-data.iatistandard.org/who/who-zmb.zip",
+   "sha256": "bb09a4d0fe49497041a577c6411bc34a386401d829d824806be8da4ca204c452",
+   "sourceHash": "70387dea981a734046ee5ecc435de80b78471aa0",
+   "downloadedByIati": "2026-12-27 08:38:18+00:00",
+   "licence": "cc-by"
+  },
+  {
+   "publisher": "who",
+   "dataset": "who-zwe",
+   "url": "https://bulk-data.iatistandard.org/who/who-zwe.zip",
+   "sha256": "ebc0b1654c499b7400850ada63229db01f3c71ef5c14c3ceaaeaab1d16203564",
+   "sourceHash": "8f8a0e86e2fbd0ab0518ace73519b4fb8905a48e",
+   "downloadedByIati": "2026-12-27 11:27:50+00:00",
+   "licence": "cc-by"
+  }
+ ]
+}

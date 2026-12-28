@@ -13,6 +13,8 @@ def generate_manifest():
     manifest = {
         "ochaFunds": {"years": detect_years("ocha-funds"), "default": "latest"},
         "pooledFunds": {"years": detect_years("pooled-funds"), "default": "latest"},
+        "iatiActivities": {"years": detect_years("iati-activities"), "default": "latest"},
+        "odaEarmarked": {"years": detect_years("oda-earmarked"), "default": "latest"},
         "personnel": {"years": detect_years("personnel"), "default": "latest"},
         "donors": {"years": detect_years("donors"), "default": "latest"},
         "cebAssessments": {"years": detect_years("ceb-assessments"), "default": "latest"},

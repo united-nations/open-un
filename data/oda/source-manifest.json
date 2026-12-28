@@ -1,0 +1,36 @@
+{
+  "source": "OECD, Providers' total use of the multilateral system (DSD_MULTI@DF_MULTI)",
+  "retrievedAt": "2026-12-28T04:09:07+00:00",
+  "files": {
+    "2020": {
+      "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/...20.41000.D.V._T..USD?startPeriod=2020&endPeriod=2020&format=csvfile",
+      "sha256": "f0a31e3d53a2c418e585e8e576b34074888eb1ba3549572d769af4e0f29bf93f",
+      "bytes": 5609507
+    },
+    "2021": {
+      "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/...20.41000.D.V._T..USD?startPeriod=2021&endPeriod=2021&format=csvfile",
+      "sha256": "5e9697d757b59e89a35fcdcca9bb03bc445e056a7fc5a3506fea1d91c64dffb3",
+      "bytes": 5916902
+    },
+    "2022": {
+      "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/...20.41000.D.V._T..USD?startPeriod=2022&endPeriod=2022&format=csvfile",
+      "sha256": "0d64bce797f1e14c0cb52ef9c6c92b7047b45b710268e08ca1f3ec51c27d0f0a",
+      "bytes": 6026336
+    },
+    "2023": {
+      "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/...20.41000.D.V._T..USD?startPeriod=2023&endPeriod=2023&format=csvfile",
+      "sha256": "060ac9371ff86b106968e00042de976155cea2ea3cf4cb724b7ac0d2d4884998",
+      "bytes": 6255478
+    },
+    "2024": {
+      "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/...20.41000.D.V._T..USD?startPeriod=2024&endPeriod=2024&format=csvfile",
+      "sha256": "f2942b14e1c33e8d9e1894716c1a1b2ac9ee562daa7b62ba38f42b6cbf741ea6",
+      "bytes": 6386109
+    },
+    "2025": {
+      "url": "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_MULTI@DF_MULTI,/...20.41000.D.V._T..USD?startPeriod=2025&endPeriod=2025&format=csvfile",
+      "sha256": "12ad12fea1209647bb90fc1d36844f3f94732a28b8536fe4c6ff7fc4383923ff",
+      "bytes": 6442775
+    }
+  }
+}
