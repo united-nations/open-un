@@ -55,15 +55,15 @@ needs no key. IATI expenditure as a ratio of CEB expenditure, and the country
 error for 2025 (sum of absolute country differences divided by the CEB country
 total):
 
-| Organization        | 2023         | 2024         | 2025         | Country error 2025 | What one record is            |
-| ------------------- | ------------ | ------------ | ------------ | ------------------ | ----------------------------- |
-| WFP                 | .99          | .98          | .97          | 1%                 | Country plan or part of one   |
-| UNHCR               | .97          | 1.01         | .96          | 3%                 | Country operation in one year |
-| UNICEF              | .92          | .90          | .87          | 8%                 | Output of a country programme |
-| UNDP                | .78          | .86          | .89          | 11%                | Project output                |
-| WHO (types 3 and 4) | not measured | .47 | .60 | 16%                | Budget output in a country    |
-| UNOPS               | 1.89         | 1.62         | .84          | 18%                | Project                       |
-| FAO                 | .78          | .75          | .68          | 19%                | Project                       |
+| Organization        | 2023         | 2024 | 2025 | Country error 2025 | What one record is            |
+| ------------------- | ------------ | ---- | ---- | ------------------ | ----------------------------- |
+| WFP                 | .99          | .98  | .97  | 1%                 | Country plan or part of one   |
+| UNHCR               | .97          | 1.01 | .96  | 3%                 | Country operation in one year |
+| UNICEF              | .92          | .90  | .87  | 8%                 | Output of a country programme |
+| UNDP                | .78          | .86  | .89  | 11%                | Project output                |
+| WHO (types 3 and 4) | not measured | .47  | .60  | 16%                | Budget output in a country    |
+| UNOPS               | 1.89         | 1.62 | .84  | 18%                | Project                       |
+| FAO                 | .78          | .75  | .68  | 19%                | Project                       |
 
 The match is a consistency check, not independent proof: both sources probably
 draw on the same accounts (inference). Not usable now: UN Women (stops January
