@@ -4,6 +4,7 @@ import { PageFaq, type DataOwnerLink } from "@/components/notes/PageFaq";
 import {
   ASSESSMENTS_PAGE_FOOTER,
   cebPageFooter,
+  ACTIVITIES_PAGE_FOOTER,
   POOLED_FUNDS_PAGE_FOOTER,
   secretariatPageFooter,
   type FinancialTab,
@@ -93,4 +94,8 @@ export function SecretariatMethodologyLink({
 
 export function PooledFundsMethodologyLink() {
   return <Footer footer={POOLED_FUNDS_PAGE_FOOTER} />;
+}
+
+export function ActivitiesMethodologyLink() {
+  return <Footer footer={ACTIVITIES_PAGE_FOOTER} />;
 }

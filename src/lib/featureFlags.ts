@@ -29,6 +29,11 @@ export const SHOW_UNINFO_SORT_CONTROLS =
   FEATURES.uninfo && FEATURES.uninfoSortControls;
 export const SHOW_ENTITY_IMPACTS = FEATURES.entityImpacts;
 export const SHOW_POOLED_FUNDS = FEATURES.pooledFunds;
+// Activities that organizations publish in the IATI format. Full variant only.
+export const SHOW_ACTIVITIES = FEATURES.activities;
+// Earmarked official development assistance (OECD) in the contributor panel.
+// Full variant only.
+export const SHOW_ODA = FEATURES.oda;
 // Staff data (CEB Human Resources Statistics): personnel views, charts,
 // methodology, search targets, FAQ items and data files. Full variant only.
 export const SHOW_STAFF = FEATURES.staff;

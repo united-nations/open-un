@@ -284,3 +284,18 @@ export const POOLED_FUNDS_PAGE_FOOTER: PageFooter = {
     "Deposits, transfers, allocations and expenditure measure different stages of funding.",
   ],
 };
+
+export const ACTIVITIES_PAGE_FOOTER: PageFooter = {
+  page: "system-activities",
+  anchor: "iati-methodology",
+  extracted: false,
+  credit:
+    "WFP, UNHCR, UNICEF, UNDP, WHO and FAO publish their activities in the format of the International Aid Transparency Initiative (IATI).",
+  explore: [link("iati", "Read about IATI")],
+  bullets: [
+    "Each organization decides what one activity is, so activities cannot be compared between organizations.",
+    "Amounts are expenditure in nominal US dollars, as the organizations publish it. Later releases can change them.",
+    "An activity can have several sectors. The list names the one with the largest share.",
+    "These amounts are already part of the expenditure on other pages. Do not add them.",
+  ],
+};

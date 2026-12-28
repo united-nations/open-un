@@ -35,7 +35,12 @@ import { UninfoProjectTable } from "@/components/UninfoProjectTable";
 import { ResultsFramework } from "@/components/ResultsFramework";
 import { SDG_COLORS, SDG_SHORT_TITLES } from "@/lib/sdgs";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
-import { SHOW_UNINFO, SHOW_UNINFO_SORT_CONTROLS } from "@/lib/featureFlags";
+import { ActivitiesLink } from "@/components/ActivitiesLink";
+import {
+  SHOW_ACTIVITIES,
+  SHOW_UNINFO,
+  SHOW_UNINFO_SORT_CONTROLS,
+} from "@/lib/featureFlags";
 import { SortSelector, SortOption } from "@/components/ui/sort-selector";
 
 const UNINFO_SORT_OPTIONS: SortOption[] = [
@@ -311,6 +316,14 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                 )}
               </div>
             </div>
+          )}
+
+          {SHOW_ACTIVITIES && (
+            <ActivitiesLink
+              filter={{ country: country.iso3 }}
+              name={country.name}
+              year={selectedYear}
+            />
           )}
 
           {/* UN Cooperation Framework Section */}

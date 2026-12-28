@@ -2,7 +2,8 @@
 
 import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
 import { usePanelLink } from "@/hooks/usePanelLink";
-import { SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
+import { SHOW_ODA, SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
+import { OdaProfileSection } from "@/components/OdaProfileSection";
 import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSection";
 import { revenueCoverage } from "@/lib/revenueCoverage";
 import { useSidebarSectionScroll } from "@/hooks/useSidebarSectionScroll";
@@ -538,6 +539,9 @@ export function ContributorSidebar({
               name={revenueName}
               year={selectedYear}
             />
+          )}
+          {SHOW_ODA && revenueName && (
+            <OdaProfileSection name={revenueName} year={selectedYear} />
           )}
         </div>
       </FinancialDetailPanel>

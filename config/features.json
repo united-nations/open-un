@@ -14,7 +14,9 @@
     "entityImpacts": false,
     "staff": false,
     "secretariatEntityCategories": false,
-    "panelFocus": false
+    "panelFocus": false,
+    "activities": false,
+    "oda": false
   },
   "public": {
     "pooledFunds": true,
@@ -31,7 +33,9 @@
     "entityImpacts": false,
     "staff": false,
     "secretariatEntityCategories": false,
-    "panelFocus": true
+    "panelFocus": true,
+    "activities": false,
+    "oda": false
   },
   "extended": {
     "pooledFunds": true,
@@ -48,9 +52,12 @@
     "entityImpacts": true,
     "staff": true,
     "secretariatEntityCategories": true,
-    "panelFocus": true
+    "panelFocus": true,
+    "activities": true,
+    "oda": true
   },
   "routes": {
+    "/system/activities": "activities",
     "/system/pooled-funds": "pooledFunds",
     "/system": "portal",
     "/secretariat": "portal",
@@ -70,11 +77,18 @@
   },
   "dataFiles": {
     "staff": ["data/personnel-*.json"],
+    "activities": [
+      "data/iati-activities-*.json",
+      "data/iati-activities/*.json"
+    ],
+    "oda": ["data/oda-earmarked-*.json"],
     "regularBudgetOutstandingEstimate": [
       "data/regular-budget-vintage-estimate.json"
     ]
   },
   "manifestKeys": {
-    "staff": ["personnel"]
+    "staff": ["personnel"],
+    "activities": ["iatiActivities"],
+    "oda": ["odaEarmarked"]
   }
 }

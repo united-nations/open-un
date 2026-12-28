@@ -15,6 +15,7 @@ export const SYSTEM_CONTRIBUTOR_NAV = [
 ] as const satisfies readonly SectionNavItem[];
 
 export const SYSTEM_POOLED_FUNDS_PATH = "/system/pooled-funds";
+export const SYSTEM_ACTIVITIES_PATH = "/system/activities";
 export const ABOUT_NAV = [
   { href: "/about", label: "Methodology" },
   { href: "/about/faq", label: "Questions and answers" },
@@ -46,6 +47,10 @@ export const SYSTEM_NAV = [
   {
     href: SYSTEM_POOLED_FUNDS_PATH,
     label: "Pooled Funds",
+  },
+  {
+    href: SYSTEM_ACTIVITIES_PATH,
+    label: "Activities",
   },
 ] as const satisfies readonly SectionNavItem[];
 
